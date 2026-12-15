@@ -912,25 +912,51 @@
       }
     }
 
-    function renderEntriesTable() {
-      const entries = getSavedEntries();
+async function renderEntriesTable() {
+      const localEntries = getSavedEntries();
       const tbody = document.getElementById('entriesTableBody');
-      if (entries.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">अभी तक कोई प्रविष्टी दर्ज नहीं हुई है।</td></tr>';
-        return;
+      let merged = [...localEntries];
+
+      const renderRows = (list) => {
+        document.getElementById('entryCountBadge').textContent = list.length;
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">अभी तक कोई प्रविष्टी दर्ज नहीं हुई है।</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td style="font-weight:700; color:#133B53;">${r.regNo}</td>
+            <td style="font-weight:600;">${r.candidateName}</td>
+            <td>${r.fatherName}</td>
+            <td>${r.aadhaarNo}</td>
+            <td>${r.mobileNo}</td>
+            <td>${r.blockName}</td>
+            <td>${r.course1}</td>
+          </tr>
+        `).join('');
+      };
+
+      renderRows(merged);
+
+      try {
+        const url = `${GOOGLE_SHEET_WEBHOOK_URL}?action=list&t=${Date.now()}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json && Array.isArray(json.entries)) {
+          const seen = new Set(merged.map(x => `${x.regNo}|${x.aadhaarNo}`));
+          json.entries.slice().reverse().forEach(item => {
+            const key = `${item.regNo}|${item.aadhaarNo}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              merged.push(item);
+            }
+          });
+          renderRows(merged);
+        }
+      } catch (err) {
+        console.log('Sheet fetch fallback to local:', err);
       }
-      tbody.innerHTML = entries.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td style="font-weight:700; color:#133B53;">${r.regNo}</td>
-          <td style="font-weight:600;">${r.candidateName}</td>
-          <td>${r.fatherName}</td>
-          <td>${r.aadhaarNo}</td>
-          <td>${r.mobileNo}</td>
-          <td>${r.blockName}</td>
-          <td>${r.course1}</td>
-        </tr>
-      `).join('');
     }
 
     function exportCSV() {
