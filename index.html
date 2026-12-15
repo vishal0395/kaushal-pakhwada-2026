@@ -298,6 +298,27 @@
     .opacity-50 { opacity: 0.5; }
     table { border-collapse: collapse; width: 100%; }
     th, td { border-bottom: 1px solid #E2E8F0; }
+  section, .flex > div, .grid > div {
+  min-width: 0;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .md\:flex-row { flex-direction: row; align-items: flex-start; }
+  .md\:flex-row > .flex-1 { flex: 1 1 0%; min-width: 0; }
+  .md\:flex-row > .md\:w-44 { width: 11rem; flex: 0 0 11rem; }
+}
+label {
+  display: block;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
