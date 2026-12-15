@@ -3,2557 +3,900 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>कौशल पखवाड़ा - 2026 | निःशुल्क कौशल प्रशिक्षण पंजीयन फॉर्म (CSSDA राजनांदगांव)</title>
-
-  <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+  <title>CSSDA | कौशल पखवाड़ा-2026 की प्रविष्टी</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
-      line-height: 1.45;
+      background-color: #F4F6F9;
+      color: #1E293B;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    section, .flex > div, .grid > div { min-width: 0; }
-    label { display: block; word-break: normal; overflow-wrap: break-word; }
-
     .hidden { display: none !important; }
-    .block { display: block; }
-    .inline-block { display: inline-block; }
-    .inline-flex { display: inline-flex; }
-    .flex { display: flex; }
-    .flex-1 { flex: 1 1 0%; min-width: 0; }
-    .flex-col { flex-direction: column; }
-    .flex-wrap { flex-wrap: wrap; }
-    .items-center { align-items: center; }
-    .items-start { align-items: flex-start; }
-    .justify-between { justify-content: space-between; }
-    .justify-center { justify-content: center; }
-    .shrink-0 { flex-shrink: 0; }
 
-    .gap-1\.5 { gap: 0.375rem; }
-    .gap-2 { gap: 0.5rem; }
-    .gap-2\.5 { gap: 0.625rem; }
-    .gap-3 { gap: 0.75rem; }
-    .gap-3\.5 { gap: 0.875rem; }
-    .gap-4 { gap: 1rem; }
-    .gap-5 { gap: 1.25rem; }
-
-    .grid { display: grid; }
-    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-    @media (min-width: 640px) {
-      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .sm\:flex-row { flex-direction: row; }
-      .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
-      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
-      .sm\:p-4 { padding: 1rem; }
-      .sm\:p-6 { padding: 1.5rem; }
-      .sm\:p-8 { padding: 2rem; }
-      .sm\:py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
-      .sm\:w-auto { width: auto; }
-      .sm\:w-72 { width: 18rem; }
-      .sm\:w-80 { width: 20rem; }
-      .sm\:w-full { width: 100%; }
-      .sm\:text-sm { font-size: 0.875rem; }
-      .sm\:text-base { font-size: 1rem; }
-      .sm\:text-lg { font-size: 1.125rem; }
-      .sm\:text-xl { font-size: 1.25rem; }
-      .sm\:inline { display: inline; }
+    /* Top CSSDA Official Header Bar */
+    .top-navbar {
+      background-color: #133B53;
+      color: #FFFFFF;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
-
-    @media (min-width: 768px) {
-      .md\:flex-row { flex-direction: row; align-items: flex-start; }
-      .md\:flex-row > .flex-1 { flex: 1 1 0%; min-width: 0; }
-      .md\:flex-row > .md\:w-44 { width: 11rem; flex: 0 0 11rem; }
-      .md\:items-center { align-items: center; }
-      .md\:w-44 { width: 11rem; }
-      .md\:text-2xl { font-size: 1.5rem; }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-
-    /* Colors & Surfaces */
-    .bg-royalNavy { background-color: #0F2942; }
-    .bg-govTeal { background-color: #0F766E; }
-    .bg-govSaffron { background-color: #D97706; }
-    .bg-emerald-700 { background-color: #047857; }
-    .bg-blue-600 { background-color: #2563EB; }
-    .bg-amber-500 { background-color: #F59E0B; }
-    .bg-teal-100 { background-color: #CCFBF1; }
-    .bg-white { background-color: #FFFFFF; }
-    .bg-slate-50 { background-color: #F8FAFC; }
-    .bg-slate-100 { background-color: #F1F5F9; }
-    .bg-slate-800 { background-color: #1E293B; }
-    .bg-amber-50\/40 { background-color: rgba(255, 251, 235, 0.4); }
-    .bg-amber-50\/90 { background-color: rgba(255, 251, 235, 0.9); }
-    .bg-blue-50\/40 { background-color: rgba(239, 246, 255, 0.4); }
-    .bg-teal-50\/30 { background-color: rgba(240, 253, 250, 0.3); }
-    .bg-teal-50\/40 { background-color: rgba(240, 253, 250, 0.4); }
-    .bg-teal-100\/70 { background-color: rgba(204, 251, 241, 0.7); }
-    .bg-red-50 { background-color: #FEF2F2; }
-    .bg-gradient-to-b { background-image: linear-gradient(to bottom, #F8FAFC, #FFFFFF); }
-
-    .text-white { color: #FFFFFF; }
-    .text-royalNavy { color: #0F2942; }
-    .text-govTeal { color: #0F766E; }
-    .text-teal-800 { color: #115E59; }
-    .text-teal-900 { color: #134E4A; }
-    .text-amber-300 { color: #FCD34D; }
-    .text-amber-950 { color: #451A03; }
-    .text-slate-100 { color: #F1F5F9; }
-    .text-slate-200 { color: #E2E8F0; }
-    .text-slate-300 { color: #CBD5E1; }
-    .text-slate-400 { color: #94A3B8; }
-    .text-slate-500 { color: #64748B; }
-    .text-slate-600 { color: #475569; }
-    .text-slate-700 { color: #334155; }
-    .text-slate-800 { color: #1E293B; }
-    .text-slate-900 { color: #0F172A; }
-    .text-slate-950 { color: #020617; }
-    .text-red-600 { color: #DC2626; }
-    .text-red-700 { color: #B91C1C; }
-    .text-red-800 { color: #991B1B; }
-    .text-emerald-600 { color: #059669; }
-    .text-emerald-700 { color: #047857; }
-    .text-amber-600 { color: #D97706; }
-    .text-amber-700 { color: #B45309; }
-
-    /* Layout & Spacing */
-    .min-h-screen { min-height: 100vh; }
-    .max-w-md { max-width: 28rem; }
-    .max-w-5xl { max-width: 64rem; }
-    .max-w-6xl { max-width: 72rem; }
-    .w-full { width: 100%; }
-    .w-\[92\%\] { width: 92%; }
-    .w-8 { width: 2rem; }
-    .h-8 { height: 2rem; }
-    .w-36 { width: 9rem; }
-    .h-44 { height: 11rem; }
-    .h-24 { height: 6rem; }
-    .h-full { height: 100%; }
-    .mx-auto { margin-left: auto; margin-right: auto; }
-    .ml-1 { margin-left: 0.25rem; }
-    .mt-0\.5 { margin-top: 0.125rem; }
-    .mt-1 { margin-top: 0.25rem; }
-    .mt-1\.5 { margin-top: 0.375rem; }
-    .mt-2 { margin-top: 0.5rem; }
-    .mt-2\.5 { margin-top: 0.625rem; }
-    .mt-3 { margin-top: 0.75rem; }
-    .mt-3\.5 { margin-top: 0.875rem; }
-    .mb-1 { margin-bottom: 0.25rem; }
-    .mb-4 { margin-bottom: 1rem; }
-    .mb-5 { margin-bottom: 1.25rem; }
-    .pt-0\.5 { padding-top: 0.125rem; }
-    .pt-1 { padding-top: 0.25rem; }
-    .pt-1\.5 { padding-top: 0.375rem; }
-    .pt-3 { padding-top: 0.75rem; }
-    .pt-5 { padding-top: 1.25rem; }
-    .pb-4 { padding-bottom: 1rem; }
-    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
-    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
-    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .px-8 { padding-left: 2rem; padding-right: 2rem; }
-    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
-    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
-    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-    .p-2 { padding: 0.5rem; }
-    .p-3 { padding: 0.75rem; }
-    .p-3\.5 { padding: 0.875rem; }
-    .p-4 { padding: 1rem; }
-    .p-6 { padding: 1.5rem; }
-
-    .space-y-2 > * + * { margin-top: 0.5rem; }
-    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
-    .space-y-3 > * + * { margin-top: 0.75rem; }
-    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
-    .space-y-5 > * + * { margin-top: 1.25rem; }
-
-    /* Borders, Shadows & Typography */
-    .rounded { border-radius: 0.25rem; }
-    .rounded-lg { border-radius: 0.5rem; }
-    .rounded-xl { border-radius: 0.75rem; }
-    .rounded-2xl { border-radius: 1rem; }
-    .rounded-full { border-radius: 9999px; }
-    .border { border: 1px solid #CBD5E1; }
-    .border-2 { border-width: 2px; border-style: solid; }
-    .border-dashed { border-style: dashed; }
-    .border-b { border-bottom: 1px solid #E2E8F0; }
-    .border-b-2 { border-bottom: 2px solid #0F2942; }
-    .border-b-4 { border-bottom: 4px solid #D97706; }
-    .border-t { border-top: 1px solid #E2E8F0; }
-    .border-l-4 { border-left: 4px solid #DC2626; }
-    .border-royalNavy { border-color: #0F2942; }
-    .border-govTeal { border-color: #0F766E; }
-    .border-emerald-600 { border-color: #059669; }
-    .border-red-200 { border-color: #FECACA; }
-    .border-red-600 { border-color: #DC2626; }
-    .border-amber-300 { border-color: #FCD34D; }
-    .border-amber-400 { border-color: #FBBF24; }
-    .border-amber-500 { border-color: #F59E0B; }
-    .border-blue-300 { border-color: #93C5FD; }
-    .border-teal-200 { border-color: #99F6E4; }
-    .border-teal-300 { border-color: #5EEAD4; }
-    .border-slate-200 { border-color: #E2E8F0; }
-    .border-slate-300 { border-color: #CBD5E1; }
-    .border-slate-400 { border-color: #94A3B8; }
-    .border-royalNavy\/20 { border-color: rgba(15, 41, 66, 0.2); }
-    .border-govTeal\/40 { border-color: rgba(15, 118, 110, 0.4); }
-
-    .shadow { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
-    .shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
-    .shadow-md { box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08); }
-    .shadow-lg { box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1); }
-    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
-
-    .text-left { text-align: left; }
-    .text-center { text-align: center; }
-    .text-\[10px\] { font-size: 10px; }
-    .text-\[11px\] { font-size: 11px; }
-    .text-xs { font-size: 0.75rem; }
-    .text-sm { font-size: 0.875rem; }
-    .text-base { font-size: 1rem; }
-    .text-lg { font-size: 1.125rem; }
-    .font-normal { font-weight: 400; }
-    .font-medium { font-weight: 500; }
-    .font-semibold { font-weight: 600; }
-    .font-bold { font-weight: 700; }
-    .font-extrabold { font-weight: 800; }
-    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .uppercase { text-transform: uppercase; }
-    .leading-none { line-height: 1; }
-    .leading-tight { line-height: 1.25; }
-    .leading-snug { line-height: 1.375; }
-    .leading-relaxed { line-height: 1.625; }
-    .tracking-wide { letter-spacing: 0.025em; }
-    .tracking-wider { letter-spacing: 0.05em; }
-    .tracking-widest { letter-spacing: 0.1em; }
-    .whitespace-nowrap { white-space: nowrap; }
-    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .list-disc { list-style-type: disc; }
-    .list-inside { list-style-position: inside; }
-    .divide-y > * + * { border-top: 1px solid #E2E8F0; }
-
-    .relative { position: relative; }
-    .absolute { position: absolute; }
-    .fixed { position: fixed; }
-    .sticky { position: sticky; }
-    .top-0 { top: 0; }
-    .right-2\.5 { right: 0.625rem; }
-    .bottom-5 { bottom: 1.25rem; }
-    .right-5 { right: 1.25rem; }
-    .z-40 { z-index: 40; }
-    .z-50 { z-index: 50; }
-    .overflow-hidden { overflow: hidden; }
-    .overflow-x-auto { overflow-x: auto; }
-    .cursor-pointer { cursor: pointer; }
-    .opacity-50 { opacity: 0.5; }
-
-    input[type="text"],
-    input[type="date"],
-    input[type="number"],
-    input[type="tel"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      background-color: #FFFFFF;
-      color: #0F172A;
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #CBD5E1;
+      margin-top: 3px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 5px;
       font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
     }
-    input[type="radio"],
-    input[type="checkbox"] {
-      width: auto;
-      accent-color: #0F766E;
+    .nav-btn:hover, .nav-btn.active {
+      background: #FACC15;
+      color: #0F172A;
+      border-color: #FACC15;
     }
-    button { font-family: inherit; cursor: pointer; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border-bottom: 1px solid #E2E8F0; }
 
-    /* Locked Official Emblems at 84px */
-    svg { max-width: 100%; height: auto; }
-    #leftLogoWrapper, #rightLogoWrapper { width: 84px; height: 84px; }
-    #leftLogoWrapper svg, #rightLogoWrapper svg {
+    /* Main Container & Heading */
+    .main-container {
       width: 100%;
-      height: 100%;
-      display: block;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      flex: 1;
     }
-    #photoDropZone svg { width: 32px; height: 32px; }
-    #validationSummary svg { width: 24px; height: 24px; }
-
-    .field-error {
-      border-color: #dc2626 !important;
-      background-color: #fef2f2 !important;
-      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+    .page-heading {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #133B53;
+      margin: 4px 0 20px;
     }
-    #signatureCanvas { touch-action: none; cursor: crosshair; width: 100%; height: 100%; }
 
-    @media print {
-      @page { size: A4 portrait; margin: 8mm 10mm; }
-      body { background: #ffffff !important; color: #000000 !important; font-size: 10pt !important; }
-      .no-print { display: none !important; }
-      #formSectionWrapper { box-shadow: none !important; border: 1.5px solid #0F2942 !important; padding: 10px 14px !important; }
-      #savedRecordsView { display: none !important; }
-      .section-header-bar { background-color: #e2e8f0 !important; color: #0F2942 !important; border-left: 4px solid #0F2942 !important; }
+    /* White Elevated Form Card */
+    .entry-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      padding: 22px;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* Classic Government Grid Table Layout */
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #E2E8F0;
+    }
+    .form-table tr {
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .form-table tr:last-child {
+      border-bottom: none;
+    }
+    .label-cell {
+      width: 30%;
+      background-color: #F8FAFC;
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1E293B;
+      border-right: 1px solid #E2E8F0;
+      vertical-align: middle;
+    }
+    .input-cell {
+      width: 70%;
+      padding: 9px 14px;
+      background-color: #FFFFFF;
+      vertical-align: middle;
+    }
+
+    /* Inputs & Dropdowns */
+    .form-control {
+      width: 100%;
+      height: 36px;
+      padding: 6px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-control:focus {
+      border-color: #133B53;
+      box-shadow: 0 0 0 2px rgba(19, 59, 83, 0.12);
+    }
+    .form-control[readonly] {
+      background-color: #F8FAFC;
+      font-weight: 600;
+      color: #1E293B;
+    }
+    .date-control {
+      width: 185px;
+      max-width: 100%;
+    }
+    .field-invalid {
+      border-color: #DC2626 !important;
+      background-color: #FEF2F2 !important;
+    }
+
+    /* Radio Buttons Row */
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 32px;
+    }
+    .radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .radio-label input[type="radio"] {
+      accent-color: #133B53;
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Dual Course Dropdown Row (Sector + Preference) */
+    .course-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sector-select {
+      flex: 1 1 56%;
+      min-width: 0;
+      background-color: #E5E7EB;
+    }
+    .sector-select.has-value {
+      background-color: #FFFFFF;
+    }
+    .trade-select {
+      flex: 1 1 44%;
+      min-width: 0;
+      background-color: #E5E7EB;
+    }
+    .trade-select.has-value {
+      background-color: #FFFFFF;
+    }
+
+    /* Submit Footer Row */
+    .submit-cell {
+      background-color: #F8FAFC;
+      padding: 12px;
+      text-align: center;
+    }
+    .btn-submit {
+      background-color: #218838;
+      hover: #1E7E34;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 22px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.15s;
+    }
+    .btn-submit:hover {
+      background-color: #1E7E34;
+    }
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      background: #FFFFFF;
+      border-left: 5px solid #218838;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      border-radius: 8px;
+      padding: 12px 16px;
+      max-width: 360px;
+      font-size: 13px;
+    }
+    .toast.error { border-left-color: #DC2626; }
+    .toast-title { font-weight: 700; margin-bottom: 3px; color: #0F172A; }
+    .toast-msg { color: #475569; line-height: 1.4; }
+
+    /* Records Table View */
+    .records-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .data-table-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 8px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .data-table th {
+      background: #133B53;
+      color: #FFFFFF;
+      padding: 9px 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    /* Responsive Mobile Adjustment */
+    @media (max-width: 640px) {
+      .form-table, .form-table tbody, .form-table tr, .label-cell, .input-cell {
+        display: block;
+        width: 100%;
+      }
+      .label-cell {
+        text-align: left;
+        border-right: none;
+        border-bottom: 1px solid #E2E8F0;
+        padding: 8px 12px;
+      }
+      .input-cell { padding: 8px 12px; }
+      .course-pair { flex-direction: column; align-items: stretch; }
+      .date-control { width: 100%; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- Top Utility & Navigation Bar (Hidden in Print) -->
-  <nav class="no-print bg-royalNavy text-white shadow-md sticky top-0 z-40 border-b-4 border-govSaffron">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-govSaffron text-white font-bold text-sm shadow">
-          CG
-        </span>
-        <div>
-          <div class="text-sm sm:text-base font-bold leading-tight">CSSDA राजनांदगांव — पंजीयन पोर्टल</div>
-          <div class="text-[11px] text-slate-300">कौशल पखवाड़ा - 2026 (15 से 29 दिसम्बर 2026)</div>
-        </div>
-      </div>
-
-      <!-- View & Utility Buttons (Logo Controls Removed for Users) -->
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button
-          id="tabFormBtn"
-          type="button"
-          onclick="switchTab('form')"
-          class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-govTeal text-white shadow transition flex items-center gap-1.5"
-        >
-          <span>📝 नया पंजीयन फॉर्म</span>
-        </button>
-
-        <button
-          id="tabRecordsBtn"
-          type="button"
-          onclick="switchTab('records')"
-          class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 transition flex items-center gap-1.5"
-        >
-          <span>📊 शिविर सूची व रिपोर्ट</span>
-          <span id="savedCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-govSaffron text-white font-bold">0</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="triggerPrintPreview()"
-          class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-royalNavy hover:bg-slate-100 shadow transition flex items-center gap-1.5"
-        >
-          <span>🖨️ प्रिंट करें (A4)</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Toast / Message Banner -->
-  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md w-[92%] sm:w-full shadow-2xl rounded-xl border-l-4 p-4 bg-white">
-    <div class="flex items-start gap-3">
-      <div id="toastIcon" class="mt-0.5"></div>
-      <div class="flex-1">
-        <h4 id="toastTitle" class="font-bold text-sm text-slate-900"></h4>
-        <p id="toastMessage" class="text-xs text-slate-600 mt-0.5 leading-relaxed"></p>
-      </div>
-      <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
-    </div>
-  </div>
-
-  <!-- Main Content Container -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-7">
-
-    <!-- Validation Error Summary Box -->
-    <div id="validationSummary" class="no-print hidden mb-5 bg-red-50 border-l-4 border-red-600 rounded-xl p-4 shadow-sm">
-      <div class="flex items-start gap-3">
-        <svg class="w-6 h-6 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-        <div class="flex-1">
-          <h3 class="text-sm font-bold text-red-800">कृपया निम्नलिखित अनिवार्य (*) प्रविष्टियाँ सही-सही भरें:</h3>
-          <ul id="validationErrorList" class="mt-1.5 text-xs text-red-700 list-disc list-inside space-y-0.5"></ul>
-        </div>
+  <!-- Top CSSDA Header -->
+  <header class="top-navbar">
+    <div class="brand-group">
+      <!-- Locked Official CSSDA Emblem -->
+      <svg class="brand-logo" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CSSDA लोगो">
+        <defs>
+          <path id="cssdaGearArc" d="M 24,96 A 66,66 0 1,1 156,96" />
+        </defs>
+        <circle cx="90" cy="90" r="81" fill="#FACC15" stroke="#EAB308" stroke-width="10" stroke-dasharray="10.2 11.0" />
+        <circle cx="90" cy="90" r="76" fill="#FACC15" />
+        <text font-size="11.2" font-weight="800" fill="#1E293B" letter-spacing="0.4">
+          <textPath href="#cssdaGearArc" startOffset="50%" text-anchor="middle">छत्तीसगढ़ स्टेट स्किल डेव्हलपमेंट अथॉरिटी</textPath>
+        </text>
+        <circle cx="90" cy="90" r="53" fill="#035397" stroke="#FFFFFF" stroke-width="1.5" />
+        <circle cx="90" cy="57" r="6.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
+        <circle cx="90" cy="57" r="2" fill="#FFFFFF" />
+        <g stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">
+          <line x1="90" y1="42" x2="90" y2="46" />
+          <line x1="79" y1="46" x2="82" y2="49" />
+          <line x1="101" y1="46" x2="98" y2="49" />
+          <line x1="74" y1="57" x2="78" y2="57" />
+          <line x1="106" y1="57" x2="102" y2="57" />
+          <line x1="79" y1="67" x2="82" y2="64" />
+          <line x1="101" y1="67" x2="98" y2="64" />
+        </g>
+        <circle cx="69" cy="80" r="5.2" fill="#FFFFFF" />
+        <path d="M54 80 Q66 89, 75 84 L86 67 L89 69 L78 96 L77 128 L72 128 L68 107 L61 124 L57 123 L61 95 L52 82 Z" fill="#FACC15" />
+        <circle cx="111" cy="80" r="5.2" fill="#FFFFFF" />
+        <path d="M126 80 Q114 89, 105 84 L94 67 L91 69 L102 96 L103 128 L108 128 L112 107 L119 124 L123 123 L119 95 L128 82 Z" fill="#FACC15" />
+        <path d="M87 82 L97 82 L101 87 L104 93 L98 99 L95 106 L91 112 L88 121 L83 127 L79 123 L78 115 L81 106 L84 97 L86 89 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M31 136 Q90 156 149 136 L138 159 Q90 175 42 159 Z" fill="#1E1B4B" />
+        <text x="90" y="157" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="2.2" font-family="Inter, sans-serif">
+          CSSDA
+        </text>
+      </svg>
+      <div>
+        <div class="brand-title">CSSDA</div>
+        <div class="brand-sub">जिला कौशल विकास प्राधिकरण, राजनांदगांव (छ.ग.)</div>
       </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- TAB 1: OFFICIAL REGISTRATION FORM                         -->
-    <!-- ========================================================= -->
-    <div id="formSectionWrapper" class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+    <div class="nav-actions">
+      <button type="button" id="btnViewForm" class="nav-btn active" onclick="switchView('form')">📝 प्रविष्टी फॉर्म</button>
+      <button type="button" id="btnViewList" class="nav-btn" onclick="switchView('list')">📊 दर्ज सूची (<span id="entryCountBadge">0</span>)</button>
+      <button type="button" class="nav-btn" onclick="exportCSV()">📥 Excel (CSV)</button>
+    </div>
+  </header>
 
-      <!-- Official Government Header Block (Locked Emblems) -->
-      <header class="bg-gradient-to-b from-slate-50 to-white border-b-2 border-royalNavy px-4 sm:px-8 pt-5 pb-4">
-        <div class="flex items-center justify-between gap-2 sm:gap-4">
-          <!-- Left Emblem (Locked Chhattisgarh Government Emblem) -->
-          <div class="shrink-0 flex flex-col items-center justify-center">
-            <div id="leftLogoWrapper" style="width: 84px; height: 84px;" class="flex items-center justify-center">
-              <svg id="defaultLeftLogoSvg" class="w-full h-full" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="छत्तीसगढ़ शासन प्रतीक चिह्न">
-                <defs>
-                  <path id="cgTopArc" d="M 31,90 A 59,59 0 1,1 149,90" />
-                </defs>
-                <circle cx="90" cy="90" r="81" fill="#FFFFFF" stroke="#145A24" stroke-width="8" stroke-dasharray="6.2 4.8" stroke-linecap="butt" />
-                <circle cx="90" cy="90" r="76" fill="#FFFFFF" stroke="#145A24" stroke-width="2.2" />
-                <circle cx="90" cy="90" r="39" fill="#FFFFFF" stroke="#145A24" stroke-width="1.6" />
-                <text font-size="14.5" font-weight="800" fill="#0F172A" letter-spacing="1">
-                  <textPath href="#cgTopArc" startOffset="50%" text-anchor="middle">छत्तीसगढ़ शासन</textPath>
-                </text>
-                <g stroke="#CA8A04" stroke-width="2" fill="#EAB308">
-                  <path d="M104 142 C72 132, 46 105, 56 64" fill="none" stroke-width="2.4" stroke-linecap="round" />
-                  <ellipse cx="52" cy="108" rx="5.5" ry="2.3" transform="rotate(-32 52 108)" />
-                  <ellipse cx="48" cy="96" rx="5.5" ry="2.3" transform="rotate(-18 48 96)" />
-                  <ellipse cx="48" cy="84" rx="5.5" ry="2.3" transform="rotate(-5 48 84)" />
-                  <ellipse cx="52" cy="72" rx="5.5" ry="2.3" transform="rotate(14 52 72)" />
-                  <ellipse cx="62" cy="102" rx="5" ry="2.1" transform="rotate(28 62 102)" />
-                  <ellipse cx="59" cy="90" rx="5" ry="2.1" transform="rotate(36 59 90)" />
-                  <ellipse cx="60" cy="78" rx="5" ry="2.1" transform="rotate(44 60 78)" />
-                  <ellipse cx="72" cy="126" rx="5.5" ry="2.2" transform="rotate(-48 72 126)" />
+  <!-- Main Content -->
+  <main class="main-container">
+    <h1 class="page-heading">कौशल पखवाड़ा-2026 की प्रविष्टी</h1>
 
-                  <path d="M76 142 C108 132, 134 105, 124 64" fill="none" stroke-width="2.4" stroke-linecap="round" />
-                  <ellipse cx="128" cy="108" rx="5.5" ry="2.3" transform="rotate(32 128 108)" />
-                  <ellipse cx="132" cy="96" rx="5.5" ry="2.3" transform="rotate(18 132 96)" />
-                  <ellipse cx="132" cy="84" rx="5.5" ry="2.3" transform="rotate(5 132 84)" />
-                  <ellipse cx="128" cy="72" rx="5.5" ry="2.3" transform="rotate(-14 128 72)" />
-                  <ellipse cx="118" cy="102" rx="5" ry="2.1" transform="rotate(-28 118 102)" />
-                  <ellipse cx="121" cy="90" rx="5" ry="2.1" transform="rotate(-36 121 90)" />
-                  <ellipse cx="120" cy="78" rx="5" ry="2.1" transform="rotate(-44 120 78)" />
-                  <ellipse cx="108" cy="126" rx="5.5" ry="2.2" transform="rotate(48 108 126)" />
-                </g>
-                <g fill="#B91C1C" stroke="#7F1D1D" stroke-width="0.7">
-                  <path d="M82 65 C82 57, 98 57, 98 65 L100 88 L80 88 Z" />
-                  <circle cx="90" cy="61" r="6" />
-                  <path d="M72 71 C72 64, 81 64, 81 71 L81 88 L71 88 Z" />
-                  <circle cx="76" cy="68" r="4.8" />
-                  <path d="M99 71 C99 64, 108 64, 108 71 L109 88 L99 88 Z" />
-                  <circle cx="104" cy="68" r="4.8" />
-                  <rect x="69" y="88" width="42" height="5" rx="1.5" />
-                  <rect x="73" y="93" width="34" height="6" rx="1.5" />
-                  <circle cx="90" cy="96" r="2.6" fill="#FFFFFF" />
-                </g>
-                <text x="90" y="110" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0F172A">सत्यमेव जयते</text>
-                <polygon points="44,127 59,134 54,137 68,144 52,138 56,135" fill="#0F172A" />
-                <polygon points="136,127 121,134 126,137 112,144 128,138 124,135" fill="#0F172A" />
-                <path d="M72 146 Q81 141, 90 146 T108 146" stroke="#EA580C" stroke-width="2.4" fill="none" stroke-linecap="round" />
-                <path d="M75 151 Q82.5 147, 90 151 T105 151" stroke="#E2E8F0" stroke-width="2" fill="none" stroke-linecap="round" />
-                <path d="M78 156 Q84 152, 90 156 T102 156" stroke="#15803D" stroke-width="2.4" fill="none" stroke-linecap="round" />
-              </svg>
-            </div>
-          </div>
+    <!-- VIEW 1: ENTRY FORM -->
+    <div id="formView" class="entry-card">
+      <form id="kp2026EntryForm" novalidate>
+        <table class="form-table">
+          <tbody>
+            <!-- 1. उम्मीदवार का नाम -->
+            <tr>
+              <td class="label-cell">उम्मीदवार का नाम</td>
+              <td class="input-cell">
+                <input type="text" id="candidateName" class="form-control" required />
+              </td>
+            </tr>
 
-          <!-- Center Titles -->
-          <div class="text-center flex-1 px-1">
-            <p class="text-xs sm:text-sm font-bold text-slate-700 tracking-wide">
-              छत्तीसगढ़ शासन | कौशल विकास, तकनीकी शिक्षा एवं रोजगार विभाग
-            </p>
-            <h1 class="text-base sm:text-xl md:text-2xl font-extrabold text-royalNavy mt-0.5 leading-snug">
-              छत्तीसगढ़ राज्य कौशल विकास प्राधिकरण (CSSDA)
-            </h1>
-            <h2 class="text-sm sm:text-lg font-bold text-govTeal">
-              जिला कौशल विकास प्राधिकरण, राजनांदगांव (छ.ग.)
-            </h2>
-            <div class="mt-2 inline-block bg-royalNavy text-white px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold shadow-sm">
-              कौशल पखवाड़ा - 2026 (15 से 29 दिसम्बर 2026)
-            </div>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1.5">
-              निःशुल्क कौशल प्रशिक्षण पंजीयन पोर्टल
-            </h3>
-            <p class="text-[11px] text-red-600 font-semibold mt-0.5">
-              नोट: तारांकित (<span class="text-red-600 font-bold">*</span>) वाले सभी प्रविष्टियाँ भरना अनिवार्य है।
-            </p>
-          </div>
+            <!-- 2. पिता का नाम -->
+            <tr>
+              <td class="label-cell">पिता का नाम</td>
+              <td class="input-cell">
+                <input type="text" id="fatherName" class="form-control" required />
+              </td>
+            </tr>
 
-          <!-- Right Emblem (Locked CSSDA Official Logo) -->
-          <div class="shrink-0 flex flex-col items-center justify-center">
-            <div id="rightLogoWrapper" style="width: 84px; height: 84px;" class="flex items-center justify-center">
-              <svg id="defaultRightLogoSvg" class="w-full h-full" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CSSDA आधिकारिक लोगो">
-                <defs>
-                  <path id="cssdaGearArc" d="M 24,96 A 66,66 0 1,1 156,96" />
-                </defs>
-                <circle cx="90" cy="90" r="81" fill="#FACC15" stroke="#EAB308" stroke-width="10" stroke-dasharray="10.2 11.0" />
-                <circle cx="90" cy="90" r="76" fill="#FACC15" />
-                <text font-size="11.2" font-weight="800" fill="#1E293B" letter-spacing="0.4">
-                  <textPath href="#cssdaGearArc" startOffset="50%" text-anchor="middle">छत्तीसगढ़ स्टेट स्किल डेव्हलपमेंट अथॉरिटी</textPath>
-                </text>
-                <circle cx="90" cy="90" r="53" fill="#035397" stroke="#FFFFFF" stroke-width="1.5" />
-                <circle cx="90" cy="57" r="6.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
-                <circle cx="90" cy="57" r="2" fill="#FFFFFF" />
-                <g stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">
-                  <line x1="90" y1="42" x2="90" y2="46" />
-                  <line x1="79" y1="46" x2="82" y2="49" />
-                  <line x1="101" y1="46" x2="98" y2="49" />
-                  <line x1="74" y1="57" x2="78" y2="57" />
-                  <line x1="106" y1="57" x2="102" y2="57" />
-                  <line x1="79" y1="67" x2="82" y2="64" />
-                  <line x1="101" y1="67" x2="98" y2="64" />
-                </g>
-                <circle cx="69" cy="80" r="5.2" fill="#FFFFFF" />
-                <path d="M54 80 Q66 89, 75 84 L86 67 L89 69 L78 96 L77 128 L72 128 L68 107 L61 124 L57 123 L61 95 L52 82 Z" fill="#FACC15" />
-                <circle cx="111" cy="80" r="5.2" fill="#FFFFFF" />
-                <path d="M126 80 Q114 89, 105 84 L94 67 L91 69 L102 96 L103 128 L108 128 L112 107 L119 124 L123 123 L119 95 L128 82 Z" fill="#FACC15" />
-                <path d="M87 82 L97 82 L101 87 L104 93 L98 99 L95 106 L91 112 L88 121 L83 127 L79 123 L78 115 L81 106 L84 97 L86 89 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round" />
-                <path d="M31 136 Q90 156 149 136 L138 159 Q90 175 42 159 Z" fill="#1E1B4B" />
-                <text x="90" y="157" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="2.2" font-family="Inter, sans-serif">
-                  CSSDA
-                </text>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <!-- ========================================================= -->
-      <!-- REGISTRATION MODE SELECTOR BAR (Self vs Operator)         -->
-      <!-- ========================================================= -->
-      <div class="no-print bg-slate-100 border-b border-slate-200 px-4 sm:px-8 py-3.5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-royalNavy block">पंजीयन का माध्यम चुनें (Registration Mode):</span>
-            <p id="modeHelperText" class="text-xs text-slate-600 mt-0.5">
-              आवेदक स्वयं अपने मोबाइल या कंप्यूटर से सीधे आवेदन कर सकते हैं।
-            </p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 sm:w-auto">
-            <button
-              id="btnModeSelf"
-              type="button"
-              onclick="setRegistrationMode('self')"
-              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-royalNavy bg-royalNavy text-white shadow-sm transition flex items-center justify-center gap-1.5"
-            >
-              <span>🙋‍♂️ आवेदक स्वयं पंजीयन</span>
-            </button>
-            <button
-              id="btnModeOperator"
-              type="button"
-              onclick="setRegistrationMode('operator')"
-              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:border-govTeal transition flex items-center justify-center gap-1.5"
-            >
-              <span>🧑‍💻 ऑपरेटर सहायता मोड</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Operator Info Sub-Bar (Visible ONLY in Operator Assisted Mode) -->
-        <div id="operatorDetailsPanel" class="hidden mt-3 pt-3 border-t border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/90 p-3 rounded-xl border border-amber-300">
-          <div>
-            <label for="operatorName" class="block text-xs font-bold text-amber-950 mb-1">
-              सहायता करने वाले ऑपरेटर का नाम (Operator Name) <span class="text-red-600">*</span>
-            </label>
-            <input
-              type="text"
-              id="operatorName"
-              placeholder="ऑपरेटर / काउंसलर का पूरा नाम लिखें"
-              class="w-full rounded-lg border border-amber-400 bg-white px-3 py-2 text-sm font-semibold text-slate-900"
-            />
-          </div>
-          <div>
-            <label for="deskCounterCode" class="block text-xs font-bold text-amber-950 mb-1">
-              काउंटर / डेस्क कोड (कतार क्रमांक हेतु)
-            </label>
-            <select
-              id="deskCounterCode"
-              onchange="updateNextRegPreview()"
-              class="w-full rounded-lg border border-amber-400 bg-white px-3 py-2 text-sm font-semibold text-slate-900"
-            >
-              <option value="C1">C1 (काउंटर / डेस्क - 1)</option>
-              <option value="C2">C2 (काउंटर / डेस्क - 2)</option>
-              <option value="C3">C3 (काउंटर / डेस्क - 3)</option>
-              <option value="C4">C4 (काउंटर / डेस्क - 4)</option>
-              <option value="MOB">MOB (मोबाइल काउंसलिंग वैन)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Registration Form Body -->
-      <form id="kaushalRegistrationForm" novalidate class="p-4 sm:p-8 space-y-5">
-
-        <!-- Top Metadata Row -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="regNoDisplay" class="block text-xs font-bold text-slate-700 mb-1">
-                पंजीयन क्रमांक (Registration No.) <span class="text-govTeal font-semibold">(स्वतः जारी / Queue Auto)</span>
-              </label>
-              <div class="relative flex items-center">
+            <!-- 3. आधार नंबर -->
+            <tr>
+              <td class="label-cell">आधार नंबर</td>
+              <td class="input-cell">
                 <input
                   type="text"
-                  id="regNoDisplay"
-                  readonly
-                  value="KP26-RJN01-SELF-0001"
-                  class="w-full rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-sm font-extrabold text-royalNavy tracking-wide"
-                />
-                <span class="no-print absolute right-2.5 px-2 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800 border border-teal-300">
-                  AUTO QUEUE
-                </span>
-              </div>
-              <p class="no-print text-[11px] text-slate-500 mt-0.5">
-                प्रत्येक शिविर स्थल के लिए कतार (FIFO Queue) प्रणाली से अलग क्रमांक स्वतः बनेगा।
-              </p>
-            </div>
-
-            <div>
-              <label for="regDate" class="block text-xs font-bold text-slate-700 mb-1">
-                दिनांक (Date) <span class="text-red-600">*</span> <span class="text-govTeal font-semibold">(स्वतः आज की तिथि)</span>
-              </label>
-              <input
-                type="date"
-                id="regDate"
-                required
-                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900"
-              />
-            </div>
-          </div>
-
-          <!-- Full-Width Camp Venue Dropdown -->
-          <div>
-            <label for="campVenue" class="block text-xs font-bold text-slate-700 mb-1">
-              शिविर स्थल (Camp Venue) <span class="text-red-600">*</span>
-            </label>
-            <select
-              id="campVenue"
-              required
-              onchange="updateNextRegPreview()"
-              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
-            >
-              <option value="RJN01|जिला कौशल विकास प्राधिकरण, कलेक्टर परिसर, राजनांदगांव">16.12.2026 — राजनांदगांव: जिला कौशल विकास प्राधिकरण, कलेक्टर परिसर, राजनांदगांव (RJN01)</option>
-              <option value="DGG01|Govt. ITI डोंगरगांव, विकासखंड डोंगरगांव">17.12.2026 — डोंगरगांव: Govt. ITI डोंगरगांव (DGG01)</option>
-              <option value="DGG02|जनपद पंचायत, डोंगरगांव">21.12.2026 — डोंगरगांव: जनपद पंचायत, डोंगरगांव (DGG02)</option>
-              <option value="DGH01|Govt. ITI एल.बी. नगर, डोंगरगढ़">22.12.2026 — डोंगरगढ़: Govt. ITI एल.बी. नगर (DGH01)</option>
-              <option value="DGH02|Govt. ITI डोंगरगढ़">22.12.2026 — डोंगरगढ़: Govt. ITI डोंगरगढ़ (DGH02)</option>
-              <option value="CHH01|पुराना कन्या शाला, आधार सेवा केन्द्र के पास गैंदाटोला, छुरिया">23.12.2026 — छुरिया: पुराना कन्या शाला, गैंदाटोला (CHH01)</option>
-              <option value="CHH02|Govt. ITI छुरिया">23.12.2026 — छुरिया: Govt. ITI छुरिया (CHH02)</option>
-              <option value="RJN02|Govt. ITI टेडेसरा, राजनांदगांव">24.12.2026 — राजनांदगांव: Govt. ITI टेडेसरा, राजनांदगांव (RJN02)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- SECTION 1: PERSONAL DETAILS                               -->
-        <!-- ========================================================= -->
-        <section>
-          <div class="section-header-bar bg-royalNavy text-white px-3.5 py-2 rounded-lg font-bold text-sm sm:text-base flex items-center justify-between">
-            <span>भाग 1: व्यक्तिगत विवरण (Personal Details) <span class="text-amber-300">*</span></span>
-            <span class="text-xs font-normal text-slate-200 hidden sm:inline">सभी 10 प्रविष्टियाँ एवं फोटो अनिवार्य</span>
-          </div>
-
-          <div class="mt-3.5 flex flex-col md:flex-row gap-4">
-            <!-- Left 10 Mandatory Fields -->
-            <div class="flex-1 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="applicantName" class="block text-xs font-bold text-slate-800 mb-1">
-                    1. आवेदक का नाम <span class="text-red-600">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="applicantName"
-                    required
-                    placeholder="आधार कार्ड के अनुसार पूरा नाम"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
-                  />
-                </div>
-
-                <div>
-                  <label for="fatherHusbandName" class="block text-xs font-bold text-slate-800 mb-1">
-                    2. पिता/पति का नाम <span class="text-red-600">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="fatherHusbandName"
-                    required
-                    placeholder="पिता या पति का पूरा नाम"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
-                  />
-                </div>
-              </div>
-
-              <!-- 3. Gender & 4. DOB -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div id="genderGroup">
-                  <label class="block text-xs font-bold text-slate-800 mb-1">
-                    3. लिंग <span class="text-red-600">*</span>
-                  </label>
-                  <div class="flex flex-wrap gap-3 pt-1">
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="gender" value="पुरुष" />
-                      <span>पुरुष</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="gender" value="महिला" />
-                      <span>महिला</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="gender" value="अन्य" />
-                      <span>अन्य</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="dob" class="block text-xs font-bold text-slate-800 mb-1">
-                    4. जन्मतिथि <span class="text-red-600">*</span> <span id="ageAutoBadge" class="ml-1 text-govTeal font-semibold"></span>
-                  </label>
-                  <input
-                    type="date"
-                    id="dob"
-                    required
-                    onchange="calculateApplicantAge()"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
-                  />
-                </div>
-              </div>
-
-              <!-- 5. Category -->
-              <div id="categoryGroup">
-                <label class="block text-xs font-bold text-slate-800 mb-1">
-                  5. श्रेणी <span class="text-red-600">*</span>
-                </label>
-                <div class="flex flex-wrap gap-4 pt-0.5">
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="category" value="ST" />
-                    <span>ST (अनुसूचित जनजाति)</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="category" value="SC" />
-                    <span>SC (अनुसूचित जाति)</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="category" value="OBC" />
-                    <span>OBC (अन्य पिछड़ा वर्ग)</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="category" value="सामान्य" />
-                    <span>सामान्य (General)</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- 6. Religion -->
-              <div id="religionGroup">
-                <label class="block text-xs font-bold text-slate-800 mb-1">
-                  6. धर्म <span class="text-red-600">*</span>
-                </label>
-                <div class="flex flex-wrap gap-3.5 pt-0.5">
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="हिन्दू" />
-                    <span>हिन्दू</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="मुस्लिम" />
-                    <span>मुस्लिम</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="ईसाई" />
-                    <span>ईसाई</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="सिख" />
-                    <span>सिख</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="बौद्ध" />
-                    <span>बौद्ध</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="जैन" />
-                    <span>जैन</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="अन्य" />
-                    <span>अन्य</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- 7. Divyang & 8. BPL -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div id="divyangGroup">
-                  <label class="block text-xs font-bold text-slate-800 mb-1">
-                    7. क्या आवेदक दिव्यांग है? <span class="text-red-600">*</span>
-                  </label>
-                  <div class="flex gap-4 pt-0.5">
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="divyang" value="हाँ" />
-                      <span>हाँ</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="divyang" value="नहीं" />
-                      <span>नहीं</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div id="bplGroup">
-                  <label class="block text-xs font-bold text-slate-800 mb-1">
-                    8. क्या आवेदक गरीबी रेखा प्रवर्ग से संबंधित है? <span class="text-red-600">*</span>
-                  </label>
-                  <div class="flex gap-4 pt-0.5">
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="bpl" value="हाँ" />
-                      <span>हाँ</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="bpl" value="नहीं" />
-                      <span>नहीं</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 9. Marital Status & 10. Aadhaar -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
-                <div id="maritalGroup">
-                  <label class="block text-xs font-bold text-slate-800 mb-1">
-                    9. वैवाहिक स्थिति <span class="text-red-600">*</span>
-                  </label>
-                  <div class="flex flex-wrap gap-3.5 pt-1">
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="maritalStatus" value="विवाहित" />
-                      <span>विवाहित</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="maritalStatus" value="अविवाहित" />
-                      <span>अविवाहित</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="maritalStatus" value="अन्य" />
-                      <span>अन्य</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="aadhaarNo" class="block text-xs font-bold text-slate-800 mb-1">
-                    10. आधार कार्ड क्रमांक <span class="text-red-600">*</span> <span class="text-[11px] font-normal text-slate-500">(12 अंक)</span>
-                  </label>
-                  <div class="flex gap-1.5">
-                    <input
-                      type="text"
-                      id="aadhaarNo"
-                      inputmode="numeric"
-                      maxlength="12"
-                      required
-                      placeholder="12 अंकों का आधार नंबर"
-                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-widest"
-                    />
-                    <button
-                      type="button"
-                      onclick="checkAadhaarDuplicate()"
-                      class="no-print shrink-0 px-2.5 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold"
-                    >
-                      डुप्लीकेट जाँचें
-                    </button>
-                  </div>
-                  <p id="aadhaarStatusMsg" class="no-print text-[11px] mt-1 font-semibold hidden"></p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Column: Passport Size Photo Box -->
-            <div class="w-full md:w-44 shrink-0 flex flex-col items-center">
-              <div
-                id="photoDropZone"
-                onclick="document.getElementById('applicantPhotoInput').click()"
-                class="w-36 h-44 border-2 border-dashed border-slate-400 rounded-xl bg-slate-50 flex flex-col items-center justify-center text-center p-2 cursor-pointer overflow-hidden relative"
-              >
-                <img id="photoPreviewImg" src="" alt="आवेदक का फोटो" class="hidden w-full h-full" style="object-fit: cover;" />
-                <div id="photoPlaceholderContent" class="flex flex-col items-center">
-                  <svg class="w-8 h-8 text-slate-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  <span class="text-xs font-bold text-slate-700 leading-tight">पासपोर्ट आकार का फोटो अपलोड करें <span class="text-red-600">*</span></span>
-                  <span class="no-print text-[10px] text-slate-500 mt-1">JPG / PNG (&lt; 300KB)</span>
-                </div>
-              </div>
-              <input
-                type="file"
-                id="applicantPhotoInput"
-                accept="image/png,image/jpeg,image/webp"
-                capture="user"
-                onchange="handleApplicantPhoto(event)"
-                class="hidden"
-              />
-              <button
-                type="button"
-                onclick="document.getElementById('applicantPhotoInput').click()"
-                class="no-print mt-1.5 text-xs font-semibold text-govTeal"
-              >
-                📷 फोटो चुनें / कैमरा खोलें
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECTION 2: PERMANENT ADDRESS & CONTACT                    -->
-        <!-- ========================================================= -->
-        <section>
-          <div class="section-header-bar bg-royalNavy text-white px-3.5 py-2 rounded-lg font-bold text-sm sm:text-base">
-            भाग 2: स्थायी पता एवं संपर्क विवरण (Permanent Address & Contact) <span class="text-amber-300">*</span>
-          </div>
-
-          <div class="mt-3.5 space-y-3">
-            <div>
-              <label for="permanentAddress" class="block text-xs font-bold text-slate-800 mb-1">
-                स्थायी पता (मकान नं. / मोहल्ला / पारा) <span class="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="permanentAddress"
-                required
-                placeholder="पूरा स्थायी पता लिखें"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="district" class="block text-xs font-bold text-slate-800 mb-1">
-                  जिला <span class="text-red-600">*</span>
-                </label>
-                <select id="district" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
-                  <option value="RAJNANDGAON" selected>RAJNANDGAON (राजनांदगांव)</option>
-                  <option value="KHAIRAGARH-CHHUIKHADAN-GANDAI">KHAIRAGARH-CHHUIKHADAN-GANDAI</option>
-                  <option value="MOHLA-MANPUR-AMBAGARH CHOWKI">MOHLA-MANPUR-AMBAGARH CHOWKI</option>
-                  <option value="DURG">DURG (दुर्ग)</option>
-                  <option value="BALOD">BALOD (बालोद)</option>
-                  <option value="KABIRDHAM">KABIRDHAM (कबीरधाम)</option>
-                  <option value="अन्य जिला">अन्य जिला (छत्तीसगढ़)</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="blockName" class="block text-xs font-bold text-slate-800 mb-1">
-                  ब्लाक (विकासखंड) <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="blockName"
-                  list="rjnBlocksList"
-                  required
-                  placeholder="विकासखंड चुनें या लिखें"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
-                />
-                <datalist id="rjnBlocksList">
-                  <option value="राजनांदगांव (Rajnandgaon)"></option>
-                  <option value="डोंगरगांव (Dongargaon)"></option>
-                  <option value="डोंगरगढ़ (Dongargarh)"></option>
-                  <option value="छुरिया (Chhuriya)"></option>
-                </datalist>
-              </div>
-
-              <div id="residentTypeGroup">
-                <label class="block text-xs font-bold text-slate-800 mb-1">
-                  निवासी <span class="text-red-600">*</span>
-                </label>
-                <div class="flex gap-4 pt-1.5">
-                  <label class="inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
-                    <input type="radio" name="residentType" value="शहरी" onchange="toggleResidentFields()" />
-                    <span>शहरी</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
-                    <input type="radio" name="residentType" value="ग्रामीण" onchange="toggleResidentFields()" />
-                    <span>ग्रामीण</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <!-- Urban Fields -->
-            <div id="urbanFieldsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div>
-                <label for="urbanBodyName" class="block text-xs font-bold text-slate-800 mb-1">
-                  (शहरी हेतु) नगर पालिका/नगर निगम/नगर पंचायत <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="urbanBodyName"
-                  placeholder="नगर निगम / नगर पालिका / नगर पंचायत का नाम"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
-                />
-              </div>
-              <div>
-                <label for="wardName" class="block text-xs font-bold text-slate-800 mb-1">
-                  वार्ड का नाम / क्रमांक <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="wardName"
-                  placeholder="वार्ड का नाम या क्रमांक लिखें"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
-                />
-              </div>
-            </div>
-
-            <!-- Rural Fields -->
-            <div id="ruralFieldsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div>
-                <label for="panchayatName" class="block text-xs font-bold text-slate-800 mb-1">
-                  (ग्रामीण हेतु) पंचायत का नाम <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="panchayatName"
-                  placeholder="ग्राम पंचायत का नाम लिखें"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
-                />
-              </div>
-              <div>
-                <label for="villageName" class="block text-xs font-bold text-slate-800 mb-1">
-                  ग्राम का नाम <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="villageName"
-                  placeholder="ग्राम का नाम लिखें"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
-                />
-              </div>
-            </div>
-
-            <!-- Pincode & Mobile -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="pincode" class="block text-xs font-bold text-slate-800 mb-1">
-                  पिनकोड <span class="text-red-600">*</span> <span class="text-[11px] font-normal text-slate-500">(6 अंक)</span>
-                </label>
-                <input
-                  type="text"
-                  id="pincode"
+                  id="aadhaarNo"
+                  class="form-control"
                   inputmode="numeric"
-                  maxlength="6"
-                  required
-                  placeholder="जैसे: 491441"
+                  maxlength="12"
                   oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-wider"
+                  required
                 />
-              </div>
+              </td>
+            </tr>
 
-              <div>
-                <label for="mobileNo" class="block text-xs font-bold text-slate-800 mb-1">
-                  सम्पर्क हेतु मोबाइल नम्बर (10 digit) <span class="text-red-600">*</span>
-                </label>
+            <!-- 4. जन्मतिथि -->
+            <tr>
+              <td class="label-cell">जन्मतिथि</td>
+              <td class="input-cell">
+                <input type="date" id="dob" class="form-control date-control" required />
+              </td>
+            </tr>
+
+            <!-- 5. लिंग -->
+            <tr>
+              <td class="label-cell">लिंग</td>
+              <td class="input-cell">
+                <select id="gender" class="form-control" required>
+                  <option value="">--चुनिऐ--</option>
+                  <option value="पुरुष">पुरुष</option>
+                  <option value="महिला">महिला</option>
+                  <option value="अन्य">अन्य</option>
+                </select>
+              </td>
+            </tr>
+
+            <!-- 6. मोबाइल नंबर -->
+            <tr>
+              <td class="label-cell">मोबाइल नंबर</td>
+              <td class="input-cell">
                 <input
                   type="tel"
                   id="mobileNo"
+                  class="form-control"
                   inputmode="numeric"
                   maxlength="10"
-                  required
-                  placeholder="10 अंकों का चालू मोबाइल नंबर"
                   oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-wider"
-                />
-                <p class="no-print text-[11px] text-red-600 mt-0.5">नोट: कृपया मोबाइल नंबर आपका या माता-पिता या निकटस्थ संबंधी का दें।</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECTION 3: EDUCATIONAL QUALIFICATION                      -->
-        <!-- ========================================================= -->
-        <section>
-          <div class="section-header-bar bg-royalNavy text-white px-3.5 py-2 rounded-lg font-bold text-sm sm:text-base">
-            भाग 3: शैक्षणिक योग्यता (Educational Qualification) <span class="text-amber-300">*</span>
-          </div>
-
-          <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="examName" class="block text-xs font-bold text-slate-800 mb-1">
-                परीक्षा का नाम <span class="text-red-600">*</span>
-              </label>
-              <select id="examName" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
-                <option value="">-- चुनिए --</option>
-                <option value="5वीं उत्तीर्ण">5वीं उत्तीर्ण</option>
-                <option value="8वीं उत्तीर्ण">8वीं उत्तीर्ण</option>
-                <option value="10वीं (हाई स्कूल)">10वीं (हाई स्कूल)</option>
-                <option value="12वीं (हायर सेकेंडरी)">12वीं (हायर सेकेंडरी)</option>
-                <option value="ITI (आई.टी.आई.)">ITI (आई.टी.आई.)</option>
-                <option value="डिप्लोमा / पॉलिटेक्निक">डिप्लोमा / पॉलिटेक्निक</option>
-                <option value="स्नातक (BA / BSc / BCom / अन्य)">स्नातक (BA / BSc / BCom / अन्य)</option>
-                <option value="स्नातकोत्तर (MA / MSc / MCom / अन्य)">स्नातकोत्तर (MA / MSc / MCom / अन्य)</option>
-                <option value="अन्य">अन्य</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="passingYear" class="block text-xs font-bold text-slate-800 mb-1">
-                उत्तीर्ण करने का वर्ष <span class="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="passingYear"
-                inputmode="numeric"
-                maxlength="4"
-                required
-                placeholder="जैसे: 2024"
-                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold"
-              />
-            </div>
-
-            <div>
-              <label for="boardUniversity" class="block text-xs font-bold text-slate-800 mb-1">
-                मण्डल / विश्वविद्यालय का नाम <span class="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="boardUniversity"
-                list="boardSuggestions"
-                required
-                placeholder="जैसे: CGBSE रायपुर / हेमचंद यादव वि.वि. दुर्ग"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
-              />
-              <datalist id="boardSuggestions">
-                <option value="छत्तीसगढ़ माध्यमिक शिक्षा मण्डल, रायपुर (CGBSE)"></option>
-                <option value="छत्तीसगढ़ राज्य ओपन स्कूल, रायपुर (CGSOS)"></option>
-                <option value="हेमचंद यादव विश्वविद्यालय, दुर्ग"></option>
-                <option value="पंडित रविशंकर शुक्ल विश्वविद्यालय, रायपुर"></option>
-                <option value="NCVT / SCVT (ITI)"></option>
-                <option value="CSVTU भिलाई"></option>
-              </datalist>
-            </div>
-
-            <div>
-              <label for="percentage" class="block text-xs font-bold text-slate-800 mb-1">
-                प्रतिशत (%) <span class="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="percentage"
-                required
-                placeholder="जैसे: 68.50"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold"
-              />
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECTION 4: SKILL TRAINING TRADE (ALL 144 COURSES)         -->
-        <!-- ========================================================= -->
-        <section>
-          <div class="section-header-bar bg-royalNavy text-white px-3.5 py-2 rounded-lg font-bold text-sm sm:text-base flex items-center justify-between">
-            <span>भाग 4: अपेक्षित कौशल प्रशिक्षण का विवरण (Skill Training Trade) <span class="text-amber-300">*</span></span>
-            <span class="text-xs font-normal text-amber-200 hidden sm:inline">कुल 144 NSQF पाठ्यक्रम उपलब्ध</span>
-          </div>
-
-          <div class="mt-3.5 space-y-3.5">
-            <!-- 11. Sector Selection + Quick Search -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="sectorSelect" class="block text-xs font-bold text-slate-800 mb-1">
-                  11. शाखा (सेक्टर) का नाम, जिसमें कौशल प्रशिक्षण अपेक्षित है <span class="text-red-600">*</span>
-                </label>
-                <select
-                  id="sectorSelect"
                   required
-                  onchange="filterCoursesBySector()"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
-                >
-                  <option value="">-- सभी सेक्टर (चुनिए) --</option>
-                </select>
-              </div>
-
-              <div class="no-print">
-                <label for="courseQuickSearch" class="block text-xs font-bold text-slate-800 mb-1">
-                  🔍 त्वरित कोर्स खोजें (नाम या QP कोड लिखें)
-                </label>
-                <input
-                  type="text"
-                  id="courseQuickSearch"
-                  oninput="filterCoursesBySector()"
-                  placeholder="जैसे: Solar, Tailor, Electrician, IT, Health..."
-                  class="w-full rounded-lg border border-slate-300 bg-amber-50/40 px-3 py-2 text-sm font-medium"
                 />
-              </div>
-            </div>
+              </td>
+            </tr>
 
-            <!-- 12. 3 Course Options -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
-              <div class="text-xs font-bold text-slate-800">
-                12. पाठ्यक्रम / ट्रेड का नाम (3 विकल्प चुनें / लिखें) <span class="text-red-600">*</span>:
-              </div>
+            <!-- 7. जिला -->
+            <tr>
+              <td class="label-cell">जिला</td>
+              <td class="input-cell">
+                <input type="text" id="district" class="form-control" value="RAJNANDGAON" readonly />
+              </td>
+            </tr>
 
-              <div>
-                <label for="courseOption1" class="block text-xs font-bold text-royalNavy mb-1">
-                  विकल्प 1 (पहली प्राथमिकता - अनिवार्य) <span class="text-red-600">*</span>
-                </label>
-                <select
-                  id="courseOption1"
-                  required
-                  onchange="updateCourseMetaPreview(1)"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
-                >
-                  <option value="">-- पहले सेक्टर चुनें या सूची से पाठ्यक्रम चुनें --</option>
+            <!-- 8. विकासखंड -->
+            <tr>
+              <td class="label-cell">विकासखंड</td>
+              <td class="input-cell">
+                <select id="blockName" class="form-control" required>
+                  <option value="">--चुनिऐ--</option>
+                  <option value="RAJNANDGAON">RAJNANDGAON (राजनांदगांव)</option>
+                  <option value="DONGARGAON">DONGARGAON (डोंगरगांव)</option>
+                  <option value="DONGARGARH">DONGARGARH (डोंगरगढ़)</option>
+                  <option value="CHHURIYA">CHHURIYA (छुरिया)</option>
                 </select>
-                <div id="courseMeta1" class="mt-1 text-xs font-semibold text-govTeal hidden"></div>
-              </div>
+              </td>
+            </tr>
 
-              <div>
-                <label for="courseOption2" class="block text-xs font-bold text-slate-700 mb-1">
-                  विकल्प 2 (दूसरी प्राथमिकता - वैकल्पिक)
-                </label>
-                <select
-                  id="courseOption2"
-                  onchange="updateCourseMetaPreview(2)"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
-                >
-                  <option value="">-- वैकल्पिक: दूसरा पाठ्यक्रम चुनें --</option>
-                </select>
-                <div id="courseMeta2" class="mt-1 text-xs font-semibold text-slate-600 hidden"></div>
-              </div>
-
-              <div>
-                <label for="courseOption3" class="block text-xs font-bold text-slate-700 mb-1">
-                  विकल्प 3 (तीसरी प्राथमिकता - वैकल्पिक)
-                </label>
-                <select
-                  id="courseOption3"
-                  onchange="updateCourseMetaPreview(3)"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
-                >
-                  <option value="">-- वैकल्पिक: तीसरा पाठ्यक्रम चुनें --</option>
-                </select>
-                <div id="courseMeta3" class="mt-1 text-xs font-semibold text-slate-600 hidden"></div>
-              </div>
-            </div>
-
-            <!-- 13. Willingness Outside District -->
-            <div id="outsideDistrictGroup">
-              <label class="block text-xs font-bold text-slate-800 mb-1">
-                13. क्या जिले के बाहर कौशल प्रशिक्षण प्राप्त करने की इच्छा है ? <span class="text-red-600">*</span>
-              </label>
-              <div class="flex gap-5 pt-0.5">
-                <label class="inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
-                  <input type="radio" name="outsideDistrict" value="हाँ" />
-                  <span>हाँ (Yes)</span>
-                </label>
-                <label class="inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
-                  <input type="radio" name="outsideDistrict" value="नहीं" />
-                  <span>नहीं (No)</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECTION 5: DISTINCT MODE-SPECIFIC DECLARATION & CONSENT   -->
-        <!-- ========================================================= -->
-        <section id="section5Container">
-          <!-- MODE A: APPLICANT SELF-DECLARATION -->
-          <div id="sec5SelfBlock" class="border-2 border-royalNavy/20 rounded-xl overflow-hidden bg-blue-50/40">
-            <div class="section-header-bar bg-royalNavy text-white px-3.5 py-2 font-bold text-sm sm:text-base flex flex-wrap items-center justify-between gap-2">
-              <span>भाग 5: आवेदक की स्व-घोषणा एवं सहमति (Applicant Self-Declaration & Consent) <span class="text-amber-300">*</span></span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white border border-blue-300">
-                🙋‍♂️ आवेदक स्वयं मोड
-              </span>
-            </div>
-
-            <div class="p-4 space-y-3">
-              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white p-3 rounded-lg border border-slate-200">
-                “मैं घोषणा करता/करती हूँ कि मेरे द्वारा ऊपर दी गई सभी जानकारी एवं अपलोड किए गए दस्तावेज पूर्णतः सत्य एवं सही हैं। मैं <strong>कौशल पखवाड़ा - 2026</strong> के अंतर्गत निःशुल्क कौशल प्रशिक्षण प्राप्त करने हेतु अपनी स्वेच्छा से सहमति प्रदान करता/करती हूँ। किसी भी जानकारी के असत्य पाए जाने पर मेरा आवेदन/पंजीयन निरस्त किया जा सकेगा।”
-              </p>
-
-              <label id="selfConsentLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-blue-300 cursor-pointer">
-                <input type="checkbox" id="selfConsentCheckbox" class="mt-0.5" />
-                <span class="text-xs sm:text-sm font-bold text-slate-900">
-                  मैं उपरोक्त स्व-घोषणा से सहमत हूँ एवं दर्ज की गई सभी जानकारी की सत्यता की पुष्टि करता/करती हूँ। <span class="text-red-600">*</span>
-                </span>
-              </label>
-
-              <div class="no-print pt-1">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-slate-600">
-                    वैकल्पिक: आवेदक के हस्ताक्षर / अंगूठे का निशान (यदि उपलब्ध हो तो जोड़ें)
-                  </span>
-                  <button
-                    type="button"
-                    onclick="toggleOptionalSignatureBox()"
-                    id="toggleSigBtn"
-                    class="text-xs font-bold text-govTeal"
-                  >
-                    + हस्ताक्षर / अंगूठे का निशान जोड़ें (वैकल्पिक)
-                  </button>
+            <!-- 9. कौशल प्रशिक्षण में रूचि -->
+            <tr>
+              <td class="label-cell">कौशल प्रशिक्षण में रूचि</td>
+              <td class="input-cell">
+                <div class="radio-row" id="interestGroup">
+                  <label class="radio-label">
+                    <input type="radio" name="trainingInterest" value="हाँ" checked />
+                    <span>हाँ</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="trainingInterest" value="नहीं" />
+                    <span>नहीं</span>
+                  </label>
                 </div>
+              </td>
+            </tr>
 
-                <div id="optionalSignatureWrapper" class="hidden mt-2.5 p-3 bg-white rounded-xl border border-slate-300 space-y-2.5">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-slate-700">यहाँ हस्ताक्षर करें या अंगूठे के निशान की फोटो अपलोड करें:</span>
-                    <div class="flex items-center gap-2">
-                      <label class="px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer border border-slate-300">
-                        📤 फोटो अपलोड करें
-                        <input type="file" accept="image/*" onchange="uploadSignatureImage(event)" class="hidden" />
-                      </label>
-                      <button type="button" onclick="clearSignaturePad()" class="px-2.5 py-1 rounded bg-red-50 text-xs font-semibold text-red-700 border border-red-200">
-                        साफ़ करें
-                      </button>
-                    </div>
-                  </div>
-                  <div class="relative w-full h-24 bg-slate-50 border border-dashed border-slate-400 rounded-lg overflow-hidden">
-                    <canvas id="signatureCanvas" class="w-full h-full"></canvas>
-                    <img id="uploadedSigPreview" src="" alt="हस्ताक्षर" class="hidden h-full mx-auto" style="object-fit: contain;" />
-                  </div>
+            <!-- 10. कोर्स का नाम (प्रथम पसंद) -->
+            <tr>
+              <td class="label-cell">कोर्स का नाम</td>
+              <td class="input-cell">
+                <div class="course-pair">
+                  <select id="sector1" class="form-control sector-select" onchange="onSectorChange(1)" required>
+                    <option value="">-- सेक्टर --</option>
+                  </select>
+                  <select id="course1" class="form-control trade-select" onchange="onCourseChange(1)" required>
+                    <option value="">-- प्रथम पसंद --</option>
+                  </select>
                 </div>
-              </div>
-            </div>
-          </div>
+              </td>
+            </tr>
 
-          <!-- MODE B: OPERATOR VERIFICATION & APPLICANT CONSENT -->
-          <div id="sec5OperatorBlock" class="hidden border-2 border-govTeal/40 rounded-xl overflow-hidden bg-teal-50/40">
-            <div class="section-header-bar bg-govTeal text-white px-3.5 py-2 font-bold text-sm sm:text-base flex flex-wrap items-center justify-between gap-2">
-              <span>भाग 5: ऑपरेटर सत्यापन एवं आवेदक सहमति (Operator Verification & Applicant Consent) <span class="text-amber-300">*</span></span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950">
-                🧑‍💻 ऑपरेटर सहायता मोड
-              </span>
-            </div>
+            <!-- 11. कोर्स का नाम (द्वितीय पसंद) -->
+            <tr>
+              <td class="label-cell">कोर्स का नाम</td>
+              <td class="input-cell">
+                <div class="course-pair">
+                  <select id="sector2" class="form-control sector-select" onchange="onSectorChange(2)">
+                    <option value="">-- सेक्टर --</option>
+                  </select>
+                  <select id="course2" class="form-control trade-select" onchange="onCourseChange(2)">
+                    <option value="">-- द्वितीय पसंद --</option>
+                  </select>
+                </div>
+              </td>
+            </tr>
 
-            <div class="p-4 space-y-3">
-              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white p-3 rounded-lg border border-teal-200">
-                “मैं (शिविर ऑपरेटर / प्रतिनिधि) प्रमाणित करता/करती हूँ कि उपरोक्त समस्त प्रविष्टियाँ आवेदक की उपस्थिति में, उनके मूल दस्तावेजों (आधार कार्ड, शैक्षणिक अंकसूची आदि) से मिलान कर तथा उनकी स्पष्ट मौखिक/लिखित सहमति के उपरांत सही-सही दर्ज की गई हैं। आवेदक को संबंधित प्रशिक्षण योजना एवं पाठ्यक्रम की जानकारी दे दी गई है।”
-              </p>
+            <!-- 12. कोर्स का नाम (तृतीय पसंद) -->
+            <tr>
+              <td class="label-cell">कोर्स का नाम</td>
+              <td class="input-cell">
+                <div class="course-pair">
+                  <select id="sector3" class="form-control sector-select" onchange="onSectorChange(3)">
+                    <option value="">-- सेक्टर --</option>
+                  </select>
+                  <select id="course3" class="form-control trade-select" onchange="onCourseChange(3)">
+                    <option value="">-- तृतीय पसंद --</option>
+                  </select>
+                </div>
+              </td>
+            </tr>
 
-              <div class="space-y-2">
-                <label id="opDocCheckLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-teal-300 cursor-pointer">
-                  <input type="checkbox" id="opDocVerifiedCheckbox" class="mt-0.5" />
-                  <span class="text-xs sm:text-sm font-bold text-slate-900">
-                    1. आवेदक के मूल दस्तावेजों (आधार कार्ड एवं शैक्षणिक प्रमाण-पत्र) का प्रत्यक्ष मिलान कर लिया गया है। <span class="text-red-600">*</span>
-                  </span>
-                </label>
-
-                <label id="opConsentCheckLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-teal-300 cursor-pointer">
-                  <input type="checkbox" id="opApplicantConsentCheckbox" class="mt-0.5" />
-                  <span class="text-xs sm:text-sm font-bold text-slate-900">
-                    2. आवेदक को चयनित पाठ्यक्रम की जानकारी दे दी गई है तथा आवेदक ने CSSDA पोर्टल पर पंजीयन हेतु अपनी सहमति दी है। <span class="text-red-600">*</span>
-                  </span>
-                </label>
-              </div>
-
-              <div class="flex items-center gap-2 text-xs font-semibold text-teal-900 bg-teal-100/70 px-3 py-2 rounded-lg border border-teal-300">
-                <span>ℹ️</span>
-                <span>ऑपरेटर सहायता मोड में आवेदक के डिजिटल हस्ताक्षर की आवश्यकता नहीं है; ऑपरेटर सत्यापन से पंजीयन मान्य होगा।</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Submit & Reset Action Bar -->
-        <div class="no-print pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <button
-            type="button"
-            onclick="resetRegistrationForm()"
-            class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm"
-          >
-            ↺ फॉर्म रीसेट करें
-          </button>
-
-          <button
-            type="submit"
-            class="w-full sm:w-auto px-8 py-3 rounded-xl bg-govTeal text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2"
-          >
-            <span>✅ पंजीयन सुरक्षित करें (Submit Registration)</span>
-          </button>
-        </div>
+            <!-- सुरक्षित करें बटन -->
+            <tr>
+              <td colspan="2" class="submit-cell">
+                <button type="submit" id="submitBtn" class="btn-submit">सुरक्षित करें</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </form>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- TAB 2: VENUE-WISE SAVED RECORDS & EXCEL REPORT            -->
-    <!-- ========================================================= -->
-    <div id="savedRecordsView" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-royalNavy">शिविर स्थल-वार पंजीयन सारांश (Venue-Wise Summary)</h2>
-            <p class="text-xs text-slate-500">कौशल पखवाड़ा - 2026 दैनिक CSSDA पोर्टल रिपोर्टिंग हेतु</p>
-          </div>
-
-          <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onclick="exportRecordsToCSV()"
-              class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow flex items-center gap-1.5"
-            >
-              <span>📥 Excel (CSV) डाउनलोड करें</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="venueSummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    <!-- VIEW 2: SAVED ENTRIES LIST -->
+    <div id="listView" class="entry-card hidden">
+      <div class="records-header">
+        <div style="font-weight: 700; color: #133B53; font-size: 16px;">कौशल पखवाड़ा-2026 दर्ज प्रविष्टियाँ</div>
+        <button type="button" class="btn-submit" style="padding: 6px 14px; font-size: 13px;" onclick="exportCSV()">📥 Excel (CSV) डाउनलोड</button>
       </div>
-
-      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6">
-        <div class="flex flex-col sm:flex-row gap-3 justify-between mb-4">
-          <input
-            type="text"
-            id="recordsSearchInput"
-            oninput="renderSavedRecordsTable()"
-            placeholder="नाम, आधार, मोबाइल या पंजीयन क्रमांक से खोजें..."
-            class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
-          />
-          <select
-            id="recordsVenueFilter"
-            onchange="renderSavedRecordsTable()"
-            class="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
-          >
-            <option value="ALL">सभी शिविर स्थल (All Venues)</option>
-            <option value="RJN01">RJN01 - कलेक्टर परिसर, राजनांदगांव</option>
-            <option value="DGG01">DGG01 - Govt. ITI डोंगरगांव</option>
-            <option value="DGG02">DGG02 - जनपद पंचायत, डोंगरगांव</option>
-            <option value="DGH01">DGH01 - Govt. ITI एल.बी. नगर</option>
-            <option value="DGH02">DGH02 - Govt. ITI डोंगरगढ़</option>
-            <option value="CHH01">CHH01 - पुराना कन्या शाला गैंदाटोला</option>
-            <option value="CHH02">CHH02 - Govt. ITI छुरिया</option>
-            <option value="RJN02">RJN02 - Govt. ITI टेडेसरा</option>
-          </select>
-        </div>
-
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-royalNavy text-white">
-                <th class="p-3 font-bold">पंजीयन क्रमांक</th>
-                <th class="p-3 font-bold">दिनांक</th>
-                <th class="p-3 font-bold">माध्यम (Mode)</th>
-                <th class="p-3 font-bold">आवेदक का नाम</th>
-                <th class="p-3 font-bold">मोबाइल / आधार</th>
-                <th class="p-3 font-bold">प्रथम कोर्स (QP Code)</th>
-                <th class="p-3 font-bold text-center">कार्यवाही</th>
-              </tr>
-            </thead>
-            <tbody id="recordsTableBody" class="divide-y divide-slate-200"></tbody>
-          </table>
-        </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>क्र.</th>
+              <th>पंजीयन नं.</th>
+              <th>उम्मीदवार का नाम</th>
+              <th>पिता का नाम</th>
+              <th>आधार नंबर</th>
+              <th>मोबाइल</th>
+              <th>विकासखंड</th>
+              <th>प्रथम पसंद कोर्स</th>
+            </tr>
+          </thead>
+          <tbody id="entriesTableBody"></tbody>
+        </table>
       </div>
     </div>
   </main>
 
+  <!-- Toast Banner -->
+  <div id="toastBox" class="toast hidden">
+    <div id="toastTitle" class="toast-title"></div>
+    <div id="toastMsg" class="toast-msg"></div>
+  </div>
+
   <script>
     // =========================================================================
-    // 1. COMPLETE 144 NSQF COURSES DATASET
+    // 1. ALL 144 NSQF SECTORS & COURSES
     // =========================================================================
     const COURSES_144 = [
-      { id: 1, sector: "Aerospace and Aviation", code: "AAS/Q6301", level: "4", name: "Drone Operator - Multi Rotor", hours: 270 },
-      { id: 2, sector: "Agriculture", code: "AGR/Q4101", level: "4", name: "Dairy Farmer - Entrepreneur", hours: 300 },
-      { id: 3, sector: "Agriculture", code: "AGR/N1256", level: "4", name: "Essentials of Sustainable usage of fertilizer and soil ameliorants", hours: 38 },
-      { id: 4, sector: "Agriculture", code: "AGR/Q4908", level: "4", name: "Fish Seed Grower", hours: 360 },
-      { id: 5, sector: "Agriculture", code: "AGR/Q0701", level: "4", name: "Floriculturist", hours: 300 },
-      { id: 6, sector: "Agriculture", code: "AGR/Q4905", level: "4", name: "Freshwater Aquaculture Farmer", hours: 270 },
-      { id: 7, sector: "Agriculture", code: "AGR/Q1006", level: "3", name: "Kisan Drone Operator", hours: 180 },
-      { id: 8, sector: "Agriculture", code: "AGR/Q0801", level: "4", name: "Master Gardener", hours: 270 },
-      { id: 9, sector: "Agriculture", code: "AGR/Q1002", level: "4", name: "Micro-Irrigation Technician", hours: 300 },
-      { id: 10, sector: "Agriculture", code: "AGR/Q7803", level: "4", name: "Mushroom Grower", hours: 330 },
-      { id: 11, sector: "Agriculture", code: "AGR/MCr0005", level: "3.5", name: "Quality Assurance in Grain Storage", hours: 15 },
-      { id: 12, sector: "Agriculture", code: "AGR/Q7101", level: "4", name: "Quality Seed Grower", hours: 270 },
-      { id: 13, sector: "Agriculture", code: "AGR/Q5201", level: "3", name: "Sericulturist- Tasar Silk Reeler", hours: 240 },
-      { id: 14, sector: "Agriculture", code: "AGR/Q5202", level: "2", name: "Silkworm Rearer", hours: 180 },
-      { id: 15, sector: "Agriculture", code: "AGR/Q4306", level: "4", name: "Small Poultry Farmer", hours: 300 },
-      { id: 16, sector: "Agriculture", code: "AGR/Q6701", level: "4", name: "Solar Pump Technician", hours: 300 },
-      { id: 17, sector: "Agriculture", code: "AGR/Q1101", level: "4", name: "Tractor operator", hours: 240 },
-      { id: 18, sector: "Agriculture", code: "AGR/Q1108", level: "4", name: "Tractor Service Mechanic", hours: 330 },
-      { id: 19, sector: "Agriculture", code: "AGR/Q4607", level: "4", name: "Zoo Animal Keeper- Small Captive animals", hours: 330 },
-      { id: 20, sector: "Apparel", code: "AMH/Q1001", level: "2", name: "Hand Embroiderer (Addawala)", hours: 240 },
-      { id: 21, sector: "Apparel", code: "AMH/Q1947", level: "3", name: "Self Employed Tailor", hours: 360 },
-      { id: 22, sector: "Apparel", code: "AMH/Q0301", level: "3", name: "Sewing Machine Operator", hours: 270 },
-      { id: 23, sector: "Automotive", code: "ASC/Q9703", level: "3", name: "Commercial Vehicle Driver", hours: 300 },
-      { id: 24, sector: "Automotive", code: "ASC/Q9701", level: "2", name: "Driving Assistant", hours: 135 },
-      { id: 25, sector: "Automotive", code: "ASC/Q3605", level: "3.5", name: "Electric Vehicle Assembly Technician", hours: 330 },
-      { id: 26, sector: "Automotive", code: "ASC/Q6809", level: "3.5", name: "Electric Vehicle Maintenance Technician", hours: 330 },
-      { id: 27, sector: "Automotive", code: "ASC/Q6307", level: "3.5", name: "Electric Vehicle Quality Control Inspector", hours: 330 },
-      { id: 28, sector: "Automotive", code: "ASC/Q1401", level: "3", name: "Four Wheeler Service Assistant", hours: 330 },
-      { id: 29, sector: "Automotive", code: "ASC/Q1402", level: "4", name: "Four Wheeler Service Technician", hours: 390 },
-      { id: 30, sector: "Automotive", code: "ASC/Q9702", level: "2.5", name: "Light Motor Vehicle Driver", hours: 180 },
-      { id: 31, sector: "Automotive", code: "ASC/Q9705", level: "3", name: "Taxi Driver", hours: 240 },
-      { id: 32, sector: "Automotive", code: "ASC/Q1423", level: "3", name: "Two Wheeler Service Assistant", hours: 330 },
-      { id: 33, sector: "Automotive", code: "ASC/Q1411", level: "4", name: "Two Wheeler Service Technician", hours: 390 },
-      { id: 34, sector: "Beauty & Wellness", code: "BWS/Q2201", level: "4", name: "Yoga Instructor (B&W)", hours: 240 },
-      { id: 35, sector: "BFSI", code: "BSC/Q8103", level: "4", name: "Accounts Assistant", hours: 270 },
-      { id: 36, sector: "BFSI", code: "BSC/Q8102", level: "4", name: "GST Assistant", hours: 270 },
-      { id: 37, sector: "Capital Goods", code: "CSC/Q0202", level: "2", name: "Assistant Manual Metal Arc Welding/ Shielded Metal Arc Welding Welder", hours: 270 },
-      { id: 38, sector: "Capital Goods", code: "MSME/CSC/Q0501", level: "3", name: "ASSISTANT OPERATOR- CNC TURNING -TOOL ROOM", hours: 510 },
-      { id: 39, sector: "Capital Goods", code: "MSME/CSC/Q4701", level: "3", name: "ASST. OPERATOR - CNC MILLING (TOOL ROOM)", hours: 510 },
-      { id: 40, sector: "Capital Goods", code: "CSC/Q0401", level: "5", name: "CNC Programmer", hours: 420 },
-      { id: 41, sector: "Capital Goods", code: "MSME/CSC/Q0401", level: "4.5", name: "CNC PROGRAMMER -TOOL ROOM", hours: 480 },
-      { id: 42, sector: "Capital Goods", code: "CSC/Q0115", level: "4", name: "CNC Turning Operator", hours: 360 },
-      { id: 43, sector: "Capital Goods", code: "CSC/Q0303", level: "3", name: "Fitter - Fabrication", hours: 360 },
-      { id: 44, sector: "Capital Goods", code: "MSME/CSC/Q3201", level: "4.5", name: "JR. DESIGNER - TOOL", hours: 420 },
-      { id: 45, sector: "Capital Goods", code: "MSME/CSC/Q2601", level: "3", name: "JR. TECHNICIAN - INSPECTION & QUALITY CONTROL", hours: 480 },
-      { id: 46, sector: "Capital Goods", code: "MSME/CSC/Q2901", level: "3.5", name: "Jr. Technician -Tool & Die Maker", hours: 1080 },
-      { id: 47, sector: "Capital Goods", code: "MSME/CSC/Q2701", level: "3", name: "JR. TECHNICIAN WELDING", hours: 480 },
-      { id: 48, sector: "Capital Goods", code: "CSC/Q0204", level: "3", name: "Manual Metal Arc Welding/ Shielded Metal Arc Welding Welder", hours: 360 },
-      { id: 49, sector: "Capital Goods", code: "MSME/CSC/Q0601", level: "4.5", name: "SR. TECHNICIAN -MACHINE MAINTENANCE AND AUTOMATION", hours: 420 },
-      { id: 50, sector: "Capital Goods", code: "MSME/CSC/Q3501", level: "4", name: "TECHNICIAN -CNC MACHINING", hours: 330 },
-      { id: 51, sector: "Capital Goods", code: "MSME/CSC/Q5101", level: "4", name: "Technician- Tool and Die", hours: 1200 },
-      { id: 52, sector: "Chemicals & Petrochemicals", code: "CPC/Q0702", level: "3.5", name: "Machine Operator - CNC Lathe", hours: 420 },
-      { id: 53, sector: "Chemicals & Petrochemicals", code: "QG-03CP04130-2025-V2-CIPET", level: "3", name: "Assistant Machine Operator – Injection Moulding", hours: 420 },
-      { id: 54, sector: "Chemicals & Petrochemicals", code: "QG-03-CP04133-2025-V2-CIPET", level: "3", name: "Assistant Machine Operator - Plastics Recycling", hours: 420 },
-      { id: 55, sector: "Construction", code: "CON/Q0602", level: "3", name: "Assistant Electrician", hours: 330 },
-      { id: 56, sector: "Construction", code: "CON/Q1103", level: "3", name: "Assistant False Ceiling and Drywall Installer", hours: 300 },
-      { id: 57, sector: "Construction", code: "CON/Q0102", level: "3", name: "Assistant Mason", hours: 300 },
-      { id: 58, sector: "Construction", code: "CON/Q0302", level: "3", name: "Assistant Shuttering Carpenter", hours: 300 },
-      { id: 59, sector: "Construction", code: "MSME/CON/Q0801", level: "4.5", name: "Front Line Junior Supervisor (Construction)", hours: 480 },
-      { id: 60, sector: "Construction", code: "CON/Q3603", level: "3.5", name: "Rural Mason", hours: 120 },
-      { id: 61, sector: "Domestic Workers", code: "DWC/Q0801", level: "3", name: "Elderly Caretaker (Non-Clinical)", hours: 180 },
-      { id: 62, sector: "Domestic Workers", code: "DWC/Q0101", level: "2", name: "Housekeeper cum Cook (Household and Small Establishment)", hours: 240 },
-      { id: 63, sector: "Electronics", code: "ELE/Q6604", level: "4", name: "Battery System Assembly Operator", hours: 240 },
-      { id: 64, sector: "Electronics", code: "NIE/ELE/Q0802", level: "3", name: "Biomedical Equipment Maintenance Assistant", hours: 210 },
-      { id: 65, sector: "Electronics", code: "ELE/Q4605", level: "4", name: "CCTV Installation Technician", hours: 300 },
-      { id: 66, sector: "Electronics", code: "MSME/ELE/Q1601", level: "4", name: "CISCO Certified Network Associate", hours: 390 },
-      { id: 67, sector: "Electronics", code: "ELE/Q6605", level: "4", name: "Electronic Hardware Assembly Operator", hours: 240 },
-      { id: 68, sector: "Electronics", code: "ELE/Q3102", level: "4", name: "Field Technician - Air Conditioner", hours: 390 },
-      { id: 69, sector: "Electronics", code: "ELE/Q4601", level: "4", name: "Field Technician Computing And Peripherals", hours: 300 },
-      { id: 70, sector: "Electronics", code: "ELE/Q4606", level: "4", name: "Field Technician Networking and Storage", hours: 390 },
-      { id: 71, sector: "Electronics", code: "ELE/Q3104", level: "4", name: "Field Technician Other Home Appliances", hours: 390 },
-      { id: 72, sector: "Electronics", code: "MSME/ELE/Q1701", level: "4.5", name: "Jr. Embedded Developer", hours: 540 },
-      { id: 73, sector: "Electronics", code: "ELE/Q9302", level: "4", name: "LED Light Repair Technician", hours: 390 },
-      { id: 74, sector: "Electronics", code: "ELE/Q8104", level: "4", name: "Mobile Phone Hardware Repair Technician", hours: 390 },
-      { id: 75, sector: "Electronics", code: "ELE/Q5901", level: "4", name: "Solar Panel Installation Technician", hours: 390 },
-      { id: 76, sector: "Food Processing", code: "FIC/Q5005", level: "3", name: "Assistant Baking Technician", hours: 210 },
-      { id: 77, sector: "Green Jobs", code: "SGJ/Q4001", level: "3", name: "Junior Technician- Solar EV charging station", hours: 210 },
-      { id: 78, sector: "Green Jobs", code: "SGJ/Q4005", level: "3", name: "Plastic Recycling Operator", hours: 210 },
-      { id: 79, sector: "Green Jobs", code: "SGJ/Q0111", level: "2", name: "Solar PV Installation Helper", hours: 210 },
-      { id: 80, sector: "Green Jobs", code: "SGJ/Q0102", level: "4", name: "Solar PV Installer - Electrical", hours: 210 },
-      { id: 81, sector: "Green Jobs", code: "SGJ/Q0101", level: "4", name: "Solar PV Installer (Suryamitra)", hours: 300 },
-      { id: 82, sector: "Handicrafts and Carpet", code: "HCS/Q8701", level: "3", name: "Bamboo Work Artisan", hours: 510 },
-      { id: 83, sector: "Handicrafts and Carpet", code: "HCS/Q7403", level: "3", name: "Jute Products Stitching Operator", hours: 330 },
-      { id: 84, sector: "Handicrafts and Carpet", code: "HCS/Q2802", level: "4", name: "Metal Craft Artisan (including Engraving and Stamping as elective)", hours: 420 },
-      { id: 85, sector: "Handicrafts and Carpet", code: "HCS/Q7301", level: "4", name: "Traditional Hand Embroiderer", hours: 450 },
-      { id: 86, sector: "Healthcare", code: "HSS/Q3902", level: "6", name: "Ayurveda Dietician", hours: 540 },
-      { id: 87, sector: "Healthcare", code: "HSS/Q5601", level: "4", name: "Biomedical Equipment Assistant", hours: 270 },
-      { id: 88, sector: "Healthcare", code: "HSS/Q6104", level: "6", name: "Duty Manager (Patient Relation Services)", hours: 320 },
-      { id: 89, sector: "Healthcare", code: "HSS/Q2301", level: "4", name: "Emergency Medical Technician-Basic", hours: 180 },
-      { id: 90, sector: "Healthcare", code: "HSS/Q2306", level: "4", name: "Frontline Health Caregiving Associate", hours: 225 },
-      { id: 91, sector: "Healthcare", code: "HSS/Q5101", level: "3", name: "General Duty Assistant", hours: 570 },
-      { id: 92, sector: "Healthcare", code: "HSS/Q5102", level: "3", name: "Home Health Aide", hours: 570 },
-      { id: 93, sector: "Healthcare", code: "HSS/Q5501", level: "4", name: "Medical Records Assistant", hours: 600 },
-      { id: 94, sector: "Healthcare", code: "HSS/Q0501", level: "4", name: "Phlebotomist", hours: 570 },
-      { id: 95, sector: "Hydrocarbon", code: "HYC/N3114", level: "3", name: "Electric Vehicle Charging and battery swapping activities at Retail Outlet (Fuel Station)", hours: 105 },
-      { id: 96, sector: "Infrastructure Equipment", code: "IES/Q0101", level: "4", name: "Backhoe Loader Operator", hours: 240 },
-      { id: 97, sector: "Iron and Steel", code: "ISC/Q1001", level: "3", name: "Assistant Electrician", hours: 330 },
-      { id: 98, sector: "Iron and Steel", code: "ISC/Q0905", level: "3", name: "Assistant Fitter - Levelling, Alignment & Balancing", hours: 330 },
-      { id: 99, sector: "IT-ITeS", code: "SSC/Q0903", level: "5", name: "Analyst Application Security", hours: 360 },
-      { id: 100, sector: "IT-ITeS", code: "SSC/Q2202", level: "4", name: "Customer Care Sr. Executive (Voice and Non- Voice)", hours: 270 },
-      { id: 101, sector: "IT-ITeS", code: "SSC/Q2212", level: "3", name: "Digital Mitra", hours: 190 },
-      { id: 102, sector: "IT-ITeS", code: "SSC/Q0101", level: "4", name: "IT Technical Support Associate", hours: 300 },
-      { id: 103, sector: "IT-ITeS", code: "SSC/Q0508", level: "4", name: "Junior Software Developer", hours: 330 },
-      { id: 104, sector: "IT-ITeS", code: "SSC/Q2702", level: "4", name: "Sr. Associate - Desktop Publishing (DTP)", hours: 300 },
-      { id: 105, sector: "IT-ITeS", code: "SSC/Q0110", level: "3", name: "IT Helpdesk Attendant", hours: 270 },
-      { id: 106, sector: "Logistics", code: "LSC/Q2603", level: "3", name: "E-commerce Delivery Associate", hours: 300 },
-      { id: 107, sector: "Logistics", code: "LSC/Q2102", level: "3", name: "Warehouse Picker", hours: 300 },
-      { id: 108, sector: "Management", code: "MEP/Q1205", level: "4.5", name: "Documentation Executive (Import-Export)", hours: 450 },
-      { id: 109, sector: "Management", code: "MEP/Q0201", level: "4", name: "Executive - Secretarial Services", hours: 360 },
-      { id: 110, sector: "Management", code: "MEP/Q7301", level: "4", name: "Firefighter", hours: 510 },
-      { id: 111, sector: "Management", code: "MEP/Q0202", level: "3", name: "Office Assistant", hours: 270 },
-      { id: 112, sector: "Management", code: "MEP/Q7101", level: "3", name: "Security Guard", hours: 180 },
-      { id: 113, sector: "Media & Entertainment", code: "MES/Q0701", level: "4", name: "Animator", hours: 390 },
-      { id: 114, sector: "Media & Entertainment", code: "MSME/MES/Q3801", level: "4", name: "CONTENT DEVELOPER ASSISTANT (DIGITAL MARKETING)", hours: 360 },
-      { id: 115, sector: "Media & Entertainment", code: "MES/Q0908", level: "4.5", name: "Drone Film Maker", hours: 510 },
-      { id: 116, sector: "Media & Entertainment", code: "MSME/MES/Q4501", level: "3", name: "Graphic Designer Assistant", hours: 360 },
-      { id: 117, sector: "Media & Entertainment", code: "MSME/MES/Q4601", level: "4", name: "Graphics & Web Designer Assistant", hours: 510 },
-      { id: 118, sector: "Media & Entertainment", code: "MSME/MES/Q4001", level: "4", name: "MULTIMEDIA AND ANIMATION ASSOCIATE", hours: 540 },
-      { id: 119, sector: "Plumbing", code: "PSC/Q0122", level: "4", name: "Jal Vitaran Sanchaalak (Water Distribution Operator) (Multi - Skill)", hours: 300 },
-      { id: 120, sector: "Plumbing", code: "PSC/Q0104", level: "4", name: "Plumber - General", hours: 360 },
-      { id: 121, sector: "Power", code: "MSME/PSS/Q0201", level: "3", name: "Assistant Electrician (Domestic cum Industrial)", hours: 540 },
-      { id: 122, sector: "Power", code: "PSS/Q6001", level: "3", name: "Electrician - Domestic Solutions", hours: 350 },
-      { id: 123, sector: "Power", code: "BEC/PSS/Q2201", level: "3", name: "EV Charging Station Attendant", hours: 300 },
-      { id: 124, sector: "Retail", code: "RAS/Q0201", level: "4", name: "Direct Seller", hours: 330 },
-      { id: 125, sector: "Retail", code: "RAS/Q0103", level: "3", name: "Retail Sales Assistant", hours: 270 },
-      { id: 126, sector: "Retail", code: "RAS/Q0109", level: "4", name: "Retail Sales Executive", hours: 360 },
-      { id: 127, sector: "Retail", code: "RAS/Q0107", level: "5.5", name: "Retail Store Manager", hours: 450 },
-      { id: 128, sector: "Retail", code: "RAS/Q0604", level: "3", name: "Salesperson (Distribution)", hours: 270 },
-      { id: 129, sector: "Rubber", code: "RSC/Q8010", level: "3", name: "Assistant Machine Operator- Injection Moulding Plastic", hours: 330 },
-      { id: 130, sector: "Telecom", code: "TEL/Q6602", level: "4", name: "AI ML Jr. Telecom Data Analyst", hours: 270 },
-      { id: 131, sector: "Telecom", code: "TEL/Q0100", level: "3", name: "Call Center Executive", hours: 270 },
-      { id: 132, sector: "Telecom", code: "TEL/Q2100", level: "3", name: "Distributor Sales Representative", hours: 270 },
-      { id: 133, sector: "Telecom", code: "TEL/Q6400", level: "3", name: "Optical Fiber Splicer", hours: 210 },
-      { id: 134, sector: "Textile", code: "TSC/Q2206", level: "2", name: "Pirn Winding Machine Operator", hours: 300 },
-      { id: 135, sector: "Textile", code: "TSC/Q7303", level: "3", name: "Two Shaft Handloom Weaver", hours: 300 },
-      { id: 136, sector: "Tourism & Hospitality", code: "THC/Q0404", level: "5", name: "Chef de Partie", hours: 360 },
-      { id: 137, sector: "Tourism & Hospitality", code: "THC/Q0301", level: "4", name: "Guest Service Associate (Food & Beverage)", hours: 360 },
-      { id: 138, sector: "Tourism & Hospitality", code: "THC/Q0102", level: "4", name: "Guest Service Associate (Front Office)", hours: 330 },
-      { id: 139, sector: "Tourism & Hospitality", code: "THC/Q0202", level: "4", name: "Guest Service Associate (Housekeeping)", hours: 360 },
-      { id: 140, sector: "Tourism & Hospitality", code: "THC/Q0109", level: "4.5", name: "Guest Service Executive (Front Office)", hours: 450 },
-      { id: 141, sector: "Tourism & Hospitality", code: "THC/Q2702", level: "3", name: "Kitchen Trainee", hours: 330 },
-      { id: 142, sector: "Tourism & Hospitality", code: "THC/Q4407", level: "5", name: "Tour Guide", hours: 390 },
-      { id: 143, sector: "Tourism & Hospitality", code: "THC/Q4404", level: "4.5", name: "Travel Consultant", hours: 390 },
-      { id: 144, sector: "Tourism & Hospitality", code: "THC/Q8701", level: "4", name: "Nature Guide", hours: 276 }
+      { sector: "Aerospace and Aviation", code: "AAS/Q6301", name: "Drone Operator - Multi Rotor" },
+      { sector: "Agriculture", code: "AGR/Q4101", name: "Dairy Farmer - Entrepreneur" },
+      { sector: "Agriculture", code: "AGR/N1256", name: "Essentials of Sustainable usage of fertilizer and soil ameliorants" },
+      { sector: "Agriculture", code: "AGR/Q4908", name: "Fish Seed Grower" },
+      { sector: "Agriculture", code: "AGR/Q0701", name: "Floriculturist" },
+      { sector: "Agriculture", code: "AGR/Q4905", name: "Freshwater Aquaculture Farmer" },
+      { sector: "Agriculture", code: "AGR/Q1006", name: "Kisan Drone Operator" },
+      { sector: "Agriculture", code: "AGR/Q0801", name: "Master Gardener" },
+      { sector: "Agriculture", code: "AGR/Q1002", name: "Micro-Irrigation Technician" },
+      { sector: "Agriculture", code: "AGR/Q7803", name: "Mushroom Grower" },
+      { sector: "Agriculture", code: "AGR/MCr0005", name: "Quality Assurance in Grain Storage" },
+      { sector: "Agriculture", code: "AGR/Q7101", name: "Quality Seed Grower" },
+      { sector: "Agriculture", code: "AGR/Q5201", name: "Sericulturist- Tasar Silk Reeler" },
+      { sector: "Agriculture", code: "AGR/Q5202", name: "Silkworm Rearer" },
+      { sector: "Agriculture", code: "AGR/Q4306", name: "Small Poultry Farmer" },
+      { sector: "Agriculture", code: "AGR/Q6701", name: "Solar Pump Technician" },
+      { sector: "Agriculture", code: "AGR/Q1101", name: "Tractor operator" },
+      { sector: "Agriculture", code: "AGR/Q1108", name: "Tractor Service Mechanic" },
+      { sector: "Agriculture", code: "AGR/Q4607", name: "Zoo Animal Keeper- Small Captive animals" },
+      { sector: "Apparel", code: "AMH/Q1001", name: "Hand Embroiderer (Addawala)" },
+      { sector: "Apparel", code: "AMH/Q1947", name: "Self Employed Tailor" },
+      { sector: "Apparel", code: "AMH/Q0301", name: "Sewing Machine Operator" },
+      { sector: "Automotive", code: "ASC/Q9703", name: "Commercial Vehicle Driver" },
+      { sector: "Automotive", code: "ASC/Q9701", name: "Driving Assistant" },
+      { sector: "Automotive", code: "ASC/Q3605", name: "Electric Vehicle Assembly Technician" },
+      { sector: "Automotive", code: "ASC/Q6809", name: "Electric Vehicle Maintenance Technician" },
+      { sector: "Automotive", code: "ASC/Q6307", name: "Electric Vehicle Quality Control Inspector" },
+      { sector: "Automotive", code: "ASC/Q1401", name: "Four Wheeler Service Assistant" },
+      { sector: "Automotive", code: "ASC/Q1402", name: "Four Wheeler Service Technician" },
+      { sector: "Automotive", code: "ASC/Q9702", name: "Light Motor Vehicle Driver" },
+      { sector: "Automotive", code: "ASC/Q9705", name: "Taxi Driver" },
+      { sector: "Automotive", code: "ASC/Q1423", name: "Two Wheeler Service Assistant" },
+      { sector: "Automotive", code: "ASC/Q1411", name: "Two Wheeler Service Technician" },
+      { sector: "Beauty & Wellness", code: "BWS/Q2201", name: "Yoga Instructor (B&W)" },
+      { sector: "BFSI", code: "BSC/Q8103", name: "Accounts Assistant" },
+      { sector: "BFSI", code: "BSC/Q8102", name: "GST Assistant" },
+      { sector: "Capital Goods", code: "CSC/Q0202", name: "Assistant Manual Metal Arc Welding/ Shielded Metal Arc Welding Welder" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q0501", name: "ASSISTANT OPERATOR- CNC TURNING -TOOL ROOM" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q4701", name: "ASST. OPERATOR - CNC MILLING (TOOL ROOM)" },
+      { sector: "Capital Goods", code: "CSC/Q0401", name: "CNC Programmer" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q0401", name: "CNC PROGRAMMER -TOOL ROOM" },
+      { sector: "Capital Goods", code: "CSC/Q0115", name: "CNC Turning Operator" },
+      { sector: "Capital Goods", code: "CSC/Q0303", name: "Fitter - Fabrication" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q3201", name: "JR. DESIGNER - TOOL" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q2601", name: "JR. TECHNICIAN - INSPECTION & QUALITY CONTROL" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q2901", name: "Jr. Technician -Tool & Die Maker" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q2701", name: "JR. TECHNICIAN WELDING" },
+      { sector: "Capital Goods", code: "CSC/Q0204", name: "Manual Metal Arc Welding/ Shielded Metal Arc Welding Welder" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q0601", name: "SR. TECHNICIAN -MACHINE MAINTENANCE AND AUTOMATION" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q3501", name: "TECHNICIAN -CNC MACHINING" },
+      { sector: "Capital Goods", code: "MSME/CSC/Q5101", name: "Technician- Tool and Die" },
+      { sector: "Chemicals & Petrochemicals", code: "CPC/Q0702", name: "Machine Operator - CNC Lathe" },
+      { sector: "Chemicals & Petrochemicals", code: "QG-03CP04130-2025-V2-CIPET", name: "Assistant Machine Operator – Injection Moulding" },
+      { sector: "Chemicals & Petrochemicals", code: "QG-03-CP04133-2025-V2-CIPET", name: "Assistant Machine Operator - Plastics Recycling" },
+      { sector: "Construction", code: "CON/Q0602", name: "Assistant Electrician" },
+      { sector: "Construction", code: "CON/Q1103", name: "Assistant False Ceiling and Drywall Installer" },
+      { sector: "Construction", code: "CON/Q0102", name: "Assistant Mason" },
+      { sector: "Construction", code: "CON/Q0302", name: "Assistant Shuttering Carpenter" },
+      { sector: "Construction", code: "MSME/CON/Q0801", name: "Front Line Junior Supervisor (Construction)" },
+      { sector: "Construction", code: "CON/Q3603", name: "Rural Mason" },
+      { sector: "Domestic Workers", code: "DWC/Q0801", name: "Elderly Caretaker (Non-Clinical)" },
+      { sector: "Domestic Workers", code: "DWC/Q0101", name: "Housekeeper cum Cook (Household and Small Establishment)" },
+      { sector: "Electronics", code: "ELE/Q6604", name: "Battery System Assembly Operator" },
+      { sector: "Electronics", code: "NIE/ELE/Q0802", name: "Biomedical Equipment Maintenance Assistant" },
+      { sector: "Electronics", code: "ELE/Q4605", name: "CCTV Installation Technician" },
+      { sector: "Electronics", code: "MSME/ELE/Q1601", name: "CISCO Certified Network Associate" },
+      { sector: "Electronics", code: "ELE/Q6605", name: "Electronic Hardware Assembly Operator" },
+      { sector: "Electronics", code: "ELE/Q3102", name: "Field Technician - Air Conditioner" },
+      { sector: "Electronics", code: "ELE/Q4601", name: "Field Technician Computing And Peripherals" },
+      { sector: "Electronics", code: "ELE/Q4606", name: "Field Technician Networking and Storage" },
+      { sector: "Electronics", code: "ELE/Q3104", name: "Field Technician Other Home Appliances" },
+      { sector: "Electronics", code: "MSME/ELE/Q1701", name: "Jr. Embedded Developer" },
+      { sector: "Electronics", code: "ELE/Q9302", name: "LED Light Repair Technician" },
+      { sector: "Electronics", code: "ELE/Q8104", name: "Mobile Phone Hardware Repair Technician" },
+      { sector: "Electronics", code: "ELE/Q5901", name: "Solar Panel Installation Technician" },
+      { sector: "Food Processing", code: "FIC/Q5005", name: "Assistant Baking Technician" },
+      { sector: "Green Jobs", code: "SGJ/Q4001", name: "Junior Technician- Solar EV charging station" },
+      { sector: "Green Jobs", code: "SGJ/Q4005", name: "Plastic Recycling Operator" },
+      { sector: "Green Jobs", code: "SGJ/Q0111", name: "Solar PV Installation Helper" },
+      { sector: "Green Jobs", code: "SGJ/Q0102", name: "Solar PV Installer - Electrical" },
+      { sector: "Green Jobs", code: "SGJ/Q0101", name: "Solar PV Installer (Suryamitra)" },
+      { sector: "Handicrafts and Carpet", code: "HCS/Q8701", name: "Bamboo Work Artisan" },
+      { sector: "Handicrafts and Carpet", code: "HCS/Q7403", name: "Jute Products Stitching Operator" },
+      { sector: "Handicrafts and Carpet", code: "HCS/Q2802", name: "Metal Craft Artisan (including Engraving and Stamping as elective)" },
+      { sector: "Handicrafts and Carpet", code: "HCS/Q7301", name: "Traditional Hand Embroiderer" },
+      { sector: "Healthcare", code: "HSS/Q3902", name: "Ayurveda Dietician" },
+      { sector: "Healthcare", code: "HSS/Q5601", name: "Biomedical Equipment Assistant" },
+      { sector: "Healthcare", code: "HSS/Q6104", name: "Duty Manager (Patient Relation Services)" },
+      { sector: "Healthcare", code: "HSS/Q2301", name: "Emergency Medical Technician-Basic" },
+      { sector: "Healthcare", code: "HSS/Q2306", name: "Frontline Health Caregiving Associate" },
+      { sector: "Healthcare", code: "HSS/Q5101", name: "General Duty Assistant" },
+      { sector: "Healthcare", code: "HSS/Q5102", name: "Home Health Aide" },
+      { sector: "Healthcare", code: "HSS/Q5501", name: "Medical Records Assistant" },
+      { sector: "Healthcare", code: "HSS/Q0501", name: "Phlebotomist" },
+      { sector: "Hydrocarbon", code: "HYC/N3114", name: "Electric Vehicle Charging and battery swapping activities at Retail Outlet (Fuel Station)" },
+      { sector: "Infrastructure Equipment", code: "IES/Q0101", name: "Backhoe Loader Operator" },
+      { sector: "Iron and Steel", code: "ISC/Q1001", name: "Assistant Electrician" },
+      { sector: "Iron and Steel", code: "ISC/Q0905", name: "Assistant Fitter - Levelling, Alignment & Balancing" },
+      { sector: "IT-ITeS", code: "SSC/Q0903", name: "Analyst Application Security" },
+      { sector: "IT-ITeS", code: "SSC/Q2202", name: "Customer Care Sr. Executive (Voice and Non- Voice)" },
+      { sector: "IT-ITeS", code: "SSC/Q2212", name: "Digital Mitra" },
+      { sector: "IT-ITeS", code: "SSC/Q0101", name: "IT Technical Support Associate" },
+      { sector: "IT-ITeS", code: "SSC/Q0508", name: "Junior Software Developer" },
+      { sector: "IT-ITeS", code: "SSC/Q2702", name: "Sr. Associate - Desktop Publishing (DTP)" },
+      { sector: "IT-ITeS", code: "SSC/Q0110", name: "IT Helpdesk Attendant" },
+      { sector: "Logistics", code: "LSC/Q2603", name: "E-commerce Delivery Associate" },
+      { sector: "Logistics", code: "LSC/Q2102", name: "Warehouse Picker" },
+      { sector: "Management", code: "MEP/Q1205", name: "Documentation Executive (Import-Export)" },
+      { sector: "Management", code: "MEP/Q0201", name: "Executive - Secretarial Services" },
+      { sector: "Management", code: "MEP/Q7301", name: "Firefighter" },
+      { sector: "Management", code: "MEP/Q0202", name: "Office Assistant" },
+      { sector: "Management", code: "MEP/Q7101", name: "Security Guard" },
+      { sector: "Media & Entertainment", code: "MES/Q0701", name: "Animator" },
+      { sector: "Media & Entertainment", code: "MSME/MES/Q3801", name: "CONTENT DEVELOPER ASSISTANT (DIGITAL MARKETING)" },
+      { sector: "Media & Entertainment", code: "MES/Q0908", name: "Drone Film Maker" },
+      { sector: "Media & Entertainment", code: "MSME/MES/Q4501", name: "Graphic Designer Assistant" },
+      { sector: "Media & Entertainment", code: "MSME/MES/Q4601", name: "Graphics & Web Designer Assistant" },
+      { sector: "Media & Entertainment", code: "MSME/MES/Q4001", name: "MULTIMEDIA AND ANIMATION ASSOCIATE" },
+      { sector: "Plumbing", code: "PSC/Q0122", name: "Jal Vitaran Sanchaalak (Water Distribution Operator) (Multi - Skill)" },
+      { sector: "Plumbing", code: "PSC/Q0104", name: "Plumber - General" },
+      { sector: "Power", code: "MSME/PSS/Q0201", name: "Assistant Electrician (Domestic cum Industrial)" },
+      { sector: "Power", code: "PSS/Q6001", name: "Electrician - Domestic Solutions" },
+      { sector: "Power", code: "BEC/PSS/Q2201", name: "EV Charging Station Attendant" },
+      { sector: "Retail", code: "RAS/Q0201", name: "Direct Seller" },
+      { sector: "Retail", code: "RAS/Q0103", name: "Retail Sales Assistant" },
+      { sector: "Retail", code: "RAS/Q0109", name: "Retail Sales Executive" },
+      { sector: "Retail", code: "RAS/Q0107", name: "Retail Store Manager" },
+      { sector: "Retail", code: "RAS/Q0604", name: "Salesperson (Distribution)" },
+      { sector: "Rubber", code: "RSC/Q8010", name: "Assistant Machine Operator- Injection Moulding Plastic" },
+      { sector: "Telecom", code: "TEL/Q6602", name: "AI ML Jr. Telecom Data Analyst" },
+      { sector: "Telecom", code: "TEL/Q0100", name: "Call Center Executive" },
+      { sector: "Telecom", code: "TEL/Q2100", name: "Distributor Sales Representative" },
+      { sector: "Telecom", code: "TEL/Q6400", name: "Optical Fiber Splicer" },
+      { sector: "Textile", code: "TSC/Q2206", name: "Pirn Winding Machine Operator" },
+      { sector: "Textile", code: "TSC/Q7303", name: "Two Shaft Handloom Weaver" },
+      { sector: "Tourism & Hospitality", code: "THC/Q0404", name: "Chef de Partie" },
+      { sector: "Tourism & Hospitality", code: "THC/Q0301", name: "Guest Service Associate (Food & Beverage)" },
+      { sector: "Tourism & Hospitality", code: "THC/Q0102", name: "Guest Service Associate (Front Office)" },
+      { sector: "Tourism & Hospitality", code: "THC/Q0202", name: "Guest Service Associate (Housekeeping)" },
+      { sector: "Tourism & Hospitality", code: "THC/Q0109", name: "Guest Service Executive (Front Office)" },
+      { sector: "Tourism & Hospitality", code: "THC/Q2702", name: "Kitchen Trainee" },
+      { sector: "Tourism & Hospitality", code: "THC/Q4407", name: "Tour Guide" },
+      { sector: "Tourism & Hospitality", code: "THC/Q4404", name: "Travel Consultant" },
+      { sector: "Tourism & Hospitality", code: "THC/Q8701", name: "Nature Guide" }
     ];
 
-    // =========================================================================
-    // 2. APPLICATION STATE & GOOGLE SHEET WEBHOOK URL
-    // =========================================================================
-    const STORAGE_RECORDS_KEY = 'cssda_kp2026_registrations_v3';
-    const STORAGE_QUEUE_KEY = 'cssda_kp2026_venue_sequences_v3';
+    const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzN_KHz28tbkDifrfmM60JcM6KSQ7dHheSLUYdfv0v3OAcSgp7sk0ulpWxm2WO0L6by/exec';
 
-    let currentRegMode = 'self';
-    let applicantPhotoDataUrl = '';
-    let uploadedSignatureDataUrl = '';
-    let isQueueLocked = false;
+    const PREF_LABELS = {
+      1: '-- प्रथम पसंद --',
+      2: '-- द्वितीय पसंद --',
+      3: '-- तृतीय पसंद --'
+    };
 
-    // =========================================================================
-    // 3. INITIALIZATION ON PAGE LOAD
-    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      setTodayDate();
-      populateSectorsAndCourses();
-      lockOfficialEmblems();
-      setRegistrationMode('self');
-      updateSavedBadgeCount();
-      updateNextRegPreview();
-      initSignaturePad();
-      document.getElementById('kaushalRegistrationForm').addEventListener('submit', handleFormSubmit);
+      initSectorDropdowns();
+      updateCountBadge();
+      document.getElementById('kp2026EntryForm').addEventListener('submit', handleEntrySubmit);
     });
 
-    function setTodayDate() {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const dd = String(today.getDate()).padStart(2, '0');
-      document.getElementById('regDate').value = `${yyyy}-${mm}-${dd}`;
-    }
-
-    function lockOfficialEmblems() {
-      const leftWrapper = document.getElementById('leftLogoWrapper');
-      const rightWrapper = document.getElementById('rightLogoWrapper');
-      if (leftWrapper) { leftWrapper.style.width = '84px'; leftWrapper.style.height = '84px'; }
-      if (rightWrapper) { rightWrapper.style.width = '84px'; rightWrapper.style.height = '84px'; }
-    }
-
-    // =========================================================================
-    // 4. REGISTRATION MODE SWITCHER (DYNAMIC SECTION 5)
-    // =========================================================================
-    function setRegistrationMode(mode) {
-      currentRegMode = mode;
-      const btnSelf = document.getElementById('btnModeSelf');
-      const btnOp = document.getElementById('btnModeOperator');
-      const opPanel = document.getElementById('operatorDetailsPanel');
-      const modeHelper = document.getElementById('modeHelperText');
-      const sec5Self = document.getElementById('sec5SelfBlock');
-      const sec5Op = document.getElementById('sec5OperatorBlock');
-
-      if (mode === 'self') {
-        btnSelf.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-royalNavy bg-royalNavy text-white shadow-sm flex items-center justify-center gap-1.5';
-        btnOp.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 flex items-center justify-center gap-1.5';
-        opPanel.classList.add('hidden');
-        modeHelper.textContent = 'आवेदक स्वयं अपने मोबाइल या कंप्यूटर से सीधे आवेदन कर सकते हैं।';
-        sec5Self.classList.remove('hidden');
-        sec5Op.classList.add('hidden');
-      } else {
-        btnOp.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-govTeal bg-govTeal text-white shadow-sm flex items-center justify-center gap-1.5';
-        btnSelf.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 flex items-center justify-center gap-1.5';
-        opPanel.classList.remove('hidden');
-        modeHelper.textContent = 'शिविर ऑपरेटर आवेदक के मूल दस्तावेज देखकर एवं सहमति लेकर पंजीयन दर्ज कर रहे हैं।';
-        sec5Self.classList.add('hidden');
-        sec5Op.classList.remove('hidden');
-      }
-      updateNextRegPreview();
-    }
-
-    // =========================================================================
-    // 5. VENUE-SPECIFIC QUEUE REGISTRATION NUMBER GENERATOR
-    // =========================================================================
-    function getVenueCode() {
-      const val = document.getElementById('campVenue').value || 'RJN01|';
-      return val.split('|')[0];
-    }
-
-    function getVenueName() {
-      const val = document.getElementById('campVenue').value || 'RJN01|कलेक्टर परिसर, राजनांदगांव';
-      return val.split('|')[1] || val;
-    }
-
-    function getCounterTag() {
-      if (currentRegMode === 'self') return 'SELF';
-      return document.getElementById('deskCounterCode').value || 'C1';
-    }
-
-    function getSequenceMap() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_QUEUE_KEY) || '{}');
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function updateNextRegPreview() {
-      const venueCode = getVenueCode();
-      const counterTag = getCounterTag();
-      const seqKey = `${venueCode}_${counterTag}`;
-      const seqMap = getSequenceMap();
-      const nextNum = (seqMap[seqKey] || 0) + 1;
-      const padded = String(nextNum).padStart(4, '0');
-      document.getElementById('regNoDisplay').value = `KP26-${venueCode}-${counterTag}-${padded}`;
-    }
-
-    function allocateAtomicRegNumber() {
-      const venueCode = getVenueCode();
-      const counterTag = getCounterTag();
-      const seqKey = `${venueCode}_${counterTag}`;
-      const seqMap = getSequenceMap();
-      const assignedNum = (seqMap[seqKey] || 0) + 1;
-      seqMap[seqKey] = assignedNum;
-      localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(seqMap));
-      const padded = String(assignedNum).padStart(4, '0');
-      return `KP26-${venueCode}-${counterTag}-${padded}`;
-    }
-
-    // =========================================================================
-    // 6. SECTORS & ALL 144 COURSES FILTERING
-    // =========================================================================
-    function populateSectorsAndCourses() {
-      const sectorSelect = document.getElementById('sectorSelect');
-      const uniqueSectors = [...new Set(COURSES_144.map(c => c.sector))].sort();
-
-      uniqueSectors.forEach(sec => {
-        const count = COURSES_144.filter(c => c.sector === sec).length;
-        const opt = document.createElement('option');
-        opt.value = sec;
-        opt.textContent = `${sec} (${count} कोर्स)`;
-        sectorSelect.appendChild(opt);
-      });
-
-      filterCoursesBySector();
-    }
-
-    function filterCoursesBySector() {
-      const selectedSector = document.getElementById('sectorSelect').value;
-      const searchQuery = (document.getElementById('courseQuickSearch').value || '').trim().toLowerCase();
-
-      const filtered = COURSES_144.filter(course => {
-        const matchesSector = !selectedSector || course.sector === selectedSector;
-        const matchesSearch =
-          !searchQuery ||
-          course.name.toLowerCase().includes(searchQuery) ||
-          course.code.toLowerCase().includes(searchQuery) ||
-          course.sector.toLowerCase().includes(searchQuery);
-        return matchesSector && matchesSearch;
-      });
-
+    function initSectorDropdowns() {
+      const sectors = [...new Set(COURSES_144.map(c => c.sector))].sort();
       [1, 2, 3].forEach(idx => {
-        const sel = document.getElementById(`courseOption${idx}`);
-        const prevVal = sel.value;
-        sel.innerHTML = `<option value="">-- ${idx === 1 ? 'पाठ्यक्रम चुनें (अनिवार्य)' : 'वैकल्पिक: पाठ्यक्रम चुनें'} (${filtered.length} उपलब्ध) --</option>`;
-
-        filtered.forEach(c => {
+        const secEl = document.getElementById(`sector${idx}`);
+        secEl.innerHTML = '<option value="">-- सेक्टर --</option>';
+        sectors.forEach(sec => {
           const opt = document.createElement('option');
-          opt.value = `${c.code}|${c.name}|${c.level}|${c.hours}|${c.sector}`;
-          opt.textContent = `${c.name} [${c.code} | NSQF-${c.level} | ${c.hours} घंटे]`;
-          sel.appendChild(opt);
+          opt.value = sec;
+          opt.textContent = sec;
+          secEl.appendChild(opt);
         });
-
-        if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
-          sel.value = prevVal;
-        }
-        updateCourseMetaPreview(idx);
       });
     }
 
-    function updateCourseMetaPreview(idx) {
-      const val = document.getElementById(`courseOption${idx}`).value;
-      const metaEl = document.getElementById(`courseMeta${idx}`);
-      if (!val) {
-        metaEl.classList.add('hidden');
-        metaEl.textContent = '';
-        return;
-      }
-      const [code, name, level, hours, sector] = val.split('|');
-      metaEl.textContent = `✓ चयनित: QP कोड: ${code} | NSQF लेवल: ${level} | कुल अवधि: ${hours} घंटे | सेक्टर: ${sector}`;
-      metaEl.classList.remove('hidden');
+    function onSectorChange(idx) {
+      const secEl = document.getElementById(`sector${idx}`);
+      const courseEl = document.getElementById(`course${idx}`);
+      const selectedSector = secEl.value;
+
+      secEl.classList.toggle('has-value', Boolean(selectedSector));
+      courseEl.classList.remove('has-value');
+      courseEl.innerHTML = `<option value="">${PREF_LABELS[idx]}</option>`;
+
+      const list = selectedSector
+        ? COURSES_144.filter(c => c.sector === selectedSector)
+        : COURSES_144;
+
+      list.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = `${c.name} (${c.code})`;
+        opt.textContent = `${c.name} [${c.code}]`;
+        courseEl.appendChild(opt);
+      });
     }
 
-    // =========================================================================
-    // 7. HELPER FUNCTIONS: AGE, RESIDENT TYPE, PHOTO, DUPLICATE CHECK
-    // =========================================================================
-    function calculateApplicantAge() {
-      const dobVal = document.getElementById('dob').value;
-      const badge = document.getElementById('ageAutoBadge');
-      if (!dobVal) {
-        badge.textContent = '';
-        return;
-      }
-      const dob = new Date(dobVal);
-      const refDate = new Date('2026-12-15');
-      let age = refDate.getFullYear() - dob.getFullYear();
-      const m = refDate.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && refDate.getDate() < dob.getDate())) {
-        age--;
-      }
-      badge.textContent = `(आयु: ${age} वर्ष)`;
-      if (age < 14 || age > 45) {
-        badge.classList.remove('text-govTeal');
-        badge.classList.add('text-red-600');
-      } else {
-        badge.classList.remove('text-red-600');
-        badge.classList.add('text-govTeal');
-      }
+    function onCourseChange(idx) {
+      const courseEl = document.getElementById(`course${idx}`);
+      courseEl.classList.toggle('has-value', Boolean(courseEl.value));
     }
 
-    function toggleResidentFields() {
-      const selected = document.querySelector('input[name="residentType"]:checked')?.value;
-      const urbanRow = document.getElementById('urbanFieldsRow');
-      const ruralRow = document.getElementById('ruralFieldsRow');
-
-      if (selected === 'शहरी') {
-        urbanRow.classList.remove('opacity-50');
-        urbanRow.classList.add('bg-teal-50/30');
-        ruralRow.classList.add('opacity-50');
-        ruralRow.classList.remove('bg-teal-50/30');
-      } else if (selected === 'ग्रामीण') {
-        ruralRow.classList.remove('opacity-50');
-        ruralRow.classList.add('bg-teal-50/30');
-        urbanRow.classList.add('opacity-50');
-        urbanRow.classList.remove('bg-teal-50/30');
-      }
-    }
-
-    function handleApplicantPhoto(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      if (file.size > 300 * 1024) {
-        showToast('फोटो साइज़ अधिक है', 'कृपया 300KB से कम आकार का पासपोर्ट फोटो अपलोड करें।', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        applicantPhotoDataUrl = e.target.result;
-        const img = document.getElementById('photoPreviewImg');
-        img.src = applicantPhotoDataUrl;
-        img.classList.remove('hidden');
-        document.getElementById('photoPlaceholderContent').classList.add('hidden');
-        document.getElementById('photoDropZone').classList.remove('field-error');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function checkAadhaarDuplicate() {
-      const aadhaar = document.getElementById('aadhaarNo').value.trim();
-      const statusEl = document.getElementById('aadhaarStatusMsg');
-
-      if (!/^\d{12}$/.test(aadhaar)) {
-        statusEl.textContent = '⚠️ कृपया पहले 12 अंकों का सही आधार नंबर लिखें।';
-        statusEl.className = 'no-print text-[11px] mt-1 font-semibold text-amber-700 block';
-        return;
-      }
-
-      const records = getAllSavedRecords();
-      const existing = records.find(r => r.aadhaarNo === aadhaar);
-      if (existing) {
-        statusEl.textContent = `❌ यह आधार पहले से पंजीकृत है (${existing.applicantName} - ${existing.regNo})`;
-        statusEl.className = 'no-print text-[11px] mt-1 font-bold text-red-600 block';
-        showToast('डुप्लीकेट आधार पाया गया', `यह आधार क्रमांक पहले ही ${existing.venueName} में पंजीकृत हो चुका है।`, 'error');
-      } else {
-        statusEl.textContent = '✅ नया आवेदक: यह आधार क्रमांक पहले से पंजीकृत नहीं है।';
-        statusEl.className = 'no-print text-[11px] mt-1 font-bold text-emerald-700 block';
-      }
-    }
-
-    // =========================================================================
-    // 8. OPTIONAL SIGNATURE PAD (SELF MODE ONLY)
-    // =========================================================================
-    function toggleOptionalSignatureBox() {
-      const wrapper = document.getElementById('optionalSignatureWrapper');
-      const btn = document.getElementById('toggleSigBtn');
-      wrapper.classList.toggle('hidden');
-      if (!wrapper.classList.contains('hidden')) {
-        btn.textContent = '− हस्ताक्षर बॉक्स बंद करें';
-        resizeSignatureCanvas();
-      } else {
-        btn.textContent = '+ हस्ताक्षर / अंगूठे का निशान जोड़ें (वैकल्पिक)';
-      }
-    }
-
-    function initSignaturePad() {
-      const canvas = document.getElementById('signatureCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let drawing = false;
-
-      function getCoords(e) {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
-      }
-
-      function startDraw(e) {
-        drawing = true;
-        const pos = getCoords(e);
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-        e.preventDefault();
-      }
-
-      function draw(e) {
-        if (!drawing) return;
-        const pos = getCoords(e);
-        ctx.lineWidth = 2;
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = '#0F2942';
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-        e.preventDefault();
-      }
-
-      function stopDraw() { drawing = false; }
-
-      canvas.addEventListener('mousedown', startDraw);
-      canvas.addEventListener('mousemove', draw);
-      window.addEventListener('mouseup', stopDraw);
-      canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', draw, { passive: false });
-      canvas.addEventListener('touchend', stopDraw);
-    }
-
-    function resizeSignatureCanvas() {
-      const canvas = document.getElementById('signatureCanvas');
-      if (!canvas) return;
-      canvas.width = canvas.offsetWidth || 400;
-      canvas.height = canvas.offsetHeight || 96;
-    }
-
-    function clearSignaturePad() {
-      const canvas = document.getElementById('signatureCanvas');
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      uploadedSignatureDataUrl = '';
-      document.getElementById('uploadedSigPreview').classList.add('hidden');
-      canvas.classList.remove('hidden');
-    }
-
-    function uploadSignatureImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        uploadedSignatureDataUrl = e.target.result;
-        const img = document.getElementById('uploadedSigPreview');
-        img.src = uploadedSignatureDataUrl;
-        img.classList.remove('hidden');
-        document.getElementById('signatureCanvas').classList.add('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // =========================================================================
-    // 9. FORM VALIDATION & SUBMISSION + GOOGLE SHEET SYNC
-    // =========================================================================
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      if (isQueueLocked) return;
-
-      document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
-      const errors = [];
-
-      if (currentRegMode === 'operator') {
-        const opName = document.getElementById('operatorName').value.trim();
-        if (!opName) {
-          errors.push('ऑपरेटर का नाम अनिवार्य है (ऑपरेटर सहायता मोड)');
-          document.getElementById('operatorName').classList.add('field-error');
-        }
-      }
-
-      const regDate = document.getElementById('regDate').value;
-      if (!regDate) {
-        errors.push('दिनांक अनिवार्य है');
-        document.getElementById('regDate').classList.add('field-error');
-      }
-
-      const applicantName = document.getElementById('applicantName').value.trim();
-      if (!applicantName) {
-        errors.push('1. आवेदक का नाम अनिवार्य है');
-        document.getElementById('applicantName').classList.add('field-error');
-      }
-
-      const fatherHusbandName = document.getElementById('fatherHusbandName').value.trim();
-      if (!fatherHusbandName) {
-        errors.push('2. पिता/पति का नाम अनिवार्य है');
-        document.getElementById('fatherHusbandName').classList.add('field-error');
-      }
-
-      const gender = document.querySelector('input[name="gender"]:checked')?.value;
-      if (!gender) {
-        errors.push('3. लिंग का चयन अनिवार्य है');
-        document.getElementById('genderGroup').classList.add('field-error');
-      }
-
-      const dob = document.getElementById('dob').value;
-      if (!dob) {
-        errors.push('4. जन्मतिथि अनिवार्य है');
-        document.getElementById('dob').classList.add('field-error');
-      }
-
-      const category = document.querySelector('input[name="category"]:checked')?.value;
-      if (!category) {
-        errors.push('5. श्रेणी का चयन अनिवार्य है');
-        document.getElementById('categoryGroup').classList.add('field-error');
-      }
-
-      const religion = document.querySelector('input[name="religion"]:checked')?.value;
-      if (!religion) {
-        errors.push('6. धर्म का चयन अनिवार्य है');
-        document.getElementById('religionGroup').classList.add('field-error');
-      }
-
-      const divyang = document.querySelector('input[name="divyang"]:checked')?.value;
-      if (!divyang) {
-        errors.push('7. दिव्यांग स्थिति (हाँ/नहीं) अनिवार्य है');
-        document.getElementById('divyangGroup').classList.add('field-error');
-      }
-
-      const bpl = document.querySelector('input[name="bpl"]:checked')?.value;
-      if (!bpl) {
-        errors.push('8. गरीबी रेखा प्रवर्ग (हाँ/नहीं) अनिवार्य है');
-        document.getElementById('bplGroup').classList.add('field-error');
-      }
-
-      const maritalStatus = document.querySelector('input[name="maritalStatus"]:checked')?.value;
-      if (!maritalStatus) {
-        errors.push('9. वैवाहिक स्थिति का चयन अनिवार्य है');
-        document.getElementById('maritalGroup').classList.add('field-error');
-      }
-
-      const aadhaarNo = document.getElementById('aadhaarNo').value.trim();
-      if (!/^\d{12}$/.test(aadhaarNo)) {
-        errors.push('10. 12 अंकों का वैध आधार कार्ड क्रमांक अनिवार्य है');
-        document.getElementById('aadhaarNo').classList.add('field-error');
-      } else {
-        const existingAadhaar = getAllSavedRecords().find(r => r.aadhaarNo === aadhaarNo);
-        if (existingAadhaar) {
-          errors.push(`यह आधार क्रमांक पहले से पंजीकृत है (${existingAadhaar.regNo})`);
-          document.getElementById('aadhaarNo').classList.add('field-error');
-        }
-      }
-
-      if (!applicantPhotoDataUrl) {
-        errors.push('आवेदक का पासपोर्ट आकार का फोटो अपलोड करना अनिवार्य है');
-        document.getElementById('photoDropZone').classList.add('field-error');
-      }
-
-      const permanentAddress = document.getElementById('permanentAddress').value.trim();
-      if (!permanentAddress) {
-        errors.push('स्थायी पता अनिवार्य है');
-        document.getElementById('permanentAddress').classList.add('field-error');
-      }
-
-      const district = document.getElementById('district').value;
-      const blockName = document.getElementById('blockName').value.trim();
-      if (!blockName) {
-        errors.push('ब्लाक (विकासखंड) का नाम अनिवार्य है');
-        document.getElementById('blockName').classList.add('field-error');
-      }
-
-      const residentType = document.querySelector('input[name="residentType"]:checked')?.value;
-      const urbanBodyName = document.getElementById('urbanBodyName').value.trim();
-      const wardName = document.getElementById('wardName').value.trim();
-      const panchayatName = document.getElementById('panchayatName').value.trim();
-      const villageName = document.getElementById('villageName').value.trim();
-
-      if (!residentType) {
-        errors.push('निवासी (शहरी / ग्रामीण) का चयन अनिवार्य है');
-        document.getElementById('residentTypeGroup').classList.add('field-error');
-      } else if (residentType === 'शहरी') {
-        if (!urbanBodyName) {
-          errors.push('शहरी क्षेत्र हेतु नगर पालिका/नगर निगम/नगर पंचायत का नाम अनिवार्य है');
-          document.getElementById('urbanBodyName').classList.add('field-error');
-        }
-        if (!wardName) {
-          errors.push('शहरी क्षेत्र हेतु वार्ड का नाम अनिवार्य है');
-          document.getElementById('wardName').classList.add('field-error');
-        }
-      } else if (residentType === 'ग्रामीण') {
-        if (!panchayatName) {
-          errors.push('ग्रामीण क्षेत्र हेतु पंचायत का नाम अनिवार्य है');
-          document.getElementById('panchayatName').classList.add('field-error');
-        }
-        if (!villageName) {
-          errors.push('ग्रामीण क्षेत्र हेतु ग्राम का नाम अनिवार्य है');
-          document.getElementById('villageName').classList.add('field-error');
-        }
-      }
-
-      const pincode = document.getElementById('pincode').value.trim();
-      if (!/^\d{6}$/.test(pincode)) {
-        errors.push('6 अंकों का पिनकोड अनिवार्य है');
-        document.getElementById('pincode').classList.add('field-error');
-      }
-
-      const mobileNo = document.getElementById('mobileNo').value.trim();
-      if (!/^\d{10}$/.test(mobileNo)) {
-        errors.push('10 अंकों का सम्पर्क मोबाइल नम्बर अनिवार्य है');
-        document.getElementById('mobileNo').classList.add('field-error');
-      }
-
-      const examName = document.getElementById('examName').value;
-      if (!examName) {
-        errors.push('परीक्षा का नाम अनिवार्य है');
-        document.getElementById('examName').classList.add('field-error');
-      }
-
-      const passingYear = document.getElementById('passingYear').value.trim();
-      if (!/^\d{4}$/.test(passingYear)) {
-        errors.push('उत्तीर्ण करने का वर्ष (4 अंक) अनिवार्य है');
-        document.getElementById('passingYear').classList.add('field-error');
-      }
-
-      const boardUniversity = document.getElementById('boardUniversity').value.trim();
-      if (!boardUniversity) {
-        errors.push('मण्डल / विश्वविद्यालय का नाम अनिवार्य है');
-        document.getElementById('boardUniversity').classList.add('field-error');
-      }
-
-      const percentage = document.getElementById('percentage').value.trim();
-      if (!percentage) {
-        errors.push('प्राप्त प्रतिशत अनिवार्य है');
-        document.getElementById('percentage').classList.add('field-error');
-      }
-
-      const sectorSelect = document.getElementById('sectorSelect').value;
-      if (!sectorSelect) {
-        errors.push('11. शाखा (सेक्टर) का नाम चुनना अनिवार्य है');
-        document.getElementById('sectorSelect').classList.add('field-error');
-      }
-
-      const course1 = document.getElementById('courseOption1').value;
-      if (!course1) {
-        errors.push('12. पाठ्यक्रम विकल्प 1 (पहली प्राथमिकता) चुनना अनिवार्य है');
-        document.getElementById('courseOption1').classList.add('field-error');
-      }
-
-      const outsideDistrict = document.querySelector('input[name="outsideDistrict"]:checked')?.value;
-      if (!outsideDistrict) {
-        errors.push('13. जिले के बाहर प्रशिक्षण की इच्छा (हाँ/नहीं) चुनना अनिवार्य है');
-        document.getElementById('outsideDistrictGroup').classList.add('field-error');
-      }
-
-      if (currentRegMode === 'self') {
-        const selfAgreed = document.getElementById('selfConsentCheckbox').checked;
-        if (!selfAgreed) {
-          errors.push('भाग 5: आवेदक की स्व-घोषणा एवं सहमति चेकबॉक्स पर टिक करना अनिवार्य है');
-          document.getElementById('selfConsentLabel').classList.add('field-error');
-        }
-      } else {
-        const opDocOk = document.getElementById('opDocVerifiedCheckbox').checked;
-        const opConsentOk = document.getElementById('opApplicantConsentCheckbox').checked;
-        if (!opDocOk) {
-          errors.push('भाग 5: मूल दस्तावेज मिलान सत्यापन चेकबॉक्स पर टिक करना अनिवार्य है');
-          document.getElementById('opDocCheckLabel').classList.add('field-error');
-        }
-        if (!opConsentOk) {
-          errors.push('भाग 5: आवेदक सहमति एवं पाठ्यक्रम जानकारी चेकबॉक्स पर टिक करना अनिवार्य है');
-          document.getElementById('opConsentCheckLabel').classList.add('field-error');
-        }
-      }
-
-      const summaryBox = document.getElementById('validationSummary');
-      const errorListEl = document.getElementById('validationErrorList');
-      if (errors.length > 0) {
-        errorListEl.innerHTML = errors.map(err => `<li>${err}</li>`).join('');
-        summaryBox.classList.remove('hidden');
-        summaryBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('पंजीयन अधूरा है', `कुल ${errors.length} अनिवार्य प्रविष्टियाँ शेष हैं।`, 'error');
-        return;
-      }
-
-      summaryBox.classList.add('hidden');
-      isQueueLocked = true;
+    function getSavedEntries() {
       try {
-        const finalRegNo = allocateAtomicRegNumber();
-        document.getElementById('regNoDisplay').value = finalRegNo;
-
-        const c1Parts = course1.split('|');
-        const c2Val = document.getElementById('courseOption2').value;
-        const c3Val = document.getElementById('courseOption3').value;
-
-        const newRecord = {
-          regNo: finalRegNo,
-          regDate,
-          venueCode: getVenueCode(),
-          venueName: getVenueName(),
-          mode: currentRegMode,
-          operatorName: currentRegMode === 'operator' ? document.getElementById('operatorName').value.trim() : '',
-          counterCode: getCounterTag(),
-          applicantName,
-          fatherHusbandName,
-          gender,
-          dob,
-          category,
-          religion,
-          divyang,
-          bpl,
-          maritalStatus,
-          aadhaarNo,
-          photo: applicantPhotoDataUrl,
-          permanentAddress,
-          district,
-          blockName,
-          residentType,
-          urbanBodyName,
-          wardName,
-          panchayatName,
-          villageName,
-          pincode,
-          mobileNo,
-          examName,
-          passingYear,
-          boardUniversity,
-          percentage,
-          sector: sectorSelect,
-          course1Code: c1Parts[0] || '',
-          course1Name: c1Parts[1] || '',
-          course2: c2Val ? `${c2Val.split('|')[1]} (${c2Val.split('|')[0]})` : '',
-          course3: c3Val ? `${c3Val.split('|')[1]} (${c3Val.split('|')[0]})` : '',
-          outsideDistrict,
-          createdAt: new Date().toISOString()
-        };
-
-        const records = getAllSavedRecords();
-        records.unshift(newRecord);
-        localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
-
-        // Send record to Google Sheet Webhook
-        syncRecordToGoogleSheet(newRecord);
-
-        updateSavedBadgeCount();
-        showToast(
-          'पंजीयन सफलतापूर्वक दर्ज हुआ!',
-          `पंजीयन क्रमांक: ${finalRegNo} | आवेदक: ${applicantName}`,
-          'success'
-        );
-
-        resetApplicantFieldsOnly();
-        updateNextRegPreview();
-      } finally {
-        isQueueLocked = false;
-      }
-    }
-
-    function resetApplicantFieldsOnly() {
-      const keepVenue = document.getElementById('campVenue').value;
-      const keepDate = document.getElementById('regDate').value;
-      const keepOperator = document.getElementById('operatorName').value;
-      const keepCounter = document.getElementById('deskCounterCode').value;
-
-      document.getElementById('kaushalRegistrationForm').reset();
-
-      document.getElementById('campVenue').value = keepVenue;
-      document.getElementById('regDate').value = keepDate;
-      document.getElementById('operatorName').value = keepOperator;
-      document.getElementById('deskCounterCode').value = keepCounter;
-
-      applicantPhotoDataUrl = '';
-      document.getElementById('photoPreviewImg').src = '';
-      document.getElementById('photoPreviewImg').classList.add('hidden');
-      document.getElementById('photoPlaceholderContent').classList.remove('hidden');
-      document.getElementById('ageAutoBadge').textContent = '';
-      document.getElementById('aadhaarStatusMsg').classList.add('hidden');
-      [1, 2, 3].forEach(i => document.getElementById(`courseMeta${i}`).classList.add('hidden'));
-      clearSignaturePad();
-      setRegistrationMode(currentRegMode);
-    }
-
-    function resetRegistrationForm() {
-      resetApplicantFieldsOnly();
-      setTodayDate();
-      document.getElementById('validationSummary').classList.add('hidden');
-      document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
-      updateNextRegPreview();
-      showToast('फॉर्म रीसेट', 'सभी प्रविष्टियाँ साफ़ कर दी गई हैं।', 'info');
-    }
-
-    // =========================================================================
-    // 10. TAB SWITCHING, SAVED RECORDS TABLE & CSV EXPORT
-    // =========================================================================
-    function getAllSavedRecords() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || '[]');
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       } catch (e) {
         return [];
       }
     }
 
-    function updateSavedBadgeCount() {
-      const count = getAllSavedRecords().length;
-      document.getElementById('savedCountBadge').textContent = count;
+    function updateCountBadge() {
+      document.getElementById('entryCountBadge').textContent = getSavedEntries().length;
     }
 
-    function switchTab(tab) {
-      const formWrapper = document.getElementById('formSectionWrapper');
-      const recordsView = document.getElementById('savedRecordsView');
-      const btnForm = document.getElementById('tabFormBtn');
-      const btnRecords = document.getElementById('tabRecordsBtn');
+    function switchView(view) {
+      const formView = document.getElementById('formView');
+      const listView = document.getElementById('listView');
+      const btnForm = document.getElementById('btnViewForm');
+      const btnList = document.getElementById('btnViewList');
 
-      if (tab === 'form') {
-        formWrapper.classList.remove('hidden');
-        recordsView.classList.add('hidden');
-        btnForm.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-govTeal text-white shadow flex items-center gap-1.5';
-        btnRecords.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-100 flex items-center gap-1.5';
+      if (view === 'form') {
+        formView.classList.remove('hidden');
+        listView.classList.add('hidden');
+        btnForm.classList.add('active');
+        btnList.classList.remove('active');
       } else {
-        formWrapper.classList.add('hidden');
-        recordsView.classList.remove('hidden');
-        btnRecords.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-govTeal text-white shadow flex items-center gap-1.5';
-        btnForm.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-100 flex items-center gap-1.5';
-        renderVenueSummaryCards();
-        renderSavedRecordsTable();
+        formView.classList.add('hidden');
+        listView.classList.remove('hidden');
+        btnList.classList.add('active');
+        btnForm.classList.remove('active');
+        renderEntriesTable();
       }
     }
 
-    function renderVenueSummaryCards() {
-      const records = getAllSavedRecords();
-      const venues = [
-        { code: 'RJN01', label: 'कलेक्टर परिसर राजनांदगांव' },
-        { code: 'DGG01', label: 'Govt. ITI डोंगरगांव' },
-        { code: 'DGG02', label: 'जनपद पंचायत डोंगरगांव' },
-        { code: 'DGH01', label: 'Govt. ITI एल.बी. नगर' },
-        { code: 'DGH02', label: 'Govt. ITI डोंगरगढ़' },
-        { code: 'CHH01', label: 'कन्या शाला गैंदाटोला' },
-        { code: 'CHH02', label: 'Govt. ITI छुरिया' },
-        { code: 'RJN02', label: 'Govt. ITI टेडेसरा' }
-      ];
+    async function handleEntrySubmit(e) {
+      e.preventDefault();
+      document.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
 
-      const grid = document.getElementById('venueSummaryGrid');
-      grid.innerHTML = venues.map(v => {
-        const count = records.filter(r => r.venueCode === v.code).length;
-        return `
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-royalNavy">${v.code}</span>
-              <span class="text-lg font-extrabold text-govTeal">${count}</span>
-            </div>
-            <div class="text-[11px] text-slate-600 mt-1 truncate" title="${v.label}">${v.label}</div>
-          </div>
-        `;
-      }).join('');
-    }
+      const candidateName = document.getElementById('candidateName').value.trim();
+      const fatherName = document.getElementById('fatherName').value.trim();
+      const aadhaarNo = document.getElementById('aadhaarNo').value.trim();
+      const dob = document.getElementById('dob').value;
+      const gender = document.getElementById('gender').value;
+      const mobileNo = document.getElementById('mobileNo').value.trim();
+      const district = document.getElementById('district').value.trim() || 'RAJNANDGAON';
+      const blockName = document.getElementById('blockName').value;
+      const trainingInterest = document.querySelector('input[name="trainingInterest"]:checked')?.value || 'हाँ';
+      const sector1 = document.getElementById('sector1').value;
+      const course1 = document.getElementById('course1').value;
+      const course2 = document.getElementById('course2').value;
+      const course3 = document.getElementById('course3').value;
 
-    function renderSavedRecordsTable() {
-      const records = getAllSavedRecords();
-      const q = (document.getElementById('recordsSearchInput').value || '').trim().toLowerCase();
-      const vFilter = document.getElementById('recordsVenueFilter').value;
+      let invalid = false;
+      if (!candidateName) { document.getElementById('candidateName').classList.add('field-invalid'); invalid = true; }
+      if (!fatherName) { document.getElementById('fatherName').classList.add('field-invalid'); invalid = true; }
+      if (!/^\d{12}$/.test(aadhaarNo)) { document.getElementById('aadhaarNo').classList.add('field-invalid'); invalid = true; }
+      if (!dob) { document.getElementById('dob').classList.add('field-invalid'); invalid = true; }
+      if (!gender) { document.getElementById('gender').classList.add('field-invalid'); invalid = true; }
+      if (!/^\d{10}$/.test(mobileNo)) { document.getElementById('mobileNo').classList.add('field-invalid'); invalid = true; }
+      if (!blockName) { document.getElementById('blockName').classList.add('field-invalid'); invalid = true; }
+      if (!sector1) { document.getElementById('sector1').classList.add('field-invalid'); invalid = true; }
+      if (!course1) { document.getElementById('course1').classList.add('field-invalid'); invalid = true; }
 
-      const filtered = records.filter(r => {
-        const matchVenue = vFilter === 'ALL' || r.venueCode === vFilter;
-        const matchQuery =
-          !q ||
-          r.regNo.toLowerCase().includes(q) ||
-          r.applicantName.toLowerCase().includes(q) ||
-          r.aadhaarNo.includes(q) ||
-          r.mobileNo.includes(q);
-        return matchVenue && matchQuery;
+      if (invalid) {
+        showToast('कृपया सभी प्रविष्टियाँ सही भरें', 'नाम, 12 अंकों का आधार, जन्मतिथि, लिंग, 10 अंकों का मोबाइल, विकासखंड और प्रथम कोर्स अनिवार्य है।', true);
+        return;
+      }
+
+      const entries = getSavedEntries();
+      if (entries.some(item => item.aadhaarNo === aadhaarNo)) {
+        document.getElementById('aadhaarNo').classList.add('field-invalid');
+        showToast('डुप्लीकेट आधार नंबर', 'यह आधार नंबर पहले से दर्ज हो चुका है।', true);
+        return;
+      }
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const nextSeq = String(entries.length + 1).padStart(4, '0');
+      const regNo = `KP26-RJN-${nextSeq}`;
+
+      const record = {
+        regNo,
+        date: todayStr,
+        candidateName,
+        fatherName,
+        aadhaarNo,
+        dob,
+        gender,
+        mobileNo,
+        district,
+        blockName,
+        trainingInterest,
+        sector1,
+        course1,
+        course2,
+        course3
+      };
+
+      entries.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      updateCountBadge();
+
+      // Sync to Google Sheet Webhook
+      syncToGoogleSheet(record);
+
+      showToast('प्रविष्टी सुरक्षित हो गई!', `पंजीयन क्रमांक: ${regNo} | उम्मीदवार: ${candidateName}`, false);
+
+      // Reset form while keeping District = RAJNANDGAON
+      document.getElementById('kp2026EntryForm').reset();
+      document.getElementById('district').value = 'RAJNANDGAON';
+      [1, 2, 3].forEach(idx => {
+        document.getElementById(`sector${idx}`).classList.remove('has-value');
+        const cEl = document.getElementById(`course${idx}`);
+        cEl.classList.remove('has-value');
+        cEl.innerHTML = `<option value="">${PREF_LABELS[idx]}</option>`;
       });
-
-      const tbody = document.getElementById('recordsTableBody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="p-6 text-center text-slate-500 font-semibold">
-              कोई पंजीयन रिकॉर्ड नहीं मिला।
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(r => `
-        <tr>
-          <td class="p-3 font-mono font-bold text-royalNavy whitespace-nowrap">${r.regNo}</td>
-          <td class="p-3 whitespace-nowrap">${r.regDate}</td>
-          <td class="p-3 whitespace-nowrap">
-            ${r.mode === 'operator'
-              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50/90 text-amber-950">ऑपरेटर (${r.operatorName || r.counterCode})</span>`
-              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50/40 text-royalNavy">आवेदक स्वयं</span>`
-            }
-          </td>
-          <td class="p-3 font-bold text-slate-900">${r.applicantName}<div class="text-[11px] font-normal text-slate-500">पिता/पति: ${r.fatherHusbandName}</div></td>
-          <td class="p-3 font-mono text-xs">${r.mobileNo}<div class="text-slate-500">UID: ${r.aadhaarNo}</div></td>
-          <td class="p-3 text-xs font-semibold text-govTeal">${r.course1Name}<div class="text-[11px] text-slate-500">${r.course1Code}</div></td>
-          <td class="p-3 text-center whitespace-nowrap">
-            <button type="button" onclick="loadRecordForPrint('${r.regNo}')" class="px-2.5 py-1 rounded bg-royalNavy text-white text-xs font-semibold">
-              🖨️ A4 प्रिंट
-            </button>
-          </td>
-        </tr>
-      `).join('');
     }
 
-    function loadRecordForPrint(regNo) {
-      const rec = getAllSavedRecords().find(r => r.regNo === regNo);
-      if (!rec) return;
-
-      switchTab('form');
-      setRegistrationMode(rec.mode || 'self');
-      document.getElementById('regNoDisplay').value = rec.regNo;
-      document.getElementById('regDate').value = rec.regDate;
-      document.getElementById('applicantName').value = rec.applicantName;
-      document.getElementById('fatherHusbandName').value = rec.fatherHusbandName;
-      document.getElementById('dob').value = rec.dob;
-      calculateApplicantAge();
-      document.getElementById('aadhaarNo').value = rec.aadhaarNo;
-      document.getElementById('permanentAddress').value = rec.permanentAddress;
-      document.getElementById('district').value = rec.district;
-      document.getElementById('blockName').value = rec.blockName;
-      document.getElementById('urbanBodyName').value = rec.urbanBodyName || '';
-      document.getElementById('wardName').value = rec.wardName || '';
-      document.getElementById('panchayatName').value = rec.panchayatName || '';
-      document.getElementById('villageName').value = rec.villageName || '';
-      document.getElementById('pincode').value = rec.pincode;
-      document.getElementById('mobileNo').value = rec.mobileNo;
-      document.getElementById('examName').value = rec.examName;
-      document.getElementById('passingYear').value = rec.passingYear;
-      document.getElementById('boardUniversity').value = rec.boardUniversity;
-      document.getElementById('percentage').value = rec.percentage;
-
-      if (rec.photo) {
-        applicantPhotoDataUrl = rec.photo;
-        const img = document.getElementById('photoPreviewImg');
-        img.src = rec.photo;
-        img.classList.remove('hidden');
-        document.getElementById('photoPlaceholderContent').classList.add('hidden');
-      }
-
-      setTimeout(() => window.print(), 300);
-    }
-
-    function triggerPrintPreview() {
-      switchTab('form');
-      setTimeout(() => window.print(), 150);
-    }
-
-    function exportRecordsToCSV() {
-      const records = getAllSavedRecords();
-      if (records.length === 0) {
-        showToast('डेटा उपलब्ध नहीं', 'डाउनलोड करने के लिए अभी कोई पंजीयन सहेजा नहीं गया है।', 'info');
-        return;
-      }
-
-      const headers = [
-        'Registration No', 'Date', 'Venue Code', 'Venue Name', 'Mode', 'Operator Name',
-        'Applicant Name', 'Father/Husband Name', 'Gender', 'DOB', 'Category', 'Religion',
-        'Divyang', 'BPL', 'Marital Status', 'Aadhaar No', 'Permanent Address', 'District',
-        'Block', 'Resident Type', 'Urban Body', 'Ward', 'Panchayat', 'Village', 'Pincode',
-        'Mobile No', 'Exam Name', 'Passing Year', 'Board/University', 'Percentage',
-        'Sector', 'Course Option 1', 'Course 1 QP Code', 'Course Option 2', 'Course Option 3', 'Outside District'
-      ];
-
-      const rows = records.map(r => [
-        r.regNo, r.regDate, r.venueCode, r.venueName,
-        r.mode === 'operator' ? 'Operator Assisted' : 'Applicant Self',
-        r.operatorName || '', r.applicantName, r.fatherHusbandName, r.gender, r.dob,
-        r.category, r.religion, r.divyang, r.bpl, r.maritalStatus,
-        `="${r.aadhaarNo}"`, r.permanentAddress, r.district, r.blockName, r.residentType,
-        r.urbanBodyName || '', r.wardName || '', r.panchayatName || '', r.villageName || '',
-        r.pincode, `="${r.mobileNo}"`, r.examName, r.passingYear, r.boardUniversity,
-        r.percentage, r.sector, r.course1Name, r.course1Code, r.course2 || '', r.course3 || '', r.outsideDistrict
-      ]);
-
-      const csvContent = '\uFEFF' + [headers, ...rows]
-        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-        .join('\n');
-
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `CSSDA_Rajnandgaon_Kaushal_Pakhwada_2026_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    }
-
-    // =========================================================================
-    // 11. NON-BLOCKING TOAST NOTIFICATION
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(title, message, type = 'info') {
-      const banner = document.getElementById('toastBanner');
-      const titleEl = document.getElementById('toastTitle');
-      const msgEl = document.getElementById('toastMessage');
-      const iconEl = document.getElementById('toastIcon');
-
-      titleEl.textContent = title;
-      msgEl.textContent = message;
-
-      banner.classList.remove('hidden', 'border-emerald-600', 'border-red-600', 'border-amber-500');
-      if (type === 'success') {
-        banner.classList.add('border-emerald-600');
-        iconEl.innerHTML = `<span class="text-emerald-600 text-lg">✅</span>`;
-      } else if (type === 'error') {
-        banner.classList.add('border-red-600');
-        iconEl.innerHTML = `<span class="text-red-600 text-lg">⚠️</span>`;
-      } else {
-        banner.classList.add('border-amber-500');
-        iconEl.innerHTML = `<span class="text-amber-600 text-lg">ℹ️</span>`;
-      }
-
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 5000);
-    }
-
-    function hideToast() {
-      document.getElementById('toastBanner').classList.add('hidden');
-    }
-
-    // =========================================================================
-    // 12. GOOGLE SHEET CLOUD SYNC (WEBHOOK POST)
-    // =========================================================================
-    async function syncRecordToGoogleSheet(rec) {
+    async function syncToGoogleSheet(rec) {
       if (!GOOGLE_SHEET_WEBHOOK_URL) return;
-
       const payload = {
         registrationNo: rec.regNo,
-        date: rec.regDate,
-        campVenue: rec.venueName,
-        mode: rec.mode === 'operator' ? 'ऑपरेटर सहायता' : 'आवेदक स्वयं',
-        operatorName: rec.operatorName || 'स्वयं',
-        counterCode: rec.counterCode,
-        applicantName: rec.applicantName,
-        fatherOrHusbandName: rec.fatherHusbandName,
+        date: rec.date,
+        campVenue: `CSSDA पोर्टल प्रविष्टी - ${rec.blockName}`,
+        mode: 'CSSDA प्रविष्टी फॉर्म',
+        operatorName: 'पोर्टल प्रविष्टी',
+        applicantName: rec.candidateName,
+        fatherOrHusbandName: rec.fatherName,
         gender: rec.gender,
         dob: rec.dob,
-        category: rec.category,
-        religion: rec.religion,
-        isDivyang: rec.divyang,
-        isBpl: rec.bpl,
-        maritalStatus: rec.maritalStatus,
         aadhaarStatus: rec.aadhaarNo,
-        permanentAddress: rec.permanentAddress,
         district: rec.district,
         block: rec.blockName,
-        residentType: rec.residentType,
-        ulbOrPanchayat: rec.residentType === 'शहरी' ? rec.urbanBodyName : rec.panchayatName,
-        wardOrVillage: rec.residentType === 'शहरी' ? rec.wardName : rec.villageName,
-        pincode: rec.pincode,
         mobileNo: rec.mobileNo,
-        qualificationExam: rec.examName,
-        passingYear: rec.passingYear,
-        boardOrUniversity: rec.boardUniversity,
-        percentage: rec.percentage,
-        desiredSector: rec.sector,
-        courseOption1: `${rec.course1Name} (${rec.course1Code})`,
+        desiredSector: rec.sector1,
+        courseOption1: rec.course1,
         courseOption2: rec.course2 || '',
         courseOption3: rec.course3 || '',
-        willingOutsideDistrict: rec.outsideDistrict,
+        willingOutsideDistrict: rec.trainingInterest,
         declarationAccepted: true
       };
 
@@ -2564,10 +907,64 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        console.log('Google Sheet Sync Sent:', rec.regNo);
       } catch (err) {
-        console.error('Google Sheet Sync Failed (Saved locally):', err);
+        console.error('Webhook sync error:', err);
       }
+    }
+
+    function renderEntriesTable() {
+      const entries = getSavedEntries();
+      const tbody = document.getElementById('entriesTableBody');
+      if (entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">अभी तक कोई प्रविष्टी दर्ज नहीं हुई है।</td></tr>';
+        return;
+      }
+      tbody.innerHTML = entries.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td style="font-weight:700; color:#133B53;">${r.regNo}</td>
+          <td style="font-weight:600;">${r.candidateName}</td>
+          <td>${r.fatherName}</td>
+          <td>${r.aadhaarNo}</td>
+          <td>${r.mobileNo}</td>
+          <td>${r.blockName}</td>
+          <td>${r.course1}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCSV() {
+      const entries = getSavedEntries();
+      if (entries.length === 0) {
+        showToast('डेटा उपलब्ध नहीं', 'डाउनलोड करने के लिए पहले प्रविष्टी सुरक्षित करें।', true);
+        return;
+      }
+      const headers = ['Registration No', 'Date', 'Candidate Name', 'Father Name', 'Aadhaar No', 'DOB', 'Gender', 'Mobile No', 'District', 'Block', 'Training Interest', 'Sector 1', 'Course 1', 'Course 2', 'Course 3'];
+      const rows = entries.map(r => [
+        r.regNo, r.date, r.candidateName, r.fatherName, `="${r.aadhaarNo}"`, r.dob, r.gender,
+        `="${r.mobileNo}"`, r.district, r.blockName, r.trainingInterest, r.sector1, r.course1, r.course2 || '', r.course3 || ''
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CSSDA_Kaushal_Pakhwada_2026_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    let toastTimer = null;
+    function showToast(title, msg, isError) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.remove('hidden', 'error');
+      if (isError) box.classList.add('error');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 4500);
     }
   </script>
 </body>
