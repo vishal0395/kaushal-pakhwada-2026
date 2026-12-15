@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>कौशल पखवाड़ा - 2026 | निःशुल्क कौशल प्रशिक्षण पंजीयन फॉर्म (CSSDA राजनांदगांव)</title>
-  
+
   <!-- Google Fonts: Noto Sans Devanagari & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<style>
+
+  <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
@@ -18,15 +19,23 @@
       color: #0F172A;
       line-height: 1.45;
     }
+    section, .flex > div, .grid > div { min-width: 0; }
+    label { display: block; word-break: normal; overflow-wrap: break-word; }
+
     .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
     .flex { display: flex; }
-    .flex-1 { flex: 1 1 0%; }
+    .flex-1 { flex: 1 1 0%; min-width: 0; }
     .flex-col { flex-direction: column; }
     .flex-wrap { flex-wrap: wrap; }
     .items-center { align-items: center; }
     .items-start { align-items: flex-start; }
     .justify-between { justify-content: space-between; }
     .justify-center { justify-content: center; }
+    .shrink-0 { flex-shrink: 0; }
+
     .gap-1\.5 { gap: 0.375rem; }
     .gap-2 { gap: 0.5rem; }
     .gap-2\.5 { gap: 0.625rem; }
@@ -34,29 +43,38 @@
     .gap-3\.5 { gap: 0.875rem; }
     .gap-4 { gap: 1rem; }
     .gap-5 { gap: 1.25rem; }
+
     .grid { display: grid; }
     .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
     @media (min-width: 640px) {
       .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .sm\:flex-row { flex-direction: row; }
+      .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
       .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
       .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .sm\:p-4 { padding: 1rem; }
       .sm\:p-6 { padding: 1.5rem; }
       .sm\:p-8 { padding: 2rem; }
+      .sm\:py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
       .sm\:w-auto { width: auto; }
       .sm\:w-72 { width: 18rem; }
       .sm\:w-80 { width: 20rem; }
+      .sm\:w-full { width: 100%; }
       .sm\:text-sm { font-size: 0.875rem; }
       .sm\:text-base { font-size: 1rem; }
       .sm\:text-lg { font-size: 1.125rem; }
       .sm\:text-xl { font-size: 1.25rem; }
       .sm\:inline { display: inline; }
     }
+
     @media (min-width: 768px) {
-      .md\:flex-row { flex-direction: row; }
+      .md\:flex-row { flex-direction: row; align-items: flex-start; }
+      .md\:flex-row > .flex-1 { flex: 1 1 0%; min-width: 0; }
+      .md\:flex-row > .md\:w-44 { width: 11rem; flex: 0 0 11rem; }
       .md\:items-center { align-items: center; }
       .md\:w-44 { width: 11rem; }
       .md\:text-2xl { font-size: 1.5rem; }
@@ -66,66 +84,87 @@
     .bg-royalNavy { background-color: #0F2942; }
     .bg-govTeal { background-color: #0F766E; }
     .bg-govSaffron { background-color: #D97706; }
+    .bg-emerald-700 { background-color: #047857; }
+    .bg-blue-600 { background-color: #2563EB; }
+    .bg-amber-500 { background-color: #F59E0B; }
+    .bg-teal-100 { background-color: #CCFBF1; }
     .bg-white { background-color: #FFFFFF; }
     .bg-slate-50 { background-color: #F8FAFC; }
     .bg-slate-100 { background-color: #F1F5F9; }
     .bg-slate-800 { background-color: #1E293B; }
-    .bg-slate-900 { background-color: #0F172A; }
+    .bg-amber-50\/40 { background-color: rgba(255, 251, 235, 0.4); }
     .bg-amber-50\/90 { background-color: rgba(255, 251, 235, 0.9); }
     .bg-blue-50\/40 { background-color: rgba(239, 246, 255, 0.4); }
+    .bg-teal-50\/30 { background-color: rgba(240, 253, 250, 0.3); }
     .bg-teal-50\/40 { background-color: rgba(240, 253, 250, 0.4); }
     .bg-teal-100\/70 { background-color: rgba(204, 251, 241, 0.7); }
     .bg-red-50 { background-color: #FEF2F2; }
+    .bg-gradient-to-b { background-image: linear-gradient(to bottom, #F8FAFC, #FFFFFF); }
+
     .text-white { color: #FFFFFF; }
     .text-royalNavy { color: #0F2942; }
     .text-govTeal { color: #0F766E; }
+    .text-teal-800 { color: #115E59; }
+    .text-teal-900 { color: #134E4A; }
     .text-amber-300 { color: #FCD34D; }
-    .text-amber-400 { color: #FBBF24; }
+    .text-amber-950 { color: #451A03; }
     .text-slate-100 { color: #F1F5F9; }
     .text-slate-200 { color: #E2E8F0; }
     .text-slate-300 { color: #CBD5E1; }
+    .text-slate-400 { color: #94A3B8; }
     .text-slate-500 { color: #64748B; }
     .text-slate-600 { color: #475569; }
     .text-slate-700 { color: #334155; }
     .text-slate-800 { color: #1E293B; }
     .text-slate-900 { color: #0F172A; }
+    .text-slate-950 { color: #020617; }
     .text-red-600 { color: #DC2626; }
     .text-red-700 { color: #B91C1C; }
     .text-red-800 { color: #991B1B; }
-    .text-teal-900 { color: #134E4A; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-amber-600 { color: #D97706; }
+    .text-amber-700 { color: #B45309; }
 
-    /* Layout & Sizing */
+    /* Layout & Spacing */
     .min-h-screen { min-height: 100vh; }
+    .max-w-md { max-width: 28rem; }
     .max-w-5xl { max-width: 64rem; }
     .max-w-6xl { max-width: 72rem; }
     .w-full { width: 100%; }
+    .w-\[92\%\] { width: 92%; }
     .w-8 { width: 2rem; }
     .h-8 { height: 2rem; }
-    .w-14 { width: 3.5rem; }
-    .h-14 { height: 3.5rem; }
     .w-36 { width: 9rem; }
     .h-44 { height: 11rem; }
     .h-24 { height: 6rem; }
+    .h-full { height: 100%; }
     .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-1 { margin-left: 0.25rem; }
     .mt-0\.5 { margin-top: 0.125rem; }
     .mt-1 { margin-top: 0.25rem; }
     .mt-1\.5 { margin-top: 0.375rem; }
     .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
     .mt-3 { margin-top: 0.75rem; }
     .mt-3\.5 { margin-top: 0.875rem; }
     .mb-1 { margin-bottom: 0.25rem; }
-    .mb-3 { margin-bottom: 0.75rem; }
     .mb-4 { margin-bottom: 1rem; }
     .mb-5 { margin-bottom: 1.25rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
     .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
     .pt-3 { padding-top: 0.75rem; }
     .pt-5 { padding-top: 1.25rem; }
     .pb-4 { padding-bottom: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
     .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
     .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
     .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
     .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
     .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-8 { padding-left: 2rem; padding-right: 2rem; }
     .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
     .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
     .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
@@ -137,6 +176,8 @@
     .p-3 { padding: 0.75rem; }
     .p-3\.5 { padding: 0.875rem; }
     .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+
     .space-y-2 > * + * { margin-top: 0.5rem; }
     .space-y-2\.5 > * + * { margin-top: 0.625rem; }
     .space-y-3 > * + * { margin-top: 0.75rem; }
@@ -144,6 +185,7 @@
     .space-y-5 > * + * { margin-top: 1.25rem; }
 
     /* Borders, Shadows & Typography */
+    .rounded { border-radius: 0.25rem; }
     .rounded-lg { border-radius: 0.5rem; }
     .rounded-xl { border-radius: 0.75rem; }
     .rounded-2xl { border-radius: 1rem; }
@@ -156,32 +198,71 @@
     .border-b-4 { border-bottom: 4px solid #D97706; }
     .border-t { border-top: 1px solid #E2E8F0; }
     .border-l-4 { border-left: 4px solid #DC2626; }
-    .border-slate-200 { border-color: #E2E8F0; }
-    .border-slate-300 { border-color: #CBD5E1; }
-    .border-slate-400 { border-color: #94A3B8; }
+    .border-royalNavy { border-color: #0F2942; }
+    .border-govTeal { border-color: #0F766E; }
+    .border-emerald-600 { border-color: #059669; }
+    .border-red-200 { border-color: #FECACA; }
+    .border-red-600 { border-color: #DC2626; }
     .border-amber-300 { border-color: #FCD34D; }
     .border-amber-400 { border-color: #FBBF24; }
+    .border-amber-500 { border-color: #F59E0B; }
     .border-blue-300 { border-color: #93C5FD; }
     .border-teal-200 { border-color: #99F6E4; }
     .border-teal-300 { border-color: #5EEAD4; }
+    .border-slate-200 { border-color: #E2E8F0; }
+    .border-slate-300 { border-color: #CBD5E1; }
+    .border-slate-400 { border-color: #94A3B8; }
+    .border-royalNavy\/20 { border-color: rgba(15, 41, 66, 0.2); }
+    .border-govTeal\/40 { border-color: rgba(15, 118, 110, 0.4); }
+
     .shadow { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
     .shadow-md { box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08); }
     .shadow-lg { box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
+
+    .text-left { text-align: left; }
     .text-center { text-align: center; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
     .text-xs { font-size: 0.75rem; }
     .text-sm { font-size: 0.875rem; }
     .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .font-normal { font-weight: 400; }
     .font-medium { font-weight: 500; }
     .font-semibold { font-weight: 600; }
     .font-bold { font-weight: 700; }
     .font-extrabold { font-weight: 800; }
-    .overflow-hidden { overflow: hidden; }
-    .overflow-x-auto { overflow-x: auto; }
-    .shrink-0 { flex-shrink: 0; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .uppercase { text-transform: uppercase; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .list-disc { list-style-type: disc; }
+    .list-inside { list-style-position: inside; }
+    .divide-y > * + * { border-top: 1px solid #E2E8F0; }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
     .sticky { position: sticky; }
     .top-0 { top: 0; }
+    .right-2\.5 { right: 0.625rem; }
+    .bottom-5 { bottom: 1.25rem; }
+    .right-5 { right: 1.25rem; }
     .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
     .cursor-pointer { cursor: pointer; }
+    .opacity-50 { opacity: 0.5; }
 
     input[type="text"],
     input[type="date"],
@@ -202,20 +283,17 @@
       width: auto;
       accent-color: #0F766E;
     }
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
+    button { font-family: inherit; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #E2E8F0; }
 
-    /* Strict SVG Bounding so emblems never blow up */
+    /* Locked Official Emblems at 84px */
     svg { max-width: 100%; height: auto; }
     #leftLogoWrapper, #rightLogoWrapper { width: 84px; height: 84px; }
-    #leftLogoWrapper svg, #rightLogoWrapper svg,
-    #leftLogoWrapper img, #rightLogoWrapper img {
+    #leftLogoWrapper svg, #rightLogoWrapper svg {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: contain;
     }
     #photoDropZone svg { width: 32px; height: 32px; }
     #validationSummary svg { width: 24px; height: 24px; }
@@ -226,7 +304,6 @@
       box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
     }
     #signatureCanvas { touch-action: none; cursor: crosshair; width: 100%; height: 100%; }
-    .logo-trigger-box { position: relative; cursor: pointer; }
 
     @media print {
       @page { size: A4 portrait; margin: 8mm 10mm; }
@@ -236,96 +313,9 @@
       #savedRecordsView { display: none !important; }
       .section-header-bar { background-color: #e2e8f0 !important; color: #0F2942 !important; border-left: 4px solid #0F2942 !important; }
     }
-  /* Missing Utility Classes for 100% Browser Consistency without CDN */
-    .inline-flex { display: inline-flex; }
-    .inline-block { display: inline-block; }
-    .block { display: block; }
-    .relative { position: relative; }
-    .absolute { position: absolute; }
-    .fixed { position: fixed; }
-    .right-2\.5 { right: 0.625rem; }
-    .bottom-5 { bottom: 1.25rem; }
-    .right-5 { right: 1.25rem; }
-    .z-50 { z-index: 50; }
-    .max-w-md { max-width: 28rem; }
-    .w-\[92\%\] { width: 92%; }
-    .bg-emerald-700 { background-color: #047857; }
-    .bg-blue-600 { background-color: #2563EB; }
-    .bg-amber-500 { background-color: #F59E0B; }
-    .bg-teal-100 { background-color: #CCFBF1; }
-    .bg-red-900\/70 { background-color: rgba(127, 29, 29, 0.7); }
-    .bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8); }
-    .bg-slate-900\/70 { background-color: rgba(15, 23, 42, 0.7); }
-    .bg-amber-50\/40 { background-color: rgba(255, 251, 235, 0.4); }
-    .bg-gradient-to-b { background-image: linear-gradient(to bottom, #F8FAFC, #FFFFFF); }
-    .text-teal-800 { color: #115E59; }
-    .text-amber-950 { color: #451A03; }
-    .text-slate-950 { color: #020617; }
-    .text-red-100 { color: #FEE2E2; }
-    .text-\[10px\] { font-size: 10px; }
-    .text-\[11px\] { font-size: 11px; }
-    .leading-tight { line-height: 1.25; }
-    .leading-snug { line-height: 1.375; }
-    .leading-relaxed { line-height: 1.625; }
-    .leading-none { line-height: 1; }
-    .tracking-wide { letter-spacing: 0.025em; }
-    .tracking-wider { letter-spacing: 0.05em; }
-    .tracking-widest { letter-spacing: 0.1em; }
-    .uppercase { text-transform: uppercase; }
-    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .list-disc { list-style-type: disc; }
-    .list-inside { list-style-position: inside; }
-    .divide-y > * + * { border-top: 1px solid #E2E8F0; }
-    .whitespace-nowrap { white-space: nowrap; }
-    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
-    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .px-8 { padding-left: 2rem; padding-right: 2rem; }
-    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-    .mt-2\.5 { margin-top: 0.625rem; }
-    .ml-1 { margin-left: 0.25rem; }
-    .border-royalNavy { border-color: #0F2942; }
-    .border-govTeal { border-color: #0F766E; }
-    .border-emerald-600 { border-color: #059669; }
-    .border-red-600 { border-color: #DC2626; }
-    .border-amber-500 { border-color: #F59E0B; }
-    .border-slate-600 { border-color: #475569; }
-    .border-slate-700 { border-color: #334155; }
-    .border-royalNavy\/20 { border-color: rgba(15, 41, 66, 0.2); }
-    .border-govTeal\/40 { border-color: rgba(15, 118, 110, 0.4); }
-    .shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
-    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
-    .opacity-50 { opacity: 0.5; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border-bottom: 1px solid #E2E8F0; }
-  section, .flex > div, .grid > div {
-  min-width: 0;
-}
-.grid-cols-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-@media (min-width: 640px) {
-  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (min-width: 768px) {
-  .md\:flex-row { flex-direction: row; align-items: flex-start; }
-  .md\:flex-row > .flex-1 { flex: 1 1 0%; min-width: 0; }
-  .md\:flex-row > .md\:w-44 { width: 11rem; flex: 0 0 11rem; }
-}
-label {
-  display: block;
-  word-break: normal;
-  overflow-wrap: break-word;
-}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
-  <!-- Hidden Global File Inputs for Direct Logo Click -->
-  <input id="directLeftLogoInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleLogoFileUpload(event, 'left')" />
-  <input id="directRightLogoInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleLogoFileUpload(event, 'right')" />
 
   <!-- Top Utility & Navigation Bar (Hidden in Print) -->
   <nav class="no-print bg-royalNavy text-white shadow-md sticky top-0 z-40 border-b-4 border-govSaffron">
@@ -340,7 +330,7 @@ label {
         </div>
       </div>
 
-      <!-- View & Utility Buttons -->
+      <!-- View & Utility Buttons (Logo Controls Removed for Users) -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button
           id="tabFormBtn"
@@ -363,13 +353,6 @@ label {
 
         <button
           type="button"
-          onclick="toggleLogoManager()"
-          class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-600 transition flex items-center gap-1.5"
-        >
-        </button>
-
-        <button
-          type="button"
           onclick="triggerPrintPreview()"
           class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-royalNavy hover:bg-slate-100 shadow transition flex items-center gap-1.5"
         >
@@ -377,83 +360,10 @@ label {
         </button>
       </div>
     </div>
-
-    <!-- Collapsible Logo Manager Panel -->
-    <div id="logoManagerDrawer" class="hidden bg-slate-900 border-t border-slate-700 px-4 py-4">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h3 class="text-sm font-bold text-amber-400">आधिकारिक लोगो प्रबंधन पैनल (Official Logo Manager)</h3>
-            <p class="text-xs text-slate-300">आप सीधे हेडर के लोगो पर क्लिक करके या नीचे दिए बटनों से नया लोगो अपलोड कर सकते हैं। अपलोड किए गए लोगो ब्राउज़र में सुरक्षित रहेंगे।</p>
-          </div>
-          <button
-            type="button"
-            onclick="resetAllLogos()"
-            class="px-3 py-1.5 rounded-lg bg-red-900/70 hover:bg-red-800 text-red-100 text-xs font-semibold border border-red-600 transition"
-          >
-            ↺ डिफ़ॉल्ट वापस लाएं (Reset Logos)
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
-          <!-- Left Logo Control -->
-          <div class="flex items-center gap-3">
-            <div id="previewLeftLogoThumb" class="w-14 h-14 bg-white rounded-lg p-1 flex items-center justify-center shrink-0 overflow-hidden"></div>
-            <div class="flex-1">
-              <div class="text-xs font-bold text-white mb-1">बायाँ लोगो (छत्तीसगढ़ शासन)</div>
-              <button
-                type="button"
-                onclick="document.getElementById('directLeftLogoInput').click()"
-                class="px-3 py-1.5 rounded-lg bg-govTeal hover:bg-teal-700 text-white text-xs font-semibold transition"
-              >
-                📤 बायाँ लोगो अपलोड करें
-              </button>
-            </div>
-          </div>
-
-          <!-- Right Logo Control -->
-          <div class="flex items-center gap-3">
-            <div id="previewRightLogoThumb" class="w-14 h-14 bg-white rounded-lg p-1 flex items-center justify-center shrink-0 overflow-hidden"></div>
-            <div class="flex-1">
-              <div class="text-xs font-bold text-white mb-1">दायाँ लोगो (CSSDA)</div>
-              <button
-                type="button"
-                onclick="document.getElementById('directRightLogoInput').click()"
-                class="px-3 py-1.5 rounded-lg bg-govTeal hover:bg-teal-700 text-white text-xs font-semibold transition"
-              >
-                📤 दायाँ लोगो अपलोड करें
-              </button>
-            </div>
-          </div>
-
-          <!-- Logo Size Slider -->
-          <div class="bg-slate-900/70 p-3 rounded-lg border border-slate-700">
-            <div class="flex items-center justify-between text-xs mb-1.5">
-              <span class="font-semibold text-slate-200">लोगो का आकार (Logo Size):</span>
-              <span id="logoSizeLabel" class="font-bold text-amber-400">84px</span>
-            </div>
-            <input
-              id="logoSizeSlider"
-              type="range"
-              min="56"
-              max="120"
-              value="84"
-              oninput="updateLogoSize(this.value)"
-              class="w-full accent-amber-500 cursor-pointer"
-            />
-            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
-              <span>56px (छोटा)</span>
-              <span>84px (मानक)</span>
-              <span>120px (बड़ा)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </nav>
 
-  <!-- Toast / Message Banner (No alert() used) -->
-  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md w-[92%] sm:w-full shadow-2xl rounded-xl border-l-4 p-4 transition-all duration-300 bg-white">
+  <!-- Toast / Message Banner -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md w-[92%] sm:w-full shadow-2xl rounded-xl border-l-4 p-4 bg-white">
     <div class="flex items-start gap-3">
       <div id="toastIcon" class="mt-0.5"></div>
       <div class="flex-1">
@@ -485,29 +395,22 @@ label {
     <!-- ========================================================= -->
     <div id="formSectionWrapper" class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
 
-      <!-- Official Government Header Block -->
+      <!-- Official Government Header Block (Locked Emblems) -->
       <header class="bg-gradient-to-b from-slate-50 to-white border-b-2 border-royalNavy px-4 sm:px-8 pt-5 pb-4">
         <div class="flex items-center justify-between gap-2 sm:gap-4">
-          <!-- Left Emblem (Direct Click to Replace) -->
-          <div
-            onclick="document.getElementById('directLeftLogoInput').click()"
-            class="logo-trigger-box shrink-0 flex flex-col items-center justify-center group"
-            title="छत्तीसगढ़ शासन लोगो बदलने के लिए क्लिक करें"
-          >
+          <!-- Left Emblem (Locked Chhattisgarh Government Emblem) -->
+          <div class="shrink-0 flex flex-col items-center justify-center">
             <div id="leftLogoWrapper" style="width: 84px; height: 84px;" class="flex items-center justify-center">
-              <!-- Default High-Detail Chhattisgarh Government Emblem SVG -->
               <svg id="defaultLeftLogoSvg" class="w-full h-full" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="छत्तीसगढ़ शासन प्रतीक चिह्न">
                 <defs>
                   <path id="cgTopArc" d="M 31,90 A 59,59 0 1,1 149,90" />
                 </defs>
-                <!-- Outer 36-Fort Serrated Dark Green Ring -->
                 <circle cx="90" cy="90" r="81" fill="#FFFFFF" stroke="#145A24" stroke-width="8" stroke-dasharray="6.2 4.8" stroke-linecap="butt" />
                 <circle cx="90" cy="90" r="76" fill="#FFFFFF" stroke="#145A24" stroke-width="2.2" />
                 <circle cx="90" cy="90" r="39" fill="#FFFFFF" stroke="#145A24" stroke-width="1.6" />
                 <text font-size="14.5" font-weight="800" fill="#0F172A" letter-spacing="1">
                   <textPath href="#cgTopArc" startOffset="50%" text-anchor="middle">छत्तीसगढ़ शासन</textPath>
                 </text>
-                <!-- Golden Paddy Sheaves -->
                 <g stroke="#CA8A04" stroke-width="2" fill="#EAB308">
                   <path d="M104 142 C72 132, 46 105, 56 64" fill="none" stroke-width="2.4" stroke-linecap="round" />
                   <ellipse cx="52" cy="108" rx="5.5" ry="2.3" transform="rotate(-32 52 108)" />
@@ -529,7 +432,6 @@ label {
                   <ellipse cx="120" cy="78" rx="5" ry="2.1" transform="rotate(-44 120 78)" />
                   <ellipse cx="108" cy="126" rx="5.5" ry="2.2" transform="rotate(48 108 126)" />
                 </g>
-                <!-- Red Ashoka Lion Capital -->
                 <g fill="#B91C1C" stroke="#7F1D1D" stroke-width="0.7">
                   <path d="M82 65 C82 57, 98 57, 98 65 L100 88 L80 88 Z" />
                   <circle cx="90" cy="61" r="6" />
@@ -542,18 +444,13 @@ label {
                   <circle cx="90" cy="96" r="2.6" fill="#FFFFFF" />
                 </g>
                 <text x="90" y="110" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0F172A">सत्यमेव जयते</text>
-                <!-- Lightning Bolts & Tricolor Waves -->
                 <polygon points="44,127 59,134 54,137 68,144 52,138 56,135" fill="#0F172A" />
                 <polygon points="136,127 121,134 126,137 112,144 128,138 124,135" fill="#0F172A" />
                 <path d="M72 146 Q81 141, 90 146 T108 146" stroke="#EA580C" stroke-width="2.4" fill="none" stroke-linecap="round" />
                 <path d="M75 151 Q82.5 147, 90 151 T105 151" stroke="#E2E8F0" stroke-width="2" fill="none" stroke-linecap="round" />
                 <path d="M78 156 Q84 152, 90 156 T102 156" stroke="#15803D" stroke-width="2.4" fill="none" stroke-linecap="round" />
               </svg>
-              <img id="customLeftLogoImg" src="" alt="छत्तीसगढ़ शासन लोगो" class="hidden w-full h-full object-contain" />
             </div>
-            <span class="no-print mt-1 px-2 py-0.5 rounded bg-slate-100 group-hover:bg-amber-100 text-[10px] font-semibold text-slate-600 group-hover:text-amber-800 border border-slate-300 transition">
-               
-            </span>
           </div>
 
           <!-- Center Titles -->
@@ -578,28 +475,19 @@ label {
             </p>
           </div>
 
-          <!-- Right Emblem: CSSDA Logo (Direct Click to Replace) -->
-          <div
-            onclick="document.getElementById('directRightLogoInput').click()"
-            class="logo-trigger-box shrink-0 flex flex-col items-center justify-center group"
-            title="CSSDA लोगो बदलने के लिए क्लिक करें"
-          >
+          <!-- Right Emblem (Locked CSSDA Official Logo) -->
+          <div class="shrink-0 flex flex-col items-center justify-center">
             <div id="rightLogoWrapper" style="width: 84px; height: 84px;" class="flex items-center justify-center">
-              <!-- Default Authentic CSSDA Circular Gear + Map SVG -->
               <svg id="defaultRightLogoSvg" class="w-full h-full" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CSSDA आधिकारिक लोगो">
                 <defs>
                   <path id="cssdaGearArc" d="M 24,96 A 66,66 0 1,1 156,96" />
                 </defs>
-                <!-- 24-Tooth Golden-Yellow Industrial Gear -->
                 <circle cx="90" cy="90" r="81" fill="#FACC15" stroke="#EAB308" stroke-width="10" stroke-dasharray="10.2 11.0" />
                 <circle cx="90" cy="90" r="76" fill="#FACC15" />
-                <!-- Arched Hindi Text along Yellow Gear -->
                 <text font-size="11.2" font-weight="800" fill="#1E293B" letter-spacing="0.4">
                   <textPath href="#cssdaGearArc" startOffset="50%" text-anchor="middle">छत्तीसगढ़ स्टेट स्किल डेव्हलपमेंट अथॉरिटी</textPath>
                 </text>
-                <!-- Royal Blue Inner Circle -->
                 <circle cx="90" cy="90" r="53" fill="#035397" stroke="#FFFFFF" stroke-width="1.5" />
-                <!-- Sunburst / Spark at Top -->
                 <circle cx="90" cy="57" r="6.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
                 <circle cx="90" cy="57" r="2" fill="#FFFFFF" />
                 <g stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">
@@ -611,24 +499,17 @@ label {
                   <line x1="79" y1="67" x2="82" y2="64" />
                   <line x1="101" y1="67" x2="98" y2="64" />
                 </g>
-                <!-- Two Stylized Yellow Youth Figures -->
                 <circle cx="69" cy="80" r="5.2" fill="#FFFFFF" />
                 <path d="M54 80 Q66 89, 75 84 L86 67 L89 69 L78 96 L77 128 L72 128 L68 107 L61 124 L57 123 L61 95 L52 82 Z" fill="#FACC15" />
                 <circle cx="111" cy="80" r="5.2" fill="#FFFFFF" />
                 <path d="M126 80 Q114 89, 105 84 L94 67 L91 69 L102 96 L103 128 L108 128 L112 107 L119 124 L123 123 L119 95 L128 82 Z" fill="#FACC15" />
-                <!-- White Chhattisgarh State Map Silhouette -->
                 <path d="M87 82 L97 82 L101 87 L104 93 L98 99 L95 106 L91 112 L88 121 L83 127 L79 123 L78 115 L81 106 L84 97 L86 89 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round" />
-                <!-- Dark Navy Bottom Ribbon Banner -->
                 <path d="M31 136 Q90 156 149 136 L138 159 Q90 175 42 159 Z" fill="#1E1B4B" />
                 <text x="90" y="157" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="2.2" font-family="Inter, sans-serif">
                   CSSDA
                 </text>
               </svg>
-              <img id="customRightLogoImg" src="" alt="CSSDA लोगो" class="hidden w-full h-full object-contain" />
             </div>
-            <span class="no-print mt-1 px-2 py-0.5 rounded bg-slate-100 group-hover:bg-amber-100 text-[10px] font-semibold text-slate-600 group-hover:text-amber-800 border border-slate-300 transition">
-               
-            </span>
           </div>
         </div>
       </header>
@@ -641,7 +522,7 @@ label {
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-royalNavy block">पंजीयन का माध्यम चुनें (Registration Mode):</span>
             <p id="modeHelperText" class="text-xs text-slate-600 mt-0.5">
-              युवा स्वयं अपने मोबाइल या कंप्यूटर से सीधे आवेदन कर सकते हैं।
+              आवेदक स्वयं अपने मोबाइल या कंप्यूटर से सीधे आवेदन कर सकते हैं।
             </p>
           </div>
 
@@ -675,7 +556,7 @@ label {
               type="text"
               id="operatorName"
               placeholder="ऑपरेटर / काउंसलर का पूरा नाम लिखें"
-              class="w-full rounded-lg border border-amber-400 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              class="w-full rounded-lg border border-amber-400 bg-white px-3 py-2 text-sm font-semibold text-slate-900"
             />
           </div>
           <div>
@@ -685,7 +566,7 @@ label {
             <select
               id="deskCounterCode"
               onchange="updateNextRegPreview()"
-              class="w-full rounded-lg border border-amber-400 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              class="w-full rounded-lg border border-amber-400 bg-white px-3 py-2 text-sm font-semibold text-slate-900"
             >
               <option value="C1">C1 (काउंटर / डेस्क - 1)</option>
               <option value="C2">C2 (काउंटर / डेस्क - 2)</option>
@@ -700,7 +581,7 @@ label {
       <!-- Registration Form Body -->
       <form id="kaushalRegistrationForm" novalidate class="p-4 sm:p-8 space-y-5">
 
-        <!-- Top Metadata Row: Auto Registration No, Auto Date, Full-Width Camp Venue -->
+        <!-- Top Metadata Row -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
@@ -713,7 +594,7 @@ label {
                   id="regNoDisplay"
                   readonly
                   value="KP26-RJN01-SELF-0001"
-                  class="w-full rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-sm font-extrabold text-royalNavy tracking-wide focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-sm font-extrabold text-royalNavy tracking-wide"
                 />
                 <span class="no-print absolute right-2.5 px-2 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800 border border-teal-300">
                   AUTO QUEUE
@@ -732,7 +613,7 @@ label {
                 type="date"
                 id="regDate"
                 required
-                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:border-govTeal focus:ring-2 focus:ring-govTeal/20 focus:outline-none"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900"
               />
             </div>
           </div>
@@ -746,7 +627,7 @@ label {
               id="campVenue"
               required
               onchange="updateNextRegPreview()"
-              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-govTeal focus:ring-2 focus:ring-govTeal/20 focus:outline-none"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
             >
               <option value="RJN01|जिला कौशल विकास प्राधिकरण, कलेक्टर परिसर, राजनांदगांव">16.12.2026 — राजनांदगांव: जिला कौशल विकास प्राधिकरण, कलेक्टर परिसर, राजनांदगांव (RJN01)</option>
               <option value="DGG01|Govt. ITI डोंगरगांव, विकासखंड डोंगरगांव">17.12.2026 — डोंगरगांव: Govt. ITI डोंगरगांव (DGG01)</option>
@@ -782,7 +663,7 @@ label {
                     id="applicantName"
                     required
                     placeholder="आधार कार्ड के अनुसार पूरा नाम"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium focus:border-govTeal focus:ring-2 focus:ring-govTeal/20 focus:outline-none"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
                   />
                 </div>
 
@@ -795,7 +676,7 @@ label {
                     id="fatherHusbandName"
                     required
                     placeholder="पिता या पति का पूरा नाम"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium focus:border-govTeal focus:ring-2 focus:ring-govTeal/20 focus:outline-none"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
                   />
                 </div>
               </div>
@@ -808,15 +689,15 @@ label {
                   </label>
                   <div class="flex flex-wrap gap-3 pt-1">
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="gender" value="पुरुष" class="w-4 h-4 text-govTeal focus:ring-govTeal" />
+                      <input type="radio" name="gender" value="पुरुष" />
                       <span>पुरुष</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="gender" value="महिला" class="w-4 h-4 text-govTeal focus:ring-govTeal" />
+                      <input type="radio" name="gender" value="महिला" />
                       <span>महिला</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="gender" value="अन्य" class="w-4 h-4 text-govTeal focus:ring-govTeal" />
+                      <input type="radio" name="gender" value="अन्य" />
                       <span>अन्य</span>
                     </label>
                   </div>
@@ -831,7 +712,7 @@ label {
                     id="dob"
                     required
                     onchange="calculateApplicantAge()"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium focus:border-govTeal focus:ring-2 focus:ring-govTeal/20 focus:outline-none"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
                   />
                 </div>
               </div>
@@ -843,19 +724,19 @@ label {
                 </label>
                 <div class="flex flex-wrap gap-4 pt-0.5">
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="category" value="ST" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="category" value="ST" />
                     <span>ST (अनुसूचित जनजाति)</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="category" value="SC" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="category" value="SC" />
                     <span>SC (अनुसूचित जाति)</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="category" value="OBC" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="category" value="OBC" />
                     <span>OBC (अन्य पिछड़ा वर्ग)</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="category" value="सामान्य" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="category" value="सामान्य" />
                     <span>सामान्य (General)</span>
                   </label>
                 </div>
@@ -868,31 +749,31 @@ label {
                 </label>
                 <div class="flex flex-wrap gap-3.5 pt-0.5">
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="हिन्दू" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="religion" value="हिन्दू" />
                     <span>हिन्दू</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="मुस्लिम" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="religion" value="मुस्लिम" />
                     <span>मुस्लिम</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="ईसाई" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="religion" value="ईसाई" />
                     <span>ईसाई</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="सिख" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="religion" value="सिख" />
                     <span>सिख</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="बौद्ध" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="religion" value="बौद्ध" />
                     <span>बौद्ध</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="जैन" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="religion" value="जैन" />
                     <span>जैन</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="religion" value="अन्य" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="religion" value="अन्य" />
                     <span>अन्य</span>
                   </label>
                 </div>
@@ -906,11 +787,11 @@ label {
                   </label>
                   <div class="flex gap-4 pt-0.5">
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="divyang" value="हाँ" class="w-4 h-4 text-govTeal" />
+                      <input type="radio" name="divyang" value="हाँ" />
                       <span>हाँ</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="divyang" value="नहीं" class="w-4 h-4 text-govTeal" />
+                      <input type="radio" name="divyang" value="नहीं" />
                       <span>नहीं</span>
                     </label>
                   </div>
@@ -922,11 +803,11 @@ label {
                   </label>
                   <div class="flex gap-4 pt-0.5">
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="bpl" value="हाँ" class="w-4 h-4 text-govTeal" />
+                      <input type="radio" name="bpl" value="हाँ" />
                       <span>हाँ</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="bpl" value="नहीं" class="w-4 h-4 text-govTeal" />
+                      <input type="radio" name="bpl" value="नहीं" />
                       <span>नहीं</span>
                     </label>
                   </div>
@@ -941,15 +822,15 @@ label {
                   </label>
                   <div class="flex flex-wrap gap-3.5 pt-1">
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="maritalStatus" value="विवाहित" class="w-4 h-4 text-govTeal" />
+                      <input type="radio" name="maritalStatus" value="विवाहित" />
                       <span>विवाहित</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="maritalStatus" value="अविवाहित" class="w-4 h-4 text-govTeal" />
+                      <input type="radio" name="maritalStatus" value="अविवाहित" />
                       <span>अविवाहित</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
-                      <input type="radio" name="maritalStatus" value="अन्य" class="w-4 h-4 text-govTeal" />
+                      <input type="radio" name="maritalStatus" value="अन्य" />
                       <span>अन्य</span>
                     </label>
                   </div>
@@ -968,13 +849,12 @@ label {
                       required
                       placeholder="12 अंकों का आधार नंबर"
                       oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-widest focus:border-govTeal focus:ring-2 focus:ring-govTeal/20 focus:outline-none"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-widest"
                     />
                     <button
                       type="button"
                       onclick="checkAadhaarDuplicate()"
-                      class="no-print shrink-0 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition"
-                      title="जाँचें कि यह आधार पहले से पंजीकृत तो नहीं है"
+                      class="no-print shrink-0 px-2.5 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold"
                     >
                       डुप्लीकेट जाँचें
                     </button>
@@ -989,11 +869,11 @@ label {
               <div
                 id="photoDropZone"
                 onclick="document.getElementById('applicantPhotoInput').click()"
-                class="w-36 h-44 border-2 border-dashed border-slate-400 hover:border-govTeal rounded-xl bg-slate-50 flex flex-col items-center justify-center text-center p-2 cursor-pointer transition overflow-hidden relative group"
+                class="w-36 h-44 border-2 border-dashed border-slate-400 rounded-xl bg-slate-50 flex flex-col items-center justify-center text-center p-2 cursor-pointer overflow-hidden relative"
               >
-                <img id="photoPreviewImg" src="" alt="आवेदक का फोटो" class="hidden w-full h-full object-cover" />
+                <img id="photoPreviewImg" src="" alt="आवेदक का फोटो" class="hidden w-full h-full" style="object-fit: cover;" />
                 <div id="photoPlaceholderContent" class="flex flex-col items-center">
-                  <svg class="w-8 h-8 text-slate-400 group-hover:text-govTeal mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-8 h-8 text-slate-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
@@ -1012,7 +892,7 @@ label {
               <button
                 type="button"
                 onclick="document.getElementById('applicantPhotoInput').click()"
-                class="no-print mt-1.5 text-xs font-semibold text-govTeal hover:underline"
+                class="no-print mt-1.5 text-xs font-semibold text-govTeal"
               >
                 📷 फोटो चुनें / कैमरा खोलें
               </button>
@@ -1038,7 +918,7 @@ label {
                 id="permanentAddress"
                 required
                 placeholder="पूरा स्थायी पता लिखें"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium focus:border-govTeal focus:ring-2 focus:ring-govTeal/20 focus:outline-none"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
               />
             </div>
 
@@ -1047,11 +927,7 @@ label {
                 <label for="district" class="block text-xs font-bold text-slate-800 mb-1">
                   जिला <span class="text-red-600">*</span>
                 </label>
-                <select
-                  id="district"
-                  required
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-govTeal focus:outline-none"
-                >
+                <select id="district" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
                   <option value="RAJNANDGAON" selected>RAJNANDGAON (राजनांदगांव)</option>
                   <option value="KHAIRAGARH-CHHUIKHADAN-GANDAI">KHAIRAGARH-CHHUIKHADAN-GANDAI</option>
                   <option value="MOHLA-MANPUR-AMBAGARH CHOWKI">MOHLA-MANPUR-AMBAGARH CHOWKI</option>
@@ -1072,7 +948,7 @@ label {
                   list="rjnBlocksList"
                   required
                   placeholder="विकासखंड चुनें या लिखें"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
                 />
                 <datalist id="rjnBlocksList">
                   <option value="राजनांदगांव (Rajnandgaon)"></option>
@@ -1088,11 +964,11 @@ label {
                 </label>
                 <div class="flex gap-4 pt-1.5">
                   <label class="inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
-                    <input type="radio" name="residentType" value="शहरी" onchange="toggleResidentFields()" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="residentType" value="शहरी" onchange="toggleResidentFields()" />
                     <span>शहरी</span>
                   </label>
                   <label class="inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
-                    <input type="radio" name="residentType" value="ग्रामीण" onchange="toggleResidentFields()" class="w-4 h-4 text-govTeal" />
+                    <input type="radio" name="residentType" value="ग्रामीण" onchange="toggleResidentFields()" />
                     <span>ग्रामीण</span>
                   </label>
                 </div>
@@ -1100,7 +976,7 @@ label {
             </div>
 
             <!-- Urban Fields -->
-            <div id="urbanFieldsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 transition">
+            <div id="urbanFieldsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div>
                 <label for="urbanBodyName" class="block text-xs font-bold text-slate-800 mb-1">
                   (शहरी हेतु) नगर पालिका/नगर निगम/नगर पंचायत <span class="text-red-600">*</span>
@@ -1109,7 +985,7 @@ label {
                   type="text"
                   id="urbanBodyName"
                   placeholder="नगर निगम / नगर पालिका / नगर पंचायत का नाम"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
                 />
               </div>
               <div>
@@ -1120,13 +996,13 @@ label {
                   type="text"
                   id="wardName"
                   placeholder="वार्ड का नाम या क्रमांक लिखें"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
                 />
               </div>
             </div>
 
             <!-- Rural Fields -->
-            <div id="ruralFieldsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 transition">
+            <div id="ruralFieldsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div>
                 <label for="panchayatName" class="block text-xs font-bold text-slate-800 mb-1">
                   (ग्रामीण हेतु) पंचायत का नाम <span class="text-red-600">*</span>
@@ -1135,7 +1011,7 @@ label {
                   type="text"
                   id="panchayatName"
                   placeholder="ग्राम पंचायत का नाम लिखें"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
                 />
               </div>
               <div>
@@ -1146,7 +1022,7 @@ label {
                   type="text"
                   id="villageName"
                   placeholder="ग्राम का नाम लिखें"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
                 />
               </div>
             </div>
@@ -1165,7 +1041,7 @@ label {
                   required
                   placeholder="जैसे: 491441"
                   oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-wider focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-wider"
                 />
               </div>
 
@@ -1181,7 +1057,7 @@ label {
                   required
                   placeholder="10 अंकों का चालू मोबाइल नंबर"
                   oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-wider focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono font-bold tracking-wider"
                 />
                 <p class="no-print text-[11px] text-red-600 mt-0.5">नोट: कृपया मोबाइल नंबर आपका या माता-पिता या निकटस्थ संबंधी का दें।</p>
               </div>
@@ -1202,11 +1078,7 @@ label {
               <label for="examName" class="block text-xs font-bold text-slate-800 mb-1">
                 परीक्षा का नाम <span class="text-red-600">*</span>
               </label>
-              <select
-                id="examName"
-                required
-                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-govTeal focus:outline-none"
-              >
+              <select id="examName" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
                 <option value="">-- चुनिए --</option>
                 <option value="5वीं उत्तीर्ण">5वीं उत्तीर्ण</option>
                 <option value="8वीं उत्तीर्ण">8वीं उत्तीर्ण</option>
@@ -1232,7 +1104,7 @@ label {
                 required
                 placeholder="जैसे: 2024"
                 oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-govTeal focus:outline-none"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold"
               />
             </div>
 
@@ -1246,7 +1118,7 @@ label {
                 list="boardSuggestions"
                 required
                 placeholder="जैसे: CGBSE रायपुर / हेमचंद यादव वि.वि. दुर्ग"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
               />
               <datalist id="boardSuggestions">
                 <option value="छत्तीसगढ़ माध्यमिक शिक्षा मण्डल, रायपुर (CGBSE)"></option>
@@ -1267,7 +1139,7 @@ label {
                 id="percentage"
                 required
                 placeholder="जैसे: 68.50"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-govTeal focus:outline-none"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold"
               />
             </div>
           </div>
@@ -1293,7 +1165,7 @@ label {
                   id="sectorSelect"
                   required
                   onchange="filterCoursesBySector()"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
                 >
                   <option value="">-- सभी सेक्टर (चुनिए) --</option>
                 </select>
@@ -1308,7 +1180,7 @@ label {
                   id="courseQuickSearch"
                   oninput="filterCoursesBySector()"
                   placeholder="जैसे: Solar, Tailor, Electrician, IT, Health..."
-                  class="w-full rounded-lg border border-slate-300 bg-amber-50/40 px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-amber-50/40 px-3 py-2 text-sm font-medium"
                 />
               </div>
             </div>
@@ -1319,7 +1191,6 @@ label {
                 12. पाठ्यक्रम / ट्रेड का नाम (3 विकल्प चुनें / लिखें) <span class="text-red-600">*</span>:
               </div>
 
-              <!-- Option 1 (Mandatory) -->
               <div>
                 <label for="courseOption1" class="block text-xs font-bold text-royalNavy mb-1">
                   विकल्प 1 (पहली प्राथमिकता - अनिवार्य) <span class="text-red-600">*</span>
@@ -1328,14 +1199,13 @@ label {
                   id="courseOption1"
                   required
                   onchange="updateCourseMetaPreview(1)"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
                 >
                   <option value="">-- पहले सेक्टर चुनें या सूची से पाठ्यक्रम चुनें --</option>
                 </select>
                 <div id="courseMeta1" class="mt-1 text-xs font-semibold text-govTeal hidden"></div>
               </div>
 
-              <!-- Option 2 (Optional) -->
               <div>
                 <label for="courseOption2" class="block text-xs font-bold text-slate-700 mb-1">
                   विकल्प 2 (दूसरी प्राथमिकता - वैकल्पिक)
@@ -1343,14 +1213,13 @@ label {
                 <select
                   id="courseOption2"
                   onchange="updateCourseMetaPreview(2)"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
                 >
                   <option value="">-- वैकल्पिक: दूसरा पाठ्यक्रम चुनें --</option>
                 </select>
                 <div id="courseMeta2" class="mt-1 text-xs font-semibold text-slate-600 hidden"></div>
               </div>
 
-              <!-- Option 3 (Optional) -->
               <div>
                 <label for="courseOption3" class="block text-xs font-bold text-slate-700 mb-1">
                   विकल्प 3 (तीसरी प्राथमिकता - वैकल्पिक)
@@ -1358,7 +1227,7 @@ label {
                 <select
                   id="courseOption3"
                   onchange="updateCourseMetaPreview(3)"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:border-govTeal focus:outline-none"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
                 >
                   <option value="">-- वैकल्पिक: तीसरा पाठ्यक्रम चुनें --</option>
                 </select>
@@ -1373,11 +1242,11 @@ label {
               </label>
               <div class="flex gap-5 pt-0.5">
                 <label class="inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
-                  <input type="radio" name="outsideDistrict" value="हाँ" class="w-4 h-4 text-govTeal" />
+                  <input type="radio" name="outsideDistrict" value="हाँ" />
                   <span>हाँ (Yes)</span>
                 </label>
                 <label class="inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
-                  <input type="radio" name="outsideDistrict" value="नहीं" class="w-4 h-4 text-govTeal" />
+                  <input type="radio" name="outsideDistrict" value="नहीं" />
                   <span>नहीं (No)</span>
                 </label>
               </div>
@@ -1389,7 +1258,7 @@ label {
         <!-- SECTION 5: DISTINCT MODE-SPECIFIC DECLARATION & CONSENT   -->
         <!-- ========================================================= -->
         <section id="section5Container">
-          <!-- MODE A: APPLICANT SELF-DECLARATION (Default) -->
+          <!-- MODE A: APPLICANT SELF-DECLARATION -->
           <div id="sec5SelfBlock" class="border-2 border-royalNavy/20 rounded-xl overflow-hidden bg-blue-50/40">
             <div class="section-header-bar bg-royalNavy text-white px-3.5 py-2 font-bold text-sm sm:text-base flex flex-wrap items-center justify-between gap-2">
               <span>भाग 5: आवेदक की स्व-घोषणा एवं सहमति (Applicant Self-Declaration & Consent) <span class="text-amber-300">*</span></span>
@@ -1403,15 +1272,13 @@ label {
                 “मैं घोषणा करता/करती हूँ कि मेरे द्वारा ऊपर दी गई सभी जानकारी एवं अपलोड किए गए दस्तावेज पूर्णतः सत्य एवं सही हैं। मैं <strong>कौशल पखवाड़ा - 2026</strong> के अंतर्गत निःशुल्क कौशल प्रशिक्षण प्राप्त करने हेतु अपनी स्वेच्छा से सहमति प्रदान करता/करती हूँ। किसी भी जानकारी के असत्य पाए जाने पर मेरा आवेदन/पंजीयन निरस्त किया जा सकेगा।”
               </p>
 
-              <!-- Mandatory Consent Checkbox for Self Mode -->
-              <label id="selfConsentLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-blue-300 cursor-pointer hover:bg-blue-50/60 transition">
-                <input type="checkbox" id="selfConsentCheckbox" class="mt-0.5 w-4 h-4 text-royalNavy rounded focus:ring-royalNavy" />
+              <label id="selfConsentLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-blue-300 cursor-pointer">
+                <input type="checkbox" id="selfConsentCheckbox" class="mt-0.5" />
                 <span class="text-xs sm:text-sm font-bold text-slate-900">
                   मैं उपरोक्त स्व-घोषणा से सहमत हूँ एवं दर्ज की गई सभी जानकारी की सत्यता की पुष्टि करता/करती हूँ। <span class="text-red-600">*</span>
                 </span>
               </label>
 
-              <!-- Optional Signature / Thumb Impression Box (Self Mode Only) -->
               <div class="no-print pt-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-semibold text-slate-600">
@@ -1421,7 +1288,7 @@ label {
                     type="button"
                     onclick="toggleOptionalSignatureBox()"
                     id="toggleSigBtn"
-                    class="text-xs font-bold text-govTeal hover:underline"
+                    class="text-xs font-bold text-govTeal"
                   >
                     + हस्ताक्षर / अंगूठे का निशान जोड़ें (वैकल्पिक)
                   </button>
@@ -1431,25 +1298,25 @@ label {
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-700">यहाँ हस्ताक्षर करें या अंगूठे के निशान की फोटो अपलोड करें:</span>
                     <div class="flex items-center gap-2">
-                      <label class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 cursor-pointer border border-slate-300">
+                      <label class="px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer border border-slate-300">
                         📤 फोटो अपलोड करें
                         <input type="file" accept="image/*" onchange="uploadSignatureImage(event)" class="hidden" />
                       </label>
-                      <button type="button" onclick="clearSignaturePad()" class="px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-700 border border-red-200">
+                      <button type="button" onclick="clearSignaturePad()" class="px-2.5 py-1 rounded bg-red-50 text-xs font-semibold text-red-700 border border-red-200">
                         साफ़ करें
                       </button>
                     </div>
                   </div>
                   <div class="relative w-full h-24 bg-slate-50 border border-dashed border-slate-400 rounded-lg overflow-hidden">
                     <canvas id="signatureCanvas" class="w-full h-full"></canvas>
-                    <img id="uploadedSigPreview" src="" alt="हस्ताक्षर" class="hidden h-full mx-auto object-contain" />
+                    <img id="uploadedSigPreview" src="" alt="हस्ताक्षर" class="hidden h-full mx-auto" style="object-fit: contain;" />
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- MODE B: OPERATOR VERIFICATION & APPLICANT CONSENT (Operator Assisted Mode) -->
+          <!-- MODE B: OPERATOR VERIFICATION & APPLICANT CONSENT -->
           <div id="sec5OperatorBlock" class="hidden border-2 border-govTeal/40 rounded-xl overflow-hidden bg-teal-50/40">
             <div class="section-header-bar bg-govTeal text-white px-3.5 py-2 font-bold text-sm sm:text-base flex flex-wrap items-center justify-between gap-2">
               <span>भाग 5: ऑपरेटर सत्यापन एवं आवेदक सहमति (Operator Verification & Applicant Consent) <span class="text-amber-300">*</span></span>
@@ -1463,17 +1330,16 @@ label {
                 “मैं (शिविर ऑपरेटर / प्रतिनिधि) प्रमाणित करता/करती हूँ कि उपरोक्त समस्त प्रविष्टियाँ आवेदक की उपस्थिति में, उनके मूल दस्तावेजों (आधार कार्ड, शैक्षणिक अंकसूची आदि) से मिलान कर तथा उनकी स्पष्ट मौखिक/लिखित सहमति के उपरांत सही-सही दर्ज की गई हैं। आवेदक को संबंधित प्रशिक्षण योजना एवं पाठ्यक्रम की जानकारी दे दी गई है।”
               </p>
 
-              <!-- Two Mandatory Verification Checkboxes for Operator Mode -->
               <div class="space-y-2">
-                <label id="opDocCheckLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-teal-300 cursor-pointer hover:bg-teal-50/60 transition">
-                  <input type="checkbox" id="opDocVerifiedCheckbox" class="mt-0.5 w-4 h-4 text-govTeal rounded focus:ring-govTeal" />
+                <label id="opDocCheckLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-teal-300 cursor-pointer">
+                  <input type="checkbox" id="opDocVerifiedCheckbox" class="mt-0.5" />
                   <span class="text-xs sm:text-sm font-bold text-slate-900">
                     1. आवेदक के मूल दस्तावेजों (आधार कार्ड एवं शैक्षणिक प्रमाण-पत्र) का प्रत्यक्ष मिलान कर लिया गया है। <span class="text-red-600">*</span>
                   </span>
                 </label>
 
-                <label id="opConsentCheckLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-teal-300 cursor-pointer hover:bg-teal-50/60 transition">
-                  <input type="checkbox" id="opApplicantConsentCheckbox" class="mt-0.5 w-4 h-4 text-govTeal rounded focus:ring-govTeal" />
+                <label id="opConsentCheckLabel" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-teal-300 cursor-pointer">
+                  <input type="checkbox" id="opApplicantConsentCheckbox" class="mt-0.5" />
                   <span class="text-xs sm:text-sm font-bold text-slate-900">
                     2. आवेदक को चयनित पाठ्यक्रम की जानकारी दे दी गई है तथा आवेदक ने CSSDA पोर्टल पर पंजीयन हेतु अपनी सहमति दी है। <span class="text-red-600">*</span>
                   </span>
@@ -1488,19 +1354,19 @@ label {
           </div>
         </section>
 
-        <!-- Submit & Reset Action Bar (No Verifier/Office Footer Lines) -->
+        <!-- Submit & Reset Action Bar -->
         <div class="no-print pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <button
             type="button"
             onclick="resetRegistrationForm()"
-            class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm transition"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm"
           >
             ↺ फॉर्म रीसेट करें
           </button>
 
           <button
             type="submit"
-            class="w-full sm:w-auto px-8 py-3 rounded-xl bg-govTeal hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2"
+            class="w-full sm:w-auto px-8 py-3 rounded-xl bg-govTeal text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2"
           >
             <span>✅ पंजीयन सुरक्षित करें (Submit Registration)</span>
           </button>
@@ -1512,7 +1378,6 @@ label {
     <!-- TAB 2: VENUE-WISE SAVED RECORDS & EXCEL REPORT            -->
     <!-- ========================================================= -->
     <div id="savedRecordsView" class="hidden space-y-5">
-      <!-- Venue-Wise Summary Cards -->
       <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
@@ -1524,7 +1389,7 @@ label {
             <button
               type="button"
               onclick="exportRecordsToCSV()"
-              class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5"
+              class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow flex items-center gap-1.5"
             >
               <span>📥 Excel (CSV) डाउनलोड करें</span>
             </button>
@@ -1534,7 +1399,6 @@ label {
         <div id="venueSummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
       </div>
 
-      <!-- Search & Filter Bar + Records Table -->
       <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row gap-3 justify-between mb-4">
           <input
@@ -1542,12 +1406,12 @@ label {
             id="recordsSearchInput"
             oninput="renderSavedRecordsTable()"
             placeholder="नाम, आधार, मोबाइल या पंजीयन क्रमांक से खोजें..."
-            class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-govTeal focus:outline-none"
+            class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
           />
           <select
             id="recordsVenueFilter"
             onchange="renderSavedRecordsTable()"
-            class="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-govTeal focus:outline-none"
+            class="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
           >
             <option value="ALL">सभी शिविर स्थल (All Venues)</option>
             <option value="RJN01">RJN01 - कलेक्टर परिसर, राजनांदगांव</option>
@@ -1583,7 +1447,7 @@ label {
 
   <script>
     // =========================================================================
-    // 1. COMPLETE 144 NSQF COURSES DATASET (Sector, QP Code, NSQF Level, Hours)
+    // 1. COMPLETE 144 NSQF COURSES DATASET
     // =========================================================================
     const COURSES_144 = [
       { id: 1, sector: "Aerospace and Aviation", code: "AAS/Q6301", level: "4", name: "Drone Operator - Multi Rotor", hours: 270 },
@@ -1733,16 +1597,13 @@ label {
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE & STORAGE KEYS
+    // 2. APPLICATION STATE & GOOGLE SHEET WEBHOOK URL
     // =========================================================================
     const STORAGE_RECORDS_KEY = 'cssda_kp2026_registrations_v3';
     const STORAGE_QUEUE_KEY = 'cssda_kp2026_venue_sequences_v3';
-    const STORAGE_LOGOS_KEY = 'cssda_kp2026_custom_logos_v3';
-
-    // 👇 यह नई लाइन जोड़ें
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzN_KHz28tbkDifrfmM60JcM6KSQ7dHheSLUYdfv0v3OAcSgp7sk0ulpWxm2WO0L6by/exec';
 
-    let currentRegMode = 'self'; // 'self' | 'operator'
+    let currentRegMode = 'self';
     let applicantPhotoDataUrl = '';
     let uploadedSignatureDataUrl = '';
     let isQueueLocked = false;
@@ -1751,26 +1612,13 @@ label {
     // 3. INITIALIZATION ON PAGE LOAD
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      // Set today's date automatically
       setTodayDate();
-
-      // Populate Sectors & Courses
       populateSectorsAndCourses();
-
-      // Load saved custom logos & size
-      loadSavedLogos();
-
-      // Set default registration mode ('self')
+      lockOfficialEmblems();
       setRegistrationMode('self');
-
-      // Update saved records badge & next sequence preview
       updateSavedBadgeCount();
       updateNextRegPreview();
-
-      // Initialize signature pad
       initSignaturePad();
-
-      // Attach Form Submit handler
       document.getElementById('kaushalRegistrationForm').addEventListener('submit', handleFormSubmit);
     });
 
@@ -1782,6 +1630,13 @@ label {
       document.getElementById('regDate').value = `${yyyy}-${mm}-${dd}`;
     }
 
+    function lockOfficialEmblems() {
+      const leftWrapper = document.getElementById('leftLogoWrapper');
+      const rightWrapper = document.getElementById('rightLogoWrapper');
+      if (leftWrapper) { leftWrapper.style.width = '84px'; leftWrapper.style.height = '84px'; }
+      if (rightWrapper) { rightWrapper.style.width = '84px'; rightWrapper.style.height = '84px'; }
+    }
+
     // =========================================================================
     // 4. REGISTRATION MODE SWITCHER (DYNAMIC SECTION 5)
     // =========================================================================
@@ -1791,35 +1646,29 @@ label {
       const btnOp = document.getElementById('btnModeOperator');
       const opPanel = document.getElementById('operatorDetailsPanel');
       const modeHelper = document.getElementById('modeHelperText');
-
       const sec5Self = document.getElementById('sec5SelfBlock');
       const sec5Op = document.getElementById('sec5OperatorBlock');
 
       if (mode === 'self') {
-        btnSelf.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-royalNavy bg-royalNavy text-white shadow-sm transition flex items-center justify-center gap-1.5';
-        btnOp.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:border-govTeal transition flex items-center justify-center gap-1.5';
+        btnSelf.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-royalNavy bg-royalNavy text-white shadow-sm flex items-center justify-center gap-1.5';
+        btnOp.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 flex items-center justify-center gap-1.5';
         opPanel.classList.add('hidden');
         modeHelper.textContent = 'आवेदक स्वयं अपने मोबाइल या कंप्यूटर से सीधे आवेदन कर सकते हैं।';
-
-        // Switch Section 5 to Applicant Self-Declaration
         sec5Self.classList.remove('hidden');
         sec5Op.classList.add('hidden');
       } else {
-        btnOp.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-govTeal bg-govTeal text-white shadow-sm transition flex items-center justify-center gap-1.5';
-        btnSelf.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:border-royalNavy transition flex items-center justify-center gap-1.5';
+        btnOp.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-govTeal bg-govTeal text-white shadow-sm flex items-center justify-center gap-1.5';
+        btnSelf.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 flex items-center justify-center gap-1.5';
         opPanel.classList.remove('hidden');
         modeHelper.textContent = 'शिविर ऑपरेटर आवेदक के मूल दस्तावेज देखकर एवं सहमति लेकर पंजीयन दर्ज कर रहे हैं।';
-
-        // Switch Section 5 to Operator Verification & Consent
         sec5Self.classList.add('hidden');
         sec5Op.classList.remove('hidden');
       }
-
       updateNextRegPreview();
     }
 
     // =========================================================================
-    // 5. VENUE-SPECIFIC ATOMIC QUEUE REGISTRATION NUMBER GENERATOR
+    // 5. VENUE-SPECIFIC QUEUE REGISTRATION NUMBER GENERATOR
     // =========================================================================
     function getVenueCode() {
       const val = document.getElementById('campVenue').value || 'RJN01|';
@@ -1867,147 +1716,7 @@ label {
     }
 
     // =========================================================================
-    // 6. LOGO MANAGER (DIRECT CLICK + PANEL UPLOAD + SIZE + RESET)
-    // =========================================================================
-    function toggleLogoManager() {
-      const drawer = document.getElementById('logoManagerDrawer');
-      drawer.classList.toggle('hidden');
-      refreshLogoManagerPreviews();
-    }
-
-    function handleLogoFileUpload(event, side) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          // Compress/resize cleanly onto canvas so localStorage stays lightweight
-          const canvas = document.createElement('canvas');
-          const maxDim = 260;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/png');
-
-          const saved = getSavedLogoConfig();
-          if (side === 'left') saved.left = dataUrl;
-          if (side === 'right') saved.right = dataUrl;
-          localStorage.setItem(STORAGE_LOGOS_KEY, JSON.stringify(saved));
-
-          applyLogosToUI(saved);
-          showToast('लोगो अपडेट हो गया', `${side === 'left' ? 'बायाँ (शासन)' : 'दायाँ (CSSDA)'} लोगो सफलतापूर्वक बदल दिया गया है।`, 'success');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function updateLogoSize(pxVal) {
-      const size = parseInt(pxVal, 10) || 84;
-      document.getElementById('logoSizeLabel').textContent = `${size}px`;
-      document.getElementById('leftLogoWrapper').style.width = `${size}px`;
-      document.getElementById('leftLogoWrapper').style.height = `${size}px`;
-      document.getElementById('rightLogoWrapper').style.width = `${size}px`;
-      document.getElementById('rightLogoWrapper').style.height = `${size}px`;
-
-      const saved = getSavedLogoConfig();
-      saved.size = size;
-      localStorage.setItem(STORAGE_LOGOS_KEY, JSON.stringify(saved));
-    }
-
-    function getSavedLogoConfig() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_LOGOS_KEY) || '{}');
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function loadSavedLogos() {
-      const saved = getSavedLogoConfig();
-      applyLogosToUI(saved);
-    }
-
-    function applyLogosToUI(cfg) {
-      const size = cfg.size || 84;
-      document.getElementById('logoSizeSlider').value = size;
-      document.getElementById('logoSizeLabel').textContent = `${size}px`;
-      document.getElementById('leftLogoWrapper').style.width = `${size}px`;
-      document.getElementById('leftLogoWrapper').style.height = `${size}px`;
-      document.getElementById('rightLogoWrapper').style.width = `${size}px`;
-      document.getElementById('rightLogoWrapper').style.height = `${size}px`;
-
-      // Left Logo
-      const leftSvg = document.getElementById('defaultLeftLogoSvg');
-      const leftImg = document.getElementById('customLeftLogoImg');
-      if (cfg.left) {
-        leftImg.src = cfg.left;
-        leftImg.classList.remove('hidden');
-        leftSvg.classList.add('hidden');
-      } else {
-        leftImg.src = '';
-        leftImg.classList.add('hidden');
-        leftSvg.classList.remove('hidden');
-      }
-
-      // Right Logo
-      const rightSvg = document.getElementById('defaultRightLogoSvg');
-      const rightImg = document.getElementById('customRightLogoImg');
-      if (cfg.right) {
-        rightImg.src = cfg.right;
-        rightImg.classList.remove('hidden');
-        rightSvg.classList.add('hidden');
-      } else {
-        rightImg.src = '';
-        rightImg.classList.add('hidden');
-        rightSvg.classList.remove('hidden');
-      }
-
-      refreshLogoManagerPreviews();
-    }
-
-    function refreshLogoManagerPreviews() {
-      const cfg = getSavedLogoConfig();
-      const leftThumb = document.getElementById('previewLeftLogoThumb');
-      const rightThumb = document.getElementById('previewRightLogoThumb');
-      if (!leftThumb || !rightThumb) return;
-
-      if (cfg.left) {
-        leftThumb.innerHTML = `<img src="${cfg.left}" class="w-full h-full object-contain" alt="Left Logo" />`;
-      } else {
-        leftThumb.innerHTML = `<span class="text-[10px] font-bold text-green-800 text-center">डिफ़ॉल्ट छ.ग. शासन SVG</span>`;
-      }
-
-      if (cfg.right) {
-        rightThumb.innerHTML = `<img src="${cfg.right}" class="w-full h-full object-contain" alt="Right Logo" />`;
-      } else {
-        rightThumb.innerHTML = `<span class="text-[10px] font-bold text-blue-900 text-center">डिफ़ॉल्ट CSSDA SVG</span>`;
-      }
-    }
-
-    function resetAllLogos() {
-      localStorage.removeItem(STORAGE_LOGOS_KEY);
-      applyLogosToUI({});
-      showToast('लोगो रीसेट किए गए', 'दोनों आधिकारिक डिफ़ॉल्ट लोगो और मानक आकार वापस लगा दिए गए हैं।', 'info');
-    }
-
-    // =========================================================================
-    // 7. SECTORS & ALL 144 COURSES FILTERING
+    // 6. SECTORS & ALL 144 COURSES FILTERING
     // =========================================================================
     function populateSectorsAndCourses() {
       const sectorSelect = document.getElementById('sectorSelect');
@@ -2050,7 +1759,6 @@ label {
           sel.appendChild(opt);
         });
 
-        // Preserve selection if still valid
         if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
           sel.value = prevVal;
         }
@@ -2072,7 +1780,7 @@ label {
     }
 
     // =========================================================================
-    // 8. HELPER FUNCTIONS: AGE, RESIDENT TYPE, PHOTO, DUPLICATE CHECK
+    // 7. HELPER FUNCTIONS: AGE, RESIDENT TYPE, PHOTO, DUPLICATE CHECK
     // =========================================================================
     function calculateApplicantAge() {
       const dobVal = document.getElementById('dob').value;
@@ -2105,14 +1813,14 @@ label {
 
       if (selected === 'शहरी') {
         urbanRow.classList.remove('opacity-50');
-        urbanRow.classList.add('ring-2', 'ring-govTeal/40', 'bg-teal-50/30');
+        urbanRow.classList.add('bg-teal-50/30');
         ruralRow.classList.add('opacity-50');
-        ruralRow.classList.remove('ring-2', 'ring-govTeal/40', 'bg-teal-50/30');
+        ruralRow.classList.remove('bg-teal-50/30');
       } else if (selected === 'ग्रामीण') {
         ruralRow.classList.remove('opacity-50');
-        ruralRow.classList.add('ring-2', 'ring-govTeal/40', 'bg-teal-50/30');
+        ruralRow.classList.add('bg-teal-50/30');
         urbanRow.classList.add('opacity-50');
-        urbanRow.classList.remove('ring-2', 'ring-govTeal/40', 'bg-teal-50/30');
+        urbanRow.classList.remove('bg-teal-50/30');
       }
     }
 
@@ -2153,7 +1861,7 @@ label {
       if (existing) {
         statusEl.textContent = `❌ यह आधार पहले से पंजीकृत है (${existing.applicantName} - ${existing.regNo})`;
         statusEl.className = 'no-print text-[11px] mt-1 font-bold text-red-600 block';
-        showToast('डुप्लीकेट आधार पाया गया', `यह आधार क्रमांक (${aadhaar}) पहले ही ${existing.venueName} में पंजीकृत हो चुका है।`, 'error');
+        showToast('डुप्लीकेट आधार पाया गया', `यह आधार क्रमांक पहले ही ${existing.venueName} में पंजीकृत हो चुका है।`, 'error');
       } else {
         statusEl.textContent = '✅ नया आवेदक: यह आधार क्रमांक पहले से पंजीकृत नहीं है।';
         statusEl.className = 'no-print text-[11px] mt-1 font-bold text-emerald-700 block';
@@ -2161,7 +1869,7 @@ label {
     }
 
     // =========================================================================
-    // 9. OPTIONAL SIGNATURE PAD (SELF MODE ONLY)
+    // 8. OPTIONAL SIGNATURE PAD (SELF MODE ONLY)
     // =========================================================================
     function toggleOptionalSignatureBox() {
       const wrapper = document.getElementById('optionalSignatureWrapper');
@@ -2185,10 +1893,7 @@ label {
         const rect = canvas.getBoundingClientRect();
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-          x: clientX - rect.left,
-          y: clientY - rect.top
-        };
+        return { x: clientX - rect.left, y: clientY - rect.top };
       }
 
       function startDraw(e) {
@@ -2210,14 +1915,11 @@ label {
         e.preventDefault();
       }
 
-      function stopDraw() {
-        drawing = false;
-      }
+      function stopDraw() { drawing = false; }
 
       canvas.addEventListener('mousedown', startDraw);
       canvas.addEventListener('mousemove', draw);
       window.addEventListener('mouseup', stopDraw);
-
       canvas.addEventListener('touchstart', startDraw, { passive: false });
       canvas.addEventListener('touchmove', draw, { passive: false });
       canvas.addEventListener('touchend', stopDraw);
@@ -2254,17 +1956,15 @@ label {
     }
 
     // =========================================================================
-    // 10. FORM VALIDATION & SUBMISSION (ATOMIC QUEUE LOCK)
+    // 9. FORM VALIDATION & SUBMISSION + GOOGLE SHEET SYNC
     // =========================================================================
     function handleFormSubmit(e) {
       e.preventDefault();
       if (isQueueLocked) return;
 
-      // Clear previous error styling
       document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
       const errors = [];
 
-      // Mode-specific operator check
       if (currentRegMode === 'operator') {
         const opName = document.getElementById('operatorName').value.trim();
         if (!opName) {
@@ -2273,14 +1973,12 @@ label {
         }
       }
 
-      // Header Date & Venue
       const regDate = document.getElementById('regDate').value;
       if (!regDate) {
         errors.push('दिनांक अनिवार्य है');
         document.getElementById('regDate').classList.add('field-error');
       }
 
-      // Section 1 Mandatory Checks
       const applicantName = document.getElementById('applicantName').value.trim();
       if (!applicantName) {
         errors.push('1. आवेदक का नाम अनिवार्य है');
@@ -2352,7 +2050,6 @@ label {
         document.getElementById('photoDropZone').classList.add('field-error');
       }
 
-      // Section 2 Mandatory Checks
       const permanentAddress = document.getElementById('permanentAddress').value.trim();
       if (!permanentAddress) {
         errors.push('स्थायी पता अनिवार्य है');
@@ -2407,7 +2104,6 @@ label {
         document.getElementById('mobileNo').classList.add('field-error');
       }
 
-      // Section 3 Mandatory Checks
       const examName = document.getElementById('examName').value;
       if (!examName) {
         errors.push('परीक्षा का नाम अनिवार्य है');
@@ -2432,7 +2128,6 @@ label {
         document.getElementById('percentage').classList.add('field-error');
       }
 
-      // Section 4 Mandatory Checks
       const sectorSelect = document.getElementById('sectorSelect').value;
       if (!sectorSelect) {
         errors.push('11. शाखा (सेक्टर) का नाम चुनना अनिवार्य है');
@@ -2451,7 +2146,6 @@ label {
         document.getElementById('outsideDistrictGroup').classList.add('field-error');
       }
 
-      // Section 5 Mode-Specific Mandatory Checks
       if (currentRegMode === 'self') {
         const selfAgreed = document.getElementById('selfConsentCheckbox').checked;
         if (!selfAgreed) {
@@ -2471,7 +2165,6 @@ label {
         }
       }
 
-      // Display Validation Summary if any errors
       const summaryBox = document.getElementById('validationSummary');
       const errorListEl = document.getElementById('validationErrorList');
       if (errors.length > 0) {
@@ -2483,8 +2176,6 @@ label {
       }
 
       summaryBox.classList.add('hidden');
-
-      // Acquire Queue Lock & Save Registration Record
       isQueueLocked = true;
       try {
         const finalRegNo = allocateAtomicRegNumber();
@@ -2540,7 +2231,7 @@ label {
         records.unshift(newRecord);
         localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
 
-        // 👇 यह नई लाइन जोड़ें (डेटा को ऑनलाइन Google Sheet में भेजने के लिए)
+        // Send record to Google Sheet Webhook
         syncRecordToGoogleSheet(newRecord);
 
         updateSavedBadgeCount();
@@ -2550,7 +2241,6 @@ label {
           'success'
         );
 
-        // Reset applicant-specific fields for next entry while keeping Venue & Mode intact
         resetApplicantFieldsOnly();
         updateNextRegPreview();
       } finally {
@@ -2592,7 +2282,7 @@ label {
     }
 
     // =========================================================================
-    // 11. TAB SWITCHING, SAVED RECORDS TABLE & CSV EXPORT
+    // 10. TAB SWITCHING, SAVED RECORDS TABLE & CSV EXPORT
     // =========================================================================
     function getAllSavedRecords() {
       try {
@@ -2616,13 +2306,13 @@ label {
       if (tab === 'form') {
         formWrapper.classList.remove('hidden');
         recordsView.classList.add('hidden');
-        btnForm.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-govTeal text-white shadow transition flex items-center gap-1.5';
-        btnRecords.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 transition flex items-center gap-1.5';
+        btnForm.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-govTeal text-white shadow flex items-center gap-1.5';
+        btnRecords.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-100 flex items-center gap-1.5';
       } else {
         formWrapper.classList.add('hidden');
         recordsView.classList.remove('hidden');
-        btnRecords.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-govTeal text-white shadow transition flex items-center gap-1.5';
-        btnForm.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 transition flex items-center gap-1.5';
+        btnRecords.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-govTeal text-white shadow flex items-center gap-1.5';
+        btnForm.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-100 flex items-center gap-1.5';
         renderVenueSummaryCards();
         renderSavedRecordsTable();
       }
@@ -2685,20 +2375,20 @@ label {
       }
 
       tbody.innerHTML = filtered.map(r => `
-        <tr class="hover:bg-slate-50">
+        <tr>
           <td class="p-3 font-mono font-bold text-royalNavy whitespace-nowrap">${r.regNo}</td>
           <td class="p-3 whitespace-nowrap">${r.regDate}</td>
           <td class="p-3 whitespace-nowrap">
             ${r.mode === 'operator'
-              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">ऑपरेटर (${r.operatorName || r.counterCode})</span>`
-              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-900">आवेदक स्वयं</span>`
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50/90 text-amber-950">ऑपरेटर (${r.operatorName || r.counterCode})</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50/40 text-royalNavy">आवेदक स्वयं</span>`
             }
           </td>
           <td class="p-3 font-bold text-slate-900">${r.applicantName}<div class="text-[11px] font-normal text-slate-500">पिता/पति: ${r.fatherHusbandName}</div></td>
           <td class="p-3 font-mono text-xs">${r.mobileNo}<div class="text-slate-500">UID: ${r.aadhaarNo}</div></td>
           <td class="p-3 text-xs font-semibold text-govTeal">${r.course1Name}<div class="text-[11px] text-slate-500">${r.course1Code}</div></td>
           <td class="p-3 text-center whitespace-nowrap">
-            <button type="button" onclick="loadRecordForPrint('${r.regNo}')" class="px-2.5 py-1 rounded bg-royalNavy hover:bg-slate-800 text-white text-xs font-semibold">
+            <button type="button" onclick="loadRecordForPrint('${r.regNo}')" class="px-2.5 py-1 rounded bg-royalNavy text-white text-xs font-semibold">
               🖨️ A4 प्रिंट
             </button>
           </td>
@@ -2792,7 +2482,7 @@ label {
     }
 
     // =========================================================================
-    // 12. NON-BLOCKING TOAST NOTIFICATION
+    // 11. NON-BLOCKING TOAST NOTIFICATION
     // =========================================================================
     let toastTimer = null;
     function showToast(title, message, type = 'info') {
@@ -2823,8 +2513,9 @@ label {
     function hideToast() {
       document.getElementById('toastBanner').classList.add('hidden');
     }
+
     // =========================================================================
-    // 13. GOOGLE SHEET CLOUD SYNC (WEBHOOK POST)
+    // 12. GOOGLE SHEET CLOUD SYNC (WEBHOOK POST)
     // =========================================================================
     async function syncRecordToGoogleSheet(rec) {
       if (!GOOGLE_SHEET_WEBHOOK_URL) return;
