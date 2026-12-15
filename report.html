@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSSDA राजनांदगांव | कौशल पखवाड़ा - 2026 लाइव रिपोर्ट</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F4F6F9;
+      color: #1E293B;
+      min-height: 100vh;
+    }
+    .top-navbar {
+      background-color: #133B53;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 54px; height: 54px; flex-shrink: 0; }
+    .brand-title { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 11.5px; color: #CBD5E1; margin-top: 2px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-refresh { background: rgba(255,255,255,0.15); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-refresh:hover { background: rgba(255,255,255,0.25); }
+    .btn-excel { background: #218838; color: #FFFFFF; }
+    .btn-excel:hover { background: #1E7E34; }
+    .btn-print { background: #FACC15; color: #0F172A; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 22px 16px 40px; }
+    .page-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #133B53;
+      margin: 0 0 18px;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid #133B53;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .stat-card.highlight { border-top-color: #218838; }
+    .stat-label { font-size: 12px; font-weight: 700; color: #64748B; }
+    .stat-value { font-size: 26px; font-weight: 800; color: #133B53; margin-top: 4px; }
+    .stat-card.highlight .stat-value { color: #218838; }
+
+    /* Filter & Table Card */
+    .report-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-input, .filter-select {
+      height: 38px;
+      padding: 6px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #FFFFFF;
+    }
+    .filter-input { flex: 1 1 260px; }
+    .filter-select { flex: 0 1 240px; font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #133B53;
+      color: #FFFFFF;
+      padding: 10px 12px;
+      text-align: left;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    td { padding: 9px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+    tr:nth-child(even) td { background-color: #F8FAFC; }
+    .badge-reg { font-weight: 800; color: #133B53; white-space: nowrap; }
+    .badge-block {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+    .status-bar {
+      font-size: 12px;
+      color: #64748B;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .report-card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="brand-group">
+      <svg class="brand-logo" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CSSDA लोगो">
+        <defs><path id="cssdaGearArc" d="M 24,96 A 66,66 0 1,1 156,96" /></defs>
+        <circle cx="90" cy="90" r="81" fill="#FACC15" stroke="#EAB308" stroke-width="10" stroke-dasharray="10.2 11.0" />
+        <circle cx="90" cy="90" r="76" fill="#FACC15" />
+        <text font-size="11.2" font-weight="800" fill="#1E293B" letter-spacing="0.4">
+          <textPath href="#cssdaGearArc" startOffset="50%" text-anchor="middle">छत्तीसगढ़ स्टेट स्किल डेव्हलपमेंट अथॉरिटी</textPath>
+        </text>
+        <circle cx="90" cy="90" r="53" fill="#035397" stroke="#FFFFFF" stroke-width="1.5" />
+        <circle cx="90" cy="57" r="6.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
+        <circle cx="90" cy="57" r="2" fill="#FFFFFF" />
+        <circle cx="69" cy="80" r="5.2" fill="#FFFFFF" />
+        <path d="M54 80 Q66 89, 75 84 L86 67 L89 69 L78 96 L77 128 L72 128 L68 107 L61 124 L57 123 L61 95 L52 82 Z" fill="#FACC15" />
+        <circle cx="111" cy="80" r="5.2" fill="#FFFFFF" />
+        <path d="M126 80 Q114 89, 105 84 L94 67 L91 69 L102 96 L103 128 L108 128 L112 107 L119 124 L123 123 L119 95 L128 82 Z" fill="#FACC15" />
+        <path d="M87 82 L97 82 L101 87 L104 93 L98 99 L95 106 L91 112 L88 121 L83 127 L79 123 L78 115 L81 106 L84 97 L86 89 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+        <path d="M31 136 Q90 156 149 136 L138 159 Q90 175 42 159 Z" fill="#1E1B4B" />
+        <text x="90" y="157" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="2.2" font-family="Inter, sans-serif">CSSDA</text>
+      </svg>
+      <div>
+        <div class="brand-title">CSSDA — लाइव रिपोर्ट डैशबोर्ड</div>
+        <div class="brand-sub">कौशल पखवाड़ा - 2026 | जिला कौशल विकास प्राधिकरण, राजनांदगांव (छ.ग.)</div>
+      </div>
+    </div>
+
+    <div class="nav-actions no-print">
+      <button type="button" class="btn btn-refresh" onclick="loadReportData()">🔄 रीफ़्रेश करें</button>
+      <button type="button" class="btn btn-excel" onclick="downloadReportCSV()">📥 Excel (CSV) डाउनलोड</button>
+      <button type="button" class="btn btn-print" onclick="window.print()">🖨️ प्रिंट रिपोर्ट</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">कौशल पखवाड़ा - 2026 पंजीयन प्रगति रिपोर्ट</h1>
+
+    <!-- Block-Wise Summary Cards -->
+    <div class="summary-grid" id="summaryCards">
+      <div class="stat-card highlight">
+        <div class="stat-label">कुल पंजीयन (Total Entries)</div>
+        <div class="stat-value" id="totalCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">राजनांदगांव (RAJNANDGAON)</div>
+        <div class="stat-value" id="countRJN">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">डोंगरगांव (DONGARGAON)</div>
+        <div class="stat-value" id="countDGG">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">डोंगरगढ़ (DONGARGARH)</div>
+        <div class="stat-value" id="countDGH">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">छुरिया (CHHURIYA)</div>
+        <div class="stat-value" id="countCHH">0</div>
+      </div>
+    </div>
+
+    <!-- Detailed Table Card -->
+    <div class="report-card">
+      <div class="filter-bar no-print">
+        <input
+          type="text"
+          id="searchInput"
+          class="filter-input"
+          oninput="applyFilters()"
+          placeholder="उम्मीदवार का नाम, पिता का नाम, मोबाइल या पंजीयन नं. खोजें..."
+        />
+        <select id="blockFilter" class="filter-select" onchange="applyFilters()">
+          <option value="ALL">सभी विकासखंड (All Blocks)</option>
+          <option value="RAJNANDGAON">RAJNANDGAON (राजनांदगांव)</option>
+          <option value="DONGARGAON">DONGARGAON (डोंगरगांव)</option>
+          <option value="DONGARGARH">DONGARGARH (डोंगरगढ़)</option>
+          <option value="CHHURIYA">CHHURIYA (छुरिया)</option>
+        </select>
+      </div>
+
+      <div class="status-bar">
+        <span id="statusText">Google Sheet से डेटा लोड हो रहा है...</span>
+        <span id="filteredCountText"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>क्र.</th>
+              <th>पंजीयन क्रमांक</th>
+              <th>दिनांक</th>
+              <th>उम्मीदवार का नाम</th>
+              <th>पिता का नाम</th>
+              <th>मोबाइल नंबर</th>
+              <th>विकासखंड</th>
+              <th>प्रथम पसंद कोर्स</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody">
+            <tr><td colspan="8" style="text-align:center; padding:20px; color:#64748B;">डेटा लोड हो रहा है...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzN_KHz28tbkDifrfmM60JcM6KSQ7dHheSLUYdfv0v3OAcSgp7sk0ulpWxm2WO0L6by/exec';
+    let allEntries = [];
+    let filteredEntries = [];
+
+    document.addEventListener('DOMContentLoaded', loadReportData);
+
+    function formatDateClean(raw) {
+      if (!raw) return '';
+      const d = new Date(raw);
+      if (isNaN(d.getTime())) return String(raw).slice(0, 10);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    async function loadReportData() {
+      const statusEl = document.getElementById('statusText');
+      statusEl.textContent = 'Google Sheet से ताज़ा डेटा लोड हो रहा है...';
+
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?action=list&t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const json = await res.json();
+        allEntries = Array.isArray(json.entries) ? json.entries.slice().reverse() : [];
+
+        updateSummaryCards(allEntries);
+        applyFilters();
+        statusEl.textContent = `अंतिम अपडेट: ${new Date().toLocaleTimeString('hi-IN')}`;
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = 'डेटा लोड करने में त्रुटि हुई। कृपया रीफ़्रेश करें।';
+      }
+    }
+
+    function updateSummaryCards(list) {
+      document.getElementById('totalCount').textContent = list.length;
+      const countByBlock = (blk) => list.filter(x => String(x.blockName || '').toUpperCase().includes(blk)).length;
+      document.getElementById('countRJN').textContent = countByBlock('RAJNANDGAON');
+      document.getElementById('countDGG').textContent = countByBlock('DONGARGAON');
+      document.getElementById('countDGH').textContent = countByBlock('DONGARGARH');
+      document.getElementById('countCHH').textContent = countByBlock('CHHURIYA');
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const blk = document.getElementById('blockFilter').value;
+
+      filteredEntries = allEntries.filter(r => {
+        const matchBlock = blk === 'ALL' || String(r.blockName || '').toUpperCase().includes(blk);
+        const matchSearch =
+          !q ||
+          String(r.regNo || '').toLowerCase().includes(q) ||
+          String(r.candidateName || '').toLowerCase().includes(q) ||
+          String(r.fatherName || '').toLowerCase().includes(q) ||
+          String(r.mobileNo || '').includes(q) ||
+          String(r.course1 || '').toLowerCase().includes(q);
+        return matchBlock && matchSearch;
+      });
+
+      document.getElementById('filteredCountText').textContent = `दिखाए गए रिकॉर्ड: ${filteredEntries.length}`;
+      renderTable(filteredEntries);
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById('reportTableBody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#64748B;">कोई रिकॉर्ड नहीं मिला।</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="badge-reg">${r.regNo || ''}</td>
+          <td style="white-space:nowrap;">${formatDateClean(r.date)}</td>
+          <td style="font-weight:700;">${r.candidateName || ''}</td>
+          <td>${r.fatherName || ''}</td>
+          <td style="font-family:monospace;">${r.mobileNo || ''}</td>
+          <td><span class="badge-block">${r.blockName || ''}</span></td>
+          <td>${r.course1 || ''}</td>
+        </tr>
+      `).join('');
+    }
+
+    function downloadReportCSV() {
+      if (filteredEntries.length === 0) return;
+      const headers = ['S.No', 'Registration No', 'Date', 'Candidate Name', 'Father Name', 'Mobile No', 'Block', 'Course Option 1'];
+      const rows = filteredEntries.map((r, i) => [
+        i + 1,
+        r.regNo || '',
+        formatDateClean(r.date),
+        r.candidateName || '',
+        r.fatherName || '',
+        `="${r.mobileNo || ''}"`,
+        r.blockName || '',
+        r.course1 || ''
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CSSDA_Kaushal_Pakhwada_2026_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
