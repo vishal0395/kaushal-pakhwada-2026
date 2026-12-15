@@ -28,8 +28,7 @@
       padding: 10px 24px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      justify-content: flex-start;
       gap: 12px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
@@ -55,29 +54,6 @@
       font-size: 11px;
       color: #CBD5E1;
       margin-top: 3px;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 12px;
-      border-radius: 5px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .nav-btn:hover, .nav-btn.active {
-      background: #FACC15;
-      color: #0F172A;
-      border-color: #FACC15;
     }
 
     /* Main Container & Heading */
@@ -221,7 +197,6 @@
     }
     .btn-submit {
       background-color: #218838;
-      hover: #1E7E34;
       color: #FFFFFF;
       border: none;
       border-radius: 5px;
@@ -258,29 +233,6 @@
     .toast.error { border-left-color: #DC2626; }
     .toast-title { font-weight: 700; margin-bottom: 3px; color: #0F172A; }
     .toast-msg { color: #475569; line-height: 1.4; }
-
-    /* Records Table View */
-    .records-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .data-table-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 8px; }
-    .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    .data-table th {
-      background: #133B53;
-      color: #FFFFFF;
-      padding: 9px 10px;
-      text-align: left;
-      white-space: nowrap;
-    }
-    .data-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #E2E8F0;
-    }
 
     /* Responsive Mobile Adjustment */
     @media (max-width: 640px) {
@@ -342,20 +294,13 @@
         <div class="brand-sub">जिला कौशल विकास प्राधिकरण, राजनांदगांव (छ.ग.)</div>
       </div>
     </div>
-
-    <div class="nav-actions">
-      <button type="button" id="btnViewForm" class="nav-btn active" onclick="switchView('form')">📝 प्रविष्टी फॉर्म</button>
-      <button type="button" id="btnViewList" class="nav-btn" onclick="switchView('list')">📊 दर्ज सूची (<span id="entryCountBadge">0</span>)</button>
-      <button type="button" class="nav-btn" onclick="exportCSV()">📥 Excel (CSV)</button>
-    </div>
   </header>
 
   <!-- Main Content -->
   <main class="main-container">
     <h1 class="page-heading">कौशल पखवाड़ा-2026 की प्रविष्टी</h1>
 
-    <!-- VIEW 1: ENTRY FORM -->
-    <div id="formView" class="entry-card">
+    <div class="entry-card">
       <form id="kp2026EntryForm" novalidate>
         <table class="form-table">
           <tbody>
@@ -522,31 +467,6 @@
         </table>
       </form>
     </div>
-
-    <!-- VIEW 2: SAVED ENTRIES LIST -->
-    <div id="listView" class="entry-card hidden">
-      <div class="records-header">
-        <div style="font-weight: 700; color: #133B53; font-size: 16px;">कौशल पखवाड़ा-2026 दर्ज प्रविष्टियाँ</div>
-        <button type="button" class="btn-submit" style="padding: 6px 14px; font-size: 13px;" onclick="exportCSV()">📥 Excel (CSV) डाउनलोड</button>
-      </div>
-      <div class="data-table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>क्र.</th>
-              <th>पंजीयन नं.</th>
-              <th>उम्मीदवार का नाम</th>
-              <th>पिता का नाम</th>
-              <th>आधार नंबर</th>
-              <th>मोबाइल</th>
-              <th>विकासखंड</th>
-              <th>प्रथम पसंद कोर्स</th>
-            </tr>
-          </thead>
-          <tbody id="entriesTableBody"></tbody>
-        </table>
-      </div>
-    </div>
   </main>
 
   <!-- Toast Banner -->
@@ -706,7 +626,7 @@
       { sector: "Tourism & Hospitality", code: "THC/Q8701", name: "Nature Guide" }
     ];
 
-const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
+    const STORAGE_KEY = 'cssda_kp2026_form_only_v1';
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzN_KHz28tbkDifrfmM60JcM6KSQ7dHheSLUYdfv0v3OAcSgp7sk0ulpWxm2WO0L6by/exec';
 
     const PREF_LABELS = {
@@ -715,16 +635,9 @@ const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
       3: '-- तृतीय पसंद --'
     };
 
-    let allUnifiedEntries = [];
-
-    document.addEventListener('DOMContentLoaded', async () => {
+    document.addEventListener('DOMContentLoaded', () => {
       initSectorDropdowns();
-      allUnifiedEntries = getSavedEntries();
-      updateCountBadge(allUnifiedEntries.length);
       document.getElementById('kp2026EntryForm').addEventListener('submit', handleEntrySubmit);
-
-      // पेज खुलते ही Google Sheet से सभी ब्राउज़र की प्रविष्टियाँ सिंक करें
-      await syncAllEntriesFromSheet();
     });
 
     function initSectorDropdowns() {
@@ -775,74 +688,6 @@ const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
       }
     }
 
-    function updateCountBadge(count) {
-      document.getElementById('entryCountBadge').textContent = count;
-    }
-
-    async function syncAllEntriesFromSheet() {
-      const localEntries = getSavedEntries();
-      const merged = [...localEntries];
-
-      try {
-        const url = `${GOOGLE_SHEET_WEBHOOK_URL}?action=list&t=${Date.now()}`;
-        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-        const json = await res.json();
-
-        if (json && Array.isArray(json.entries)) {
-          const seen = new Set(merged.map(x => `${x.regNo}|${x.aadhaarNo}`));
-          json.entries.slice().reverse().forEach(item => {
-            const key = `${item.regNo}|${item.aadhaarNo}`;
-            if (!seen.has(key) && (item.regNo || item.candidateName)) {
-              seen.add(key);
-              merged.push({
-                regNo: item.regNo || '',
-                date: item.date || '',
-                candidateName: item.candidateName || '',
-                fatherName: item.fatherName || '',
-                aadhaarNo: item.aadhaarNo || '',
-                dob: item.dob || '',
-                gender: item.gender || '',
-                mobileNo: item.mobileNo || '',
-                district: item.district || 'RAJNANDGAON',
-                blockName: item.blockName || '',
-                trainingInterest: item.trainingInterest || 'हाँ',
-                sector1: item.sector1 || '',
-                course1: item.course1 || '',
-                course2: item.course2 || '',
-                course3: item.course3 || ''
-              });
-            }
-          });
-        }
-      } catch (err) {
-        console.warn('Google Sheet सूची लोड नहीं हो सकी (केवल लोकल डेटा दिख रहा है):', err);
-      }
-
-      allUnifiedEntries = merged;
-      updateCountBadge(allUnifiedEntries.length);
-      return allUnifiedEntries;
-    }
-
-    async function switchView(view) {
-      const formView = document.getElementById('formView');
-      const listView = document.getElementById('listView');
-      const btnForm = document.getElementById('btnViewForm');
-      const btnList = document.getElementById('btnViewList');
-
-      if (view === 'form') {
-        formView.classList.remove('hidden');
-        listView.classList.add('hidden');
-        btnForm.classList.add('active');
-        btnList.classList.remove('active');
-      } else {
-        formView.classList.add('hidden');
-        listView.classList.remove('hidden');
-        btnList.classList.add('active');
-        btnForm.classList.remove('active');
-        await renderEntriesTable();
-      }
-    }
-
     async function handleEntrySubmit(e) {
       e.preventDefault();
       document.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
@@ -882,15 +727,15 @@ const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
       submitBtn.textContent = 'सुरक्षित हो रहा है...';
 
       try {
-        const currentList = await syncAllEntriesFromSheet();
-        if (currentList.some(item => String(item.aadhaarNo).trim() === aadhaarNo)) {
+        const entries = getSavedEntries();
+        if (entries.some(item => String(item.aadhaarNo).trim() === aadhaarNo)) {
           document.getElementById('aadhaarNo').classList.add('field-invalid');
           showToast('डुप्लीकेट आधार नंबर', 'यह आधार नंबर पहले से दर्ज हो चुका है।', true);
           return;
         }
 
         const todayStr = new Date().toISOString().slice(0, 10);
-        const nextSeq = String(currentList.length + 1).padStart(4, '0');
+        const nextSeq = String(entries.length + 1).padStart(4, '0');
         const regNo = `KP26-RJN-${nextSeq}`;
 
         const record = {
@@ -911,12 +756,8 @@ const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
           course3
         };
 
-        const localEntries = getSavedEntries();
-        localEntries.unshift(record);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(localEntries));
-
-        allUnifiedEntries.unshift(record);
-        updateCountBadge(allUnifiedEntries.length);
+        entries.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
 
         await syncToGoogleSheet(record);
 
@@ -970,53 +811,6 @@ const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
       } catch (err) {
         console.error('Webhook sync error:', err);
       }
-    }
-
-    async function renderEntriesTable() {
-      const tbody = document.getElementById('entriesTableBody');
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">Google Sheet से सूची लोड हो रही है...</td></tr>';
-
-      const list = await syncAllEntriesFromSheet();
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">अभी तक कोई प्रविष्टी दर्ज नहीं हुई है।</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = list.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td style="font-weight:700; color:#133B53;">${r.regNo}</td>
-          <td style="font-weight:600;">${r.candidateName}</td>
-          <td>${r.fatherName}</td>
-          <td>${r.aadhaarNo}</td>
-          <td>${r.mobileNo}</td>
-          <td>${r.blockName}</td>
-          <td>${r.course1}</td>
-        </tr>
-      `).join('');
-    }
-
-    async function exportCSV() {
-      const entries = await syncAllEntriesFromSheet();
-      if (entries.length === 0) {
-        showToast('डेटा उपलब्ध नहीं', 'डाउनलोड करने के लिए पहले प्रविष्टी सुरक्षित करें।', true);
-        return;
-      }
-      const headers = ['Registration No', 'Date', 'Candidate Name', 'Father Name', 'Aadhaar No', 'DOB', 'Gender', 'Mobile No', 'District', 'Block', 'Training Interest', 'Sector 1', 'Course 1', 'Course 2', 'Course 3'];
-      const rows = entries.map(r => [
-        r.regNo, r.date, r.candidateName, r.fatherName, `="${r.aadhaarNo}"`, r.dob, r.gender,
-        `="${r.mobileNo}"`, r.district, r.blockName, r.trainingInterest, r.sector1, r.course1, r.course2 || '', r.course3 || ''
-      ]);
-      const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `CSSDA_Kaushal_Pakhwada_2026_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
     }
 
     let toastTimer = null;
