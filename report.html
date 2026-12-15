@@ -52,7 +52,7 @@
     .btn-excel:hover { background: #1E7E34; }
     .btn-print { background: #FACC15; color: #0F172A; }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 22px 16px 40px; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 22px 16px 40px; }
     .page-title {
       text-align: center;
       font-size: 22px;
@@ -61,7 +61,6 @@
       margin: 0 0 18px;
     }
 
-    /* Summary Cards */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -81,7 +80,6 @@
     .stat-value { font-size: 26px; font-weight: 800; color: #133B53; margin-top: 4px; }
     .stat-card.highlight .stat-value { color: #218838; }
 
-    /* Filter & Table Card */
     .report-card {
       background: #FFFFFF;
       border-radius: 12px;
@@ -104,30 +102,31 @@
       font-size: 13.5px;
       background: #FFFFFF;
     }
-    .filter-input { flex: 1 1 260px; }
+    .filter-input { flex: 1 1 280px; }
     .filter-select { flex: 0 1 240px; font-weight: 600; }
 
     .table-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th {
       background: #133B53;
       color: #FFFFFF;
-      padding: 10px 12px;
+      padding: 10px 10px;
       text-align: left;
       white-space: nowrap;
       font-weight: 700;
     }
-    td { padding: 9px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+    td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
     tr:nth-child(even) td { background-color: #F8FAFC; }
     .badge-reg { font-weight: 800; color: #133B53; white-space: nowrap; }
     .badge-block {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       background: #E0F2FE;
       color: #0369A1;
+      white-space: nowrap;
     }
     .status-bar {
       font-size: 12px;
@@ -184,7 +183,6 @@
   <main class="container">
     <h1 class="page-title">कौशल पखवाड़ा - 2026 पंजीयन प्रगति रिपोर्ट</h1>
 
-    <!-- Block-Wise Summary Cards -->
     <div class="summary-grid" id="summaryCards">
       <div class="stat-card highlight">
         <div class="stat-label">कुल पंजीयन (Total Entries)</div>
@@ -208,7 +206,6 @@
       </div>
     </div>
 
-    <!-- Detailed Table Card -->
     <div class="report-card">
       <div class="filter-bar no-print">
         <input
@@ -216,7 +213,7 @@
           id="searchInput"
           class="filter-input"
           oninput="applyFilters()"
-          placeholder="उम्मीदवार का नाम, पिता का नाम, मोबाइल या पंजीयन नं. खोजें..."
+          placeholder="Registration No, Applicant Name, Father Name, Mobile या Course खोजें..."
         />
         <select id="blockFilter" class="filter-select" onchange="applyFilters()">
           <option value="ALL">सभी विकासखंड (All Blocks)</option>
@@ -236,18 +233,21 @@
         <table>
           <thead>
             <tr>
-              <th>क्र.</th>
-              <th>पंजीयन क्रमांक</th>
-              <th>दिनांक</th>
-              <th>उम्मीदवार का नाम</th>
-              <th>पिता का नाम</th>
-              <th>मोबाइल नंबर</th>
-              <th>विकासखंड</th>
-              <th>प्रथम पसंद कोर्स</th>
+              <th>Registration No</th>
+              <th>Date</th>
+              <th>Applicant Name</th>
+              <th>Father or Husband Name</th>
+              <th>Gender</th>
+              <th>DOB</th>
+              <th>Block</th>
+              <th>Mobile No</th>
+              <th>Course Option 1</th>
+              <th>Course Option 2</th>
+              <th>Course Option 3</th>
             </tr>
           </thead>
           <tbody id="reportTableBody">
-            <tr><td colspan="8" style="text-align:center; padding:20px; color:#64748B;">डेटा लोड हो रहा है...</td></tr>
+            <tr><td colspan="11" style="text-align:center; padding:20px; color:#64748B;">डेटा लोड हो रहा है...</td></tr>
           </tbody>
         </table>
       </div>
@@ -313,7 +313,9 @@
           String(r.candidateName || '').toLowerCase().includes(q) ||
           String(r.fatherName || '').toLowerCase().includes(q) ||
           String(r.mobileNo || '').includes(q) ||
-          String(r.course1 || '').toLowerCase().includes(q);
+          String(r.course1 || '').toLowerCase().includes(q) ||
+          String(r.course2 || '').toLowerCase().includes(q) ||
+          String(r.course3 || '').toLowerCase().includes(q);
         return matchBlock && matchSearch;
       });
 
@@ -324,36 +326,46 @@
     function renderTable(list) {
       const tbody = document.getElementById('reportTableBody');
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#64748B;">कोई रिकॉर्ड नहीं मिला।</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:20px; color:#64748B;">कोई रिकॉर्ड नहीं मिला।</td></tr>';
         return;
       }
 
-      tbody.innerHTML = list.map((r, i) => `
+      tbody.innerHTML = list.map(r => `
         <tr>
-          <td>${i + 1}</td>
           <td class="badge-reg">${r.regNo || ''}</td>
           <td style="white-space:nowrap;">${formatDateClean(r.date)}</td>
           <td style="font-weight:700;">${r.candidateName || ''}</td>
           <td>${r.fatherName || ''}</td>
-          <td style="font-family:monospace;">${r.mobileNo || ''}</td>
+          <td>${r.gender || ''}</td>
+          <td style="white-space:nowrap;">${formatDateClean(r.dob)}</td>
           <td><span class="badge-block">${r.blockName || ''}</span></td>
+          <td style="font-family:monospace; white-space:nowrap;">${r.mobileNo || ''}</td>
           <td>${r.course1 || ''}</td>
+          <td>${r.course2 || '-'}</td>
+          <td>${r.course3 || '-'}</td>
         </tr>
       `).join('');
     }
 
     function downloadReportCSV() {
       if (filteredEntries.length === 0) return;
-      const headers = ['S.No', 'Registration No', 'Date', 'Candidate Name', 'Father Name', 'Mobile No', 'Block', 'Course Option 1'];
-      const rows = filteredEntries.map((r, i) => [
-        i + 1,
+      const headers = [
+        'Registration No', 'Date', 'Applicant Name', 'Father or Husband Name',
+        'Gender', 'DOB', 'Block', 'Mobile No',
+        'Course Option 1', 'Course Option 2', 'Course Option 3'
+      ];
+      const rows = filteredEntries.map(r => [
         r.regNo || '',
         formatDateClean(r.date),
         r.candidateName || '',
         r.fatherName || '',
-        `="${r.mobileNo || ''}"`,
+        r.gender || '',
+        formatDateClean(r.dob),
         r.blockName || '',
-        r.course1 || ''
+        `="${r.mobileNo || ''}"`,
+        r.course1 || '',
+        r.course2 || '',
+        r.course3 || ''
       ]);
       const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
