@@ -144,6 +144,12 @@
       font-weight: 600;
       color: #1E293B;
     }
+    .form-control:disabled {
+      background-color: #E2E8F0 !important;
+      color: #64748B !important;
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
     .date-control {
       width: 185px;
       max-width: 100%;
@@ -417,20 +423,20 @@
               <td class="input-cell">
                 <div class="radio-row" id="interestGroup">
                   <label class="radio-label">
-                    <input type="radio" name="trainingInterest" value="हाँ" required />
+                    <input type="radio" name="trainingInterest" value="हाँ" onchange="toggleCourseSelectionState()" required />
                     <span>हाँ</span>
                   </label>
                   <label class="radio-label">
-                    <input type="radio" name="trainingInterest" value="नहीं" required />
+                    <input type="radio" name="trainingInterest" value="नहीं" onchange="toggleCourseSelectionState()" required />
                     <span>नहीं</span>
                   </label>
                 </div>
               </td>
             </tr>
 
-            <!-- 10. कोर्स का नाम 1 (प्रथम पसंद - अनिवार्य) -->
+            <!-- 10. कोर्स का नाम 1 (प्रथम पसंद - रूचि 'हाँ' होने पर अनिवार्य) -->
             <tr>
-              <td class="label-cell">कोर्स का नाम<span class="req-star">*</span></td>
+              <td class="label-cell">कोर्स का नाम<span class="req-star" id="course1ReqStar">*</span></td>
               <td class="input-cell">
                 <div class="course-pair">
                   <select id="sector1" class="form-control sector-select" onchange="onSectorChange(1)" required>
@@ -656,8 +662,44 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initSectorDropdowns();
+      toggleCourseSelectionState();
       document.getElementById('kp2026EntryForm').addEventListener('submit', handleEntrySubmit);
     });
+
+    function toggleCourseSelectionState() {
+      const selectedInterest = document.querySelector('input[name="trainingInterest"]:checked')?.value || '';
+      const isNotInterested = selectedInterest === 'नहीं';
+      const star1 = document.getElementById('course1ReqStar');
+
+      if (star1) {
+        star1.classList.toggle('hidden', isNotInterested);
+      }
+
+      [1, 2, 3].forEach(idx => {
+        const secEl = document.getElementById(`sector${idx}`);
+        const courseEl = document.getElementById(`course${idx}`);
+
+        if (isNotInterested) {
+          secEl.value = '';
+          secEl.classList.remove('has-value', 'field-invalid');
+          secEl.disabled = true;
+          secEl.required = false;
+
+          courseEl.innerHTML = `<option value="">${PREF_LABELS[idx]}</option>`;
+          courseEl.value = '';
+          courseEl.classList.remove('has-value', 'field-invalid');
+          courseEl.disabled = true;
+          courseEl.required = false;
+        } else {
+          secEl.disabled = false;
+          courseEl.disabled = false;
+          if (idx === 1) {
+            secEl.required = true;
+            courseEl.required = true;
+          }
+        }
+      });
+    }
 
     function initSectorDropdowns() {
       const sectors = [...new Set(COURSES_144.map(c => c.sector))].sort();
@@ -676,8 +718,9 @@
     function onSectorChange(idx) {
       const secEl = document.getElementById(`sector${idx}`);
       const courseEl = document.getElementById(`course${idx}`);
-      const selectedSector = secEl.value;
+      if (secEl.disabled) return;
 
+      const selectedSector = secEl.value;
       secEl.classList.toggle('has-value', Boolean(selectedSector));
       courseEl.classList.remove('has-value');
       courseEl.innerHTML = `<option value="">${PREF_LABELS[idx]}</option>`;
@@ -696,6 +739,7 @@
 
     function onCourseChange(idx) {
       const courseEl = document.getElementById(`course${idx}`);
+      if (courseEl.disabled) return;
       courseEl.classList.toggle('has-value', Boolean(courseEl.value));
     }
 
@@ -721,10 +765,11 @@
       const blockName = document.getElementById('blockName').value;
       const trainingInterestEl = document.querySelector('input[name="trainingInterest"]:checked');
       const trainingInterest = trainingInterestEl ? trainingInterestEl.value : '';
-      const sector1 = document.getElementById('sector1').value;
-      const course1 = document.getElementById('course1').value;
-      const course2 = document.getElementById('course2').value;
-      const course3 = document.getElementById('course3').value;
+      const isCourseRequired = trainingInterest !== 'नहीं';
+      const sector1 = isCourseRequired ? document.getElementById('sector1').value : '';
+      const course1 = isCourseRequired ? document.getElementById('course1').value : '';
+      const course2 = isCourseRequired ? document.getElementById('course2').value : '';
+      const course3 = isCourseRequired ? document.getElementById('course3').value : '';
 
       let invalid = false;
       if (!candidateName) { document.getElementById('candidateName').classList.add('field-invalid'); invalid = true; }
@@ -736,11 +781,11 @@
       if (!district) { document.getElementById('district').classList.add('field-invalid'); invalid = true; }
       if (!blockName) { document.getElementById('blockName').classList.add('field-invalid'); invalid = true; }
       if (!trainingInterest) { document.getElementById('interestGroup').classList.add('field-invalid'); invalid = true; }
-      if (!sector1) { document.getElementById('sector1').classList.add('field-invalid'); invalid = true; }
-      if (!course1) { document.getElementById('course1').classList.add('field-invalid'); invalid = true; }
+      if (isCourseRequired && !sector1) { document.getElementById('sector1').classList.add('field-invalid'); invalid = true; }
+      if (isCourseRequired && !course1) { document.getElementById('course1').classList.add('field-invalid'); invalid = true; }
 
       if (invalid) {
-        showToast('कृपया सभी अनिवार्य (*) प्रविष्टियाँ सही भरें', 'कोर्स का नाम 2 और 3 को छोड़कर बाकी सभी फ़ील्ड भरना अनिवार्य है।', true);
+        showToast('कृपया सभी अनिवार्य (*) प्रविष्टियाँ सही भरें', 'आवश्यक विवरण भरें; रूचि "हाँ" होने पर कोर्स 1 अनिवार्य है और "नहीं" होने पर कोर्स चयन बंद रहेगा।', true);
         return;
       }
 
@@ -806,6 +851,7 @@
           cEl.classList.remove('has-value');
           cEl.innerHTML = `<option value="">${PREF_LABELS[idx]}</option>`;
         });
+        toggleCourseSelectionState();
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'सुरक्षित करें';
