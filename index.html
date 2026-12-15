@@ -688,7 +688,7 @@
       }
     }
 
-    async function handleEntrySubmit(e) {
+async function handleEntrySubmit(e) {
       e.preventDefault();
       document.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
 
@@ -724,22 +724,40 @@
 
       const submitBtn = document.getElementById('submitBtn');
       submitBtn.disabled = true;
-      submitBtn.textContent = 'सुरक्षित हो रहा है...';
+      submitBtn.textContent = 'जाँच व सुरक्षित हो रहा है...';
 
       try {
-        const entries = getSavedEntries();
-        if (entries.some(item => String(item.aadhaarNo).trim() === aadhaarNo)) {
+        // शीट से ताज़ा रिकॉर्ड लाकर डुप्लीकेट आधार व अगला क्रमांक निकालें
+        let sheetEntries = [];
+        try {
+          const r = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?action=list&t=${Date.now()}`, { redirect: 'follow' });
+          const j = await r.json();
+          if (j && Array.isArray(j.entries)) sheetEntries = j.entries;
+        } catch (_) {}
+
+        const localEntries = getSavedEntries();
+        const combined = [...sheetEntries, ...localEntries];
+
+        if (combined.some(item => String(item.aadhaarNo || '').trim() === aadhaarNo)) {
           document.getElementById('aadhaarNo').classList.add('field-invalid');
-          showToast('डुप्लीकेट आधार नंबर', 'यह आधार नंबर पहले से दर्ज हो चुका है।', true);
+          showToast('डुप्लीकेट एंट्री रोकी गई', 'यह आधार नंबर पहले से पंजीकृत है।', true);
           return;
         }
 
+        let maxSeq = 0;
+        combined.forEach(item => {
+          const m = String(item.regNo || '').match(/(\d+)$/);
+          if (m) {
+            const num = parseInt(m[1], 10);
+            if (num > maxSeq) maxSeq = num;
+          }
+        });
+
         const todayStr = new Date().toISOString().slice(0, 10);
-        const nextSeq = String(entries.length + 1).padStart(4, '0');
-        const regNo = `KP26-RJN-${nextSeq}`;
+        const provisionalRegNo = `KP26-RJN-${String(maxSeq + 1).padStart(4, '0')}`;
 
         const record = {
-          regNo,
+          regNo: provisionalRegNo,
           date: todayStr,
           candidateName,
           fatherName,
@@ -756,12 +774,21 @@
           course3
         };
 
-        entries.unshift(record);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        const syncResult = await syncToGoogleSheet(record);
+        if (syncResult && syncResult.status === 'duplicate') {
+          document.getElementById('aadhaarNo').classList.add('field-invalid');
+          showToast('डुप्लीकेट एंट्री रोकी गई', syncResult.message || 'यह आधार नंबर शीट में पहले से दर्ज है।', true);
+          return;
+        }
 
-        await syncToGoogleSheet(record);
+        if (syncResult && syncResult.registrationNo) {
+          record.regNo = syncResult.registrationNo;
+        }
 
-        showToast('प्रविष्टी सुरक्षित हो गई!', `पंजीयन क्रमांक: ${regNo} | उम्मीदवार: ${candidateName}`, false);
+        localEntries.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(localEntries));
+
+        showToast('प्रविष्टी सुरक्षित हो गई!', `पंजीयन क्रमांक: ${record.regNo} | उम्मीदवार: ${candidateName}`, false);
 
         document.getElementById('kp2026EntryForm').reset();
         document.getElementById('district').value = 'RAJNANDGAON';
@@ -778,7 +805,7 @@
     }
 
     async function syncToGoogleSheet(rec) {
-      if (!GOOGLE_SHEET_WEBHOOK_URL) return;
+      if (!GOOGLE_SHEET_WEBHOOK_URL) return null;
       const payload = {
         registrationNo: rec.regNo,
         date: rec.date,
@@ -802,17 +829,19 @@
       };
 
       try {
-        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
           method: 'POST',
-          mode: 'no-cors',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
+        return await res.json();
       } catch (err) {
         console.error('Webhook sync error:', err);
+        return null;
       }
     }
-
+    
     let toastTimer = null;
     function showToast(title, msg, isError) {
       const box = document.getElementById('toastBox');
