@@ -706,7 +706,7 @@
       { sector: "Tourism & Hospitality", code: "THC/Q8701", name: "Nature Guide" }
     ];
 
-    const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
+const STORAGE_KEY = 'cssda_kp2026_simple_entries_v1';
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzN_KHz28tbkDifrfmM60JcM6KSQ7dHheSLUYdfv0v3OAcSgp7sk0ulpWxm2WO0L6by/exec';
 
     const PREF_LABELS = {
@@ -715,10 +715,16 @@
       3: '-- तृतीय पसंद --'
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
+    let allUnifiedEntries = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
       initSectorDropdowns();
-      updateCountBadge();
+      allUnifiedEntries = getSavedEntries();
+      updateCountBadge(allUnifiedEntries.length);
       document.getElementById('kp2026EntryForm').addEventListener('submit', handleEntrySubmit);
+
+      // पेज खुलते ही Google Sheet से सभी ब्राउज़र की प्रविष्टियाँ सिंक करें
+      await syncAllEntriesFromSheet();
     });
 
     function initSectorDropdowns() {
@@ -769,11 +775,55 @@
       }
     }
 
-    function updateCountBadge() {
-      document.getElementById('entryCountBadge').textContent = getSavedEntries().length;
+    function updateCountBadge(count) {
+      document.getElementById('entryCountBadge').textContent = count;
     }
 
-    function switchView(view) {
+    async function syncAllEntriesFromSheet() {
+      const localEntries = getSavedEntries();
+      const merged = [...localEntries];
+
+      try {
+        const url = `${GOOGLE_SHEET_WEBHOOK_URL}?action=list&t=${Date.now()}`;
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        const json = await res.json();
+
+        if (json && Array.isArray(json.entries)) {
+          const seen = new Set(merged.map(x => `${x.regNo}|${x.aadhaarNo}`));
+          json.entries.slice().reverse().forEach(item => {
+            const key = `${item.regNo}|${item.aadhaarNo}`;
+            if (!seen.has(key) && (item.regNo || item.candidateName)) {
+              seen.add(key);
+              merged.push({
+                regNo: item.regNo || '',
+                date: item.date || '',
+                candidateName: item.candidateName || '',
+                fatherName: item.fatherName || '',
+                aadhaarNo: item.aadhaarNo || '',
+                dob: item.dob || '',
+                gender: item.gender || '',
+                mobileNo: item.mobileNo || '',
+                district: item.district || 'RAJNANDGAON',
+                blockName: item.blockName || '',
+                trainingInterest: item.trainingInterest || 'हाँ',
+                sector1: item.sector1 || '',
+                course1: item.course1 || '',
+                course2: item.course2 || '',
+                course3: item.course3 || ''
+              });
+            }
+          });
+        }
+      } catch (err) {
+        console.warn('Google Sheet सूची लोड नहीं हो सकी (केवल लोकल डेटा दिख रहा है):', err);
+      }
+
+      allUnifiedEntries = merged;
+      updateCountBadge(allUnifiedEntries.length);
+      return allUnifiedEntries;
+    }
+
+    async function switchView(view) {
       const formView = document.getElementById('formView');
       const listView = document.getElementById('listView');
       const btnForm = document.getElementById('btnViewForm');
@@ -789,7 +839,7 @@
         listView.classList.remove('hidden');
         btnList.classList.add('active');
         btnForm.classList.remove('active');
-        renderEntriesTable();
+        await renderEntriesTable();
       }
     }
 
@@ -827,53 +877,63 @@
         return;
       }
 
-      const entries = getSavedEntries();
-      if (entries.some(item => item.aadhaarNo === aadhaarNo)) {
-        document.getElementById('aadhaarNo').classList.add('field-invalid');
-        showToast('डुप्लीकेट आधार नंबर', 'यह आधार नंबर पहले से दर्ज हो चुका है।', true);
-        return;
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'सुरक्षित हो रहा है...';
+
+      try {
+        const currentList = await syncAllEntriesFromSheet();
+        if (currentList.some(item => String(item.aadhaarNo).trim() === aadhaarNo)) {
+          document.getElementById('aadhaarNo').classList.add('field-invalid');
+          showToast('डुप्लीकेट आधार नंबर', 'यह आधार नंबर पहले से दर्ज हो चुका है।', true);
+          return;
+        }
+
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const nextSeq = String(currentList.length + 1).padStart(4, '0');
+        const regNo = `KP26-RJN-${nextSeq}`;
+
+        const record = {
+          regNo,
+          date: todayStr,
+          candidateName,
+          fatherName,
+          aadhaarNo,
+          dob,
+          gender,
+          mobileNo,
+          district,
+          blockName,
+          trainingInterest,
+          sector1,
+          course1,
+          course2,
+          course3
+        };
+
+        const localEntries = getSavedEntries();
+        localEntries.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(localEntries));
+
+        allUnifiedEntries.unshift(record);
+        updateCountBadge(allUnifiedEntries.length);
+
+        await syncToGoogleSheet(record);
+
+        showToast('प्रविष्टी सुरक्षित हो गई!', `पंजीयन क्रमांक: ${regNo} | उम्मीदवार: ${candidateName}`, false);
+
+        document.getElementById('kp2026EntryForm').reset();
+        document.getElementById('district').value = 'RAJNANDGAON';
+        [1, 2, 3].forEach(idx => {
+          document.getElementById(`sector${idx}`).classList.remove('has-value');
+          const cEl = document.getElementById(`course${idx}`);
+          cEl.classList.remove('has-value');
+          cEl.innerHTML = `<option value="">${PREF_LABELS[idx]}</option>`;
+        });
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'सुरक्षित करें';
       }
-
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const nextSeq = String(entries.length + 1).padStart(4, '0');
-      const regNo = `KP26-RJN-${nextSeq}`;
-
-      const record = {
-        regNo,
-        date: todayStr,
-        candidateName,
-        fatherName,
-        aadhaarNo,
-        dob,
-        gender,
-        mobileNo,
-        district,
-        blockName,
-        trainingInterest,
-        sector1,
-        course1,
-        course2,
-        course3
-      };
-
-      entries.unshift(record);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-      updateCountBadge();
-
-      // Sync to Google Sheet Webhook
-      syncToGoogleSheet(record);
-
-      showToast('प्रविष्टी सुरक्षित हो गई!', `पंजीयन क्रमांक: ${regNo} | उम्मीदवार: ${candidateName}`, false);
-
-      // Reset form while keeping District = RAJNANDGAON
-      document.getElementById('kp2026EntryForm').reset();
-      document.getElementById('district').value = 'RAJNANDGAON';
-      [1, 2, 3].forEach(idx => {
-        document.getElementById(`sector${idx}`).classList.remove('has-value');
-        const cEl = document.getElementById(`course${idx}`);
-        cEl.classList.remove('has-value');
-        cEl.innerHTML = `<option value="">${PREF_LABELS[idx]}</option>`;
-      });
     }
 
     async function syncToGoogleSheet(rec) {
@@ -912,55 +972,32 @@
       }
     }
 
-async function renderEntriesTable() {
-      const localEntries = getSavedEntries();
+    async function renderEntriesTable() {
       const tbody = document.getElementById('entriesTableBody');
-      let merged = [...localEntries];
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">Google Sheet से सूची लोड हो रही है...</td></tr>';
 
-      const renderRows = (list) => {
-        document.getElementById('entryCountBadge').textContent = list.length;
-        if (list.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">अभी तक कोई प्रविष्टी दर्ज नहीं हुई है।</td></tr>';
-          return;
-        }
-        tbody.innerHTML = list.map((r, i) => `
-          <tr>
-            <td>${i + 1}</td>
-            <td style="font-weight:700; color:#133B53;">${r.regNo}</td>
-            <td style="font-weight:600;">${r.candidateName}</td>
-            <td>${r.fatherName}</td>
-            <td>${r.aadhaarNo}</td>
-            <td>${r.mobileNo}</td>
-            <td>${r.blockName}</td>
-            <td>${r.course1}</td>
-          </tr>
-        `).join('');
-      };
-
-      renderRows(merged);
-
-      try {
-        const url = `${GOOGLE_SHEET_WEBHOOK_URL}?action=list&t=${Date.now()}`;
-        const res = await fetch(url);
-        const json = await res.json();
-        if (json && Array.isArray(json.entries)) {
-          const seen = new Set(merged.map(x => `${x.regNo}|${x.aadhaarNo}`));
-          json.entries.slice().reverse().forEach(item => {
-            const key = `${item.regNo}|${item.aadhaarNo}`;
-            if (!seen.has(key)) {
-              seen.add(key);
-              merged.push(item);
-            }
-          });
-          renderRows(merged);
-        }
-      } catch (err) {
-        console.log('Sheet fetch fallback to local:', err);
+      const list = await syncAllEntriesFromSheet();
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">अभी तक कोई प्रविष्टी दर्ज नहीं हुई है।</td></tr>';
+        return;
       }
+
+      tbody.innerHTML = list.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td style="font-weight:700; color:#133B53;">${r.regNo}</td>
+          <td style="font-weight:600;">${r.candidateName}</td>
+          <td>${r.fatherName}</td>
+          <td>${r.aadhaarNo}</td>
+          <td>${r.mobileNo}</td>
+          <td>${r.blockName}</td>
+          <td>${r.course1}</td>
+        </tr>
+      `).join('');
     }
 
-    function exportCSV() {
-      const entries = getSavedEntries();
+    async function exportCSV() {
+      const entries = await syncAllEntriesFromSheet();
       if (entries.length === 0) {
         showToast('डेटा उपलब्ध नहीं', 'डाउनलोड करने के लिए पहले प्रविष्टी सुरक्षित करें।', true);
         return;
