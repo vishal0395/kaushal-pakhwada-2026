@@ -104,6 +104,16 @@
       border-right: 1px solid #E2E8F0;
       vertical-align: middle;
     }
+    .req-star {
+      color: #DC2626;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .opt-note {
+      font-size: 11.5px;
+      color: #64748B;
+      font-weight: 500;
+    }
     .input-cell {
       width: 70%;
       padding: 9px 14px;
@@ -304,25 +314,25 @@
       <form id="kp2026EntryForm" novalidate>
         <table class="form-table">
           <tbody>
-            <!-- 1. उम्मीदवार का नाम -->
+            <!-- 1. उम्मीदवार का नाम (अनिवार्य) -->
             <tr>
-              <td class="label-cell">उम्मीदवार का नाम</td>
+              <td class="label-cell">उम्मीदवार का नाम<span class="req-star">*</span></td>
               <td class="input-cell">
                 <input type="text" id="candidateName" class="form-control" required />
               </td>
             </tr>
 
-            <!-- 2. पिता का नाम -->
+            <!-- 2. पिता का नाम (अनिवार्य) -->
             <tr>
-              <td class="label-cell">पिता का नाम</td>
+              <td class="label-cell">पिता का नाम<span class="req-star">*</span></td>
               <td class="input-cell">
                 <input type="text" id="fatherName" class="form-control" required />
               </td>
             </tr>
 
-            <!-- 3. आधार नंबर -->
+            <!-- 3. आधार नंबर (अनिवार्य) -->
             <tr>
-              <td class="label-cell">आधार नंबर</td>
+              <td class="label-cell">आधार नंबर<span class="req-star">*</span></td>
               <td class="input-cell">
                 <input
                   type="text"
@@ -336,17 +346,17 @@
               </td>
             </tr>
 
-            <!-- 4. जन्मतिथि -->
+            <!-- 4. जन्मतिथि (अनिवार्य) -->
             <tr>
-              <td class="label-cell">जन्मतिथि</td>
+              <td class="label-cell">जन्मतिथि<span class="req-star">*</span></td>
               <td class="input-cell">
                 <input type="date" id="dob" class="form-control date-control" required />
               </td>
             </tr>
 
-            <!-- 5. लिंग -->
+            <!-- 5. लिंग (अनिवार्य) -->
             <tr>
-              <td class="label-cell">लिंग</td>
+              <td class="label-cell">लिंग<span class="req-star">*</span></td>
               <td class="input-cell">
                 <select id="gender" class="form-control" required>
                   <option value="">--चुनिऐ--</option>
@@ -357,9 +367,9 @@
               </td>
             </tr>
 
-            <!-- 6. मोबाइल नंबर -->
+            <!-- 6. मोबाइल नंबर (अनिवार्य) -->
             <tr>
-              <td class="label-cell">मोबाइल नंबर</td>
+              <td class="label-cell">मोबाइल नंबर<span class="req-star">*</span></td>
               <td class="input-cell">
                 <input
                   type="tel"
@@ -373,17 +383,17 @@
               </td>
             </tr>
 
-            <!-- 7. जिला -->
+            <!-- 7. जिला (अनिवार्य) -->
             <tr>
-              <td class="label-cell">जिला</td>
+              <td class="label-cell">जिला<span class="req-star">*</span></td>
               <td class="input-cell">
-                <input type="text" id="district" class="form-control" value="RAJNANDGAON" readonly />
+                <input type="text" id="district" class="form-control" value="RAJNANDGAON" readonly required />
               </td>
             </tr>
 
-            <!-- 8. विकासखंड -->
+            <!-- 8. विकासखंड (अनिवार्य) -->
             <tr>
-              <td class="label-cell">विकासखंड</td>
+              <td class="label-cell">विकासखंड<span class="req-star">*</span></td>
               <td class="input-cell">
                 <select id="blockName" class="form-control" required>
                   <option value="">--चुनिऐ--</option>
@@ -395,26 +405,26 @@
               </td>
             </tr>
 
-            <!-- 9. कौशल प्रशिक्षण में रूचि -->
+            <!-- 9. कौशल प्रशिक्षण में रूचि (अनिवार्य) -->
             <tr>
-              <td class="label-cell">कौशल प्रशिक्षण में रूचि</td>
+              <td class="label-cell">कौशल प्रशिक्षण में रूचि<span class="req-star">*</span></td>
               <td class="input-cell">
                 <div class="radio-row" id="interestGroup">
                   <label class="radio-label">
-                    <input type="radio" name="trainingInterest" value="हाँ" checked />
+                    <input type="radio" name="trainingInterest" value="हाँ" required />
                     <span>हाँ</span>
                   </label>
                   <label class="radio-label">
-                    <input type="radio" name="trainingInterest" value="नहीं" />
+                    <input type="radio" name="trainingInterest" value="नहीं" required />
                     <span>नहीं</span>
                   </label>
                 </div>
               </td>
             </tr>
 
-            <!-- 10. कोर्स का नाम (प्रथम पसंद) -->
+            <!-- 10. कोर्स का नाम 1 (प्रथम पसंद - अनिवार्य) -->
             <tr>
-              <td class="label-cell">कोर्स का नाम</td>
+              <td class="label-cell">कोर्स का नाम<span class="req-star">*</span></td>
               <td class="input-cell">
                 <div class="course-pair">
                   <select id="sector1" class="form-control sector-select" onchange="onSectorChange(1)" required>
@@ -427,9 +437,9 @@
               </td>
             </tr>
 
-            <!-- 11. कोर्स का नाम (द्वितीय पसंद) -->
+            <!-- 11. कोर्स का नाम 2 (द्वितीय पसंद - वैकल्पिक) -->
             <tr>
-              <td class="label-cell">कोर्स का नाम</td>
+              <td class="label-cell">कोर्स का नाम <span class="opt-note">(वैकल्पिक)</span></td>
               <td class="input-cell">
                 <div class="course-pair">
                   <select id="sector2" class="form-control sector-select" onchange="onSectorChange(2)">
@@ -442,9 +452,9 @@
               </td>
             </tr>
 
-            <!-- 12. कोर्स का नाम (तृतीय पसंद) -->
+            <!-- 12. कोर्स का नाम 3 (तृतीय पसंद - वैकल्पिक) -->
             <tr>
-              <td class="label-cell">कोर्स का नाम</td>
+              <td class="label-cell">कोर्स का नाम <span class="opt-note">(वैकल्पिक)</span></td>
               <td class="input-cell">
                 <div class="course-pair">
                   <select id="sector3" class="form-control sector-select" onchange="onSectorChange(3)">
@@ -688,7 +698,7 @@
       }
     }
 
-async function handleEntrySubmit(e) {
+    async function handleEntrySubmit(e) {
       e.preventDefault();
       document.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
 
@@ -700,7 +710,8 @@ async function handleEntrySubmit(e) {
       const mobileNo = document.getElementById('mobileNo').value.trim();
       const district = document.getElementById('district').value.trim() || 'RAJNANDGAON';
       const blockName = document.getElementById('blockName').value;
-      const trainingInterest = document.querySelector('input[name="trainingInterest"]:checked')?.value || 'हाँ';
+      const trainingInterestEl = document.querySelector('input[name="trainingInterest"]:checked');
+      const trainingInterest = trainingInterestEl ? trainingInterestEl.value : '';
       const sector1 = document.getElementById('sector1').value;
       const course1 = document.getElementById('course1').value;
       const course2 = document.getElementById('course2').value;
@@ -713,12 +724,14 @@ async function handleEntrySubmit(e) {
       if (!dob) { document.getElementById('dob').classList.add('field-invalid'); invalid = true; }
       if (!gender) { document.getElementById('gender').classList.add('field-invalid'); invalid = true; }
       if (!/^\d{10}$/.test(mobileNo)) { document.getElementById('mobileNo').classList.add('field-invalid'); invalid = true; }
+      if (!district) { document.getElementById('district').classList.add('field-invalid'); invalid = true; }
       if (!blockName) { document.getElementById('blockName').classList.add('field-invalid'); invalid = true; }
+      if (!trainingInterest) { document.getElementById('interestGroup').classList.add('field-invalid'); invalid = true; }
       if (!sector1) { document.getElementById('sector1').classList.add('field-invalid'); invalid = true; }
       if (!course1) { document.getElementById('course1').classList.add('field-invalid'); invalid = true; }
 
       if (invalid) {
-        showToast('कृपया सभी प्रविष्टियाँ सही भरें', 'नाम, 12 अंकों का आधार, जन्मतिथि, लिंग, 10 अंकों का मोबाइल, विकासखंड और प्रथम कोर्स अनिवार्य है।', true);
+        showToast('कृपया सभी अनिवार्य (*) प्रविष्टियाँ सही भरें', 'कोर्स का नाम 2 और 3 को छोड़कर बाकी सभी फ़ील्ड भरना अनिवार्य है।', true);
         return;
       }
 
@@ -727,7 +740,6 @@ async function handleEntrySubmit(e) {
       submitBtn.textContent = 'जाँच व सुरक्षित हो रहा है...';
 
       try {
-        // शीट से ताज़ा रिकॉर्ड लाकर डुप्लीकेट आधार व अगला क्रमांक निकालें
         let sheetEntries = [];
         try {
           const r = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?action=list&t=${Date.now()}`, { redirect: 'follow' });
@@ -841,7 +853,7 @@ async function handleEntrySubmit(e) {
         return null;
       }
     }
-    
+
     let toastTimer = null;
     function showToast(title, msg, isError) {
       const box = document.getElementById('toastBox');
