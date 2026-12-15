@@ -1555,6 +1555,9 @@
     const STORAGE_QUEUE_KEY = 'cssda_kp2026_venue_sequences_v3';
     const STORAGE_LOGOS_KEY = 'cssda_kp2026_custom_logos_v3';
 
+    // 👇 यह नई लाइन जोड़ें
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzN_KHz28tbkDifrfmM60JcM6KSQ7dHheSLUYdfv0v3OAcSgp7sk0ulpWxm2WO0L6by/exec';
+
     let currentRegMode = 'self'; // 'self' | 'operator'
     let applicantPhotoDataUrl = '';
     let uploadedSignatureDataUrl = '';
@@ -2353,6 +2356,9 @@
         records.unshift(newRecord);
         localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
 
+        // 👇 यह नई लाइन जोड़ें (डेटा को ऑनलाइन Google Sheet में भेजने के लिए)
+        syncRecordToGoogleSheet(newRecord);
+
         updateSavedBadgeCount();
         showToast(
           'पंजीयन सफलतापूर्वक दर्ज हुआ!',
@@ -2632,6 +2638,61 @@
 
     function hideToast() {
       document.getElementById('toastBanner').classList.add('hidden');
+    }
+    // =========================================================================
+    // 13. GOOGLE SHEET CLOUD SYNC (WEBHOOK POST)
+    // =========================================================================
+    async function syncRecordToGoogleSheet(rec) {
+      if (!GOOGLE_SHEET_WEBHOOK_URL) return;
+
+      const payload = {
+        registrationNo: rec.regNo,
+        date: rec.regDate,
+        campVenue: rec.venueName,
+        mode: rec.mode === 'operator' ? 'ऑपरेटर सहायता' : 'आवेदक स्वयं',
+        operatorName: rec.operatorName || 'स्वयं',
+        counterCode: rec.counterCode,
+        applicantName: rec.applicantName,
+        fatherOrHusbandName: rec.fatherHusbandName,
+        gender: rec.gender,
+        dob: rec.dob,
+        category: rec.category,
+        religion: rec.religion,
+        isDivyang: rec.divyang,
+        isBpl: rec.bpl,
+        maritalStatus: rec.maritalStatus,
+        aadhaarStatus: rec.aadhaarNo,
+        permanentAddress: rec.permanentAddress,
+        district: rec.district,
+        block: rec.blockName,
+        residentType: rec.residentType,
+        ulbOrPanchayat: rec.residentType === 'शहरी' ? rec.urbanBodyName : rec.panchayatName,
+        wardOrVillage: rec.residentType === 'शहरी' ? rec.wardName : rec.villageName,
+        pincode: rec.pincode,
+        mobileNo: rec.mobileNo,
+        qualificationExam: rec.examName,
+        passingYear: rec.passingYear,
+        boardOrUniversity: rec.boardUniversity,
+        percentage: rec.percentage,
+        desiredSector: rec.sector,
+        courseOption1: `${rec.course1Name} (${rec.course1Code})`,
+        courseOption2: rec.course2 || '',
+        courseOption3: rec.course3 || '',
+        willingOutsideDistrict: rec.outsideDistrict,
+        declarationAccepted: true
+      };
+
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        console.log('Google Sheet Sync Sent:', rec.regNo);
+      } catch (err) {
+        console.error('Google Sheet Sync Failed (Saved locally):', err);
+      }
     }
   </script>
 </body>
