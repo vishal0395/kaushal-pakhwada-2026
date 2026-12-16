@@ -767,6 +767,8 @@
       const trainingInterest = trainingInterestEl ? trainingInterestEl.value : '';
       const isCourseRequired = trainingInterest !== 'नहीं';
       const sector1 = isCourseRequired ? document.getElementById('sector1').value : '';
+      const sector2 = isCourseRequired ? document.getElementById('sector2').value : '';
+      const sector3 = isCourseRequired ? document.getElementById('sector3').value : '';
       const course1 = isCourseRequired ? document.getElementById('course1').value : '';
       const course2 = isCourseRequired ? document.getElementById('course2').value : '';
       const course3 = isCourseRequired ? document.getElementById('course3').value : '';
@@ -815,6 +817,8 @@
           blockName,
           trainingInterest,
           sector1,
+          sector2,
+          sector3,
           course1,
           course2,
           course3
@@ -875,8 +879,11 @@
         block: rec.blockName,
         mobileNo: rec.mobileNo,
         desiredSector: rec.sector1,
+        desiredSector1: rec.sector1 || '',
         courseOption1: rec.course1,
+        desiredSector2: rec.sector2 || (rec.course2 ? rec.sector1 : ''),
         courseOption2: rec.course2 || '',
+        desiredSector3: rec.sector3 || (rec.course3 ? rec.sector1 : ''),
         courseOption3: rec.course3 || '',
         willingOutsideDistrict: rec.trainingInterest,
         declarationAccepted: true
